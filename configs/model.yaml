@@ -1,0 +1,6 @@
+# Model configuration placeholder. Architecture choices are made in Phase 5,
+# after the dataset audit (Phase 1) and baselines (Phase 4).
+world_model:
+  state_dim: null
+  rollout_horizon_steps: null
+  deterministic_first: true

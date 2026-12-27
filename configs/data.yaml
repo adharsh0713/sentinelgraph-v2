@@ -1,0 +1,8 @@
+# Dataset configuration. Values are filled in during Phase 1 (dataset
+# qualification); no dataset is assumed suitable before that audit passes.
+dataset:
+  name: null
+  source_url: null
+  licence: null
+  local_path: null
+  manifest: data/manifests/dataset_manifest.json
