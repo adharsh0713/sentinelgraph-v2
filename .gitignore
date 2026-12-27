@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+
+# Datasets and captures: never commit data, only manifests and instructions
+data/raw/
+data/processed/
+data/samples/*
+!data/samples/README.md
+*.pcap
+*.pcapng
+*.cap
+*.parquet
+*.arrow
+
+# Model artefacts and experiment output
+models/*
+!models/README.md
+*.pt
+*.pth
+*.ckpt
+*.onnx
+checkpoints/
+runs/
+mlruns/
+
+# Local scratch
+*.log
+.DS_Store
