@@ -4,8 +4,19 @@
 
 Given timestamped network telemetry (packet captures, derived flows, and host
 logs) up to time `t`, can a learned model of network-state dynamics simulate
-the next K states well enough to forecast attack presence, attack onset, and
-attack progression earlier or more accurately than non-simulating baselines?
+the next K states well enough to forecast future attack presence more
+accurately than non-simulating baselines, including a mandatory persistence
+baseline?
+
+**Scope reduction accepted 2026-12-27** after the Phase 1 PARTIAL dataset
+audit (`dataset_decision.md`): conditional onset hazard and all
+early-warning claims are descoped (burst resumption is not attack onset);
+presence is same-campaign future-presence prediction only; dataset-native
+stage prediction is exploratory only, with no validated MITRE progression
+claim; no second dataset; Phase 2 not begun, research paused pending
+resource allocation. The original three-target formulation below is retained
+as the historical specification, superseded where it conflicts with this
+paragraph.
 
 ## State and dynamics
 
@@ -18,7 +29,7 @@ exactly as it would at deployment. Training covers the full claimed forecast
 horizon; a model trained for three steps is never advertised as a six-step
 simulator.
 
-## Three separate targets
+## Targets (original formulation; reduced scope above governs)
 
 The targets are defined, trained, and gated independently (Phase 3 freezes
 the exact label semantics):
@@ -27,14 +38,12 @@ the exact label semantics):
    in window `t + h`, for each horizon `h` in the claimed range. This target
    is dominated by persistence once an attack is under way, so it is always
    reported against a persistence baseline.
-2. **Conditional onset hazard.** Probability that an attack begins in window
-   `t + h`, conditioned on no attack activity up to `t`. This is the
-   early-warning target and the hardest: it is evaluated on onset events and
-   lead-time distribution, not on window-level accuracy.
-3. **Future attack progression.** Which attack stages or ATT&CK techniques
-   appear in future windows, as a candidate set with an explicit abstention
-   option. Progression is evaluated per label (macro-F1 and per-label
-   metrics), never as a single accuracy number.
+2. **Conditional onset hazard — DESCOPED 2026-12-27.** The qualified data
+   has one observable onset; no early-warning claim is made and burst
+   resumption is not onset.
+3. **Dataset-native stage prediction — exploratory only.** Which of the
+   dataset's own stage labels appear in future windows, with abstention.
+   This is not validated MITRE ATT&CK progression.
 
 ## Claim boundaries
 

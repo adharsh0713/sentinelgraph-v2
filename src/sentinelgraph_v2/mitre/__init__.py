@@ -1,1 +1,4 @@
-"""ATT&CK taxonomy mapping and progression labels (Phase 6)."""
+"""ATT&CK mapping for exploratory dataset-native stage labels.
+
+No validated MITRE progression claim.
+"""

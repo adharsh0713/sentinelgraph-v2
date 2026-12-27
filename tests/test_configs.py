@@ -11,11 +11,12 @@ def test_config_files_parse() -> None:
         assert isinstance(parsed, dict) and parsed, f"{name} must be a non-empty mapping"
 
 
-def test_evaluation_config_lists_three_targets() -> None:
+def test_evaluation_config_reduced_scope() -> None:
     parsed = yaml.safe_load((CONFIG_DIR / "evaluation.yaml").read_text())
     assert parsed["targets"] == [
         "future_attack_presence",
-        "conditional_onset_hazard",
-        "future_attack_progression",
+        "dataset_native_stage_exploratory",
     ]
+    assert parsed["mandatory_baselines"] == ["persistence"]
+    assert parsed["scope"]["onset_hazard"] == "descoped"
     assert parsed["splits"]["sealed_confirmation_reserved_before_modelling"] is True

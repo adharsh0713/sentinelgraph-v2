@@ -1,0 +1,2030 @@
+{
+  "dataset": "Unraveled (DAPT2021)",
+  "paper": "Myneni et al., Unraveled - A semi-synthetic dataset for Advanced Persistent Threats, Computer Networks 227 (2023) 109688, DOI 10.1016/j.comnet.2023.109688",
+  "source": "Public AWS S3 bucket dapt2021 (https://dapt2021.s3.amazonaws.com/README.txt); source repo named in bucket README: https://gitlab.thothlab.org/dapt2021/apt-dataset",
+  "licence": "No explicit licence verified from primary source as of 2026-12-27. Bucket README: public bucket, dataset intended for research purposes. GitLab host unreachable from audit environment. Treat as research-use with citation; do not redistribute dataset files or derived fixtures.",
+  "downloaded_utc": "2026-12-27",
+  "selection": "All processed/network-flows, processed/nids, raw/host-logs, raw/nids, README.txt (326 objects, 4.11 GB) plus one sampled raw PCAP (raw/network-captures/Week5_Day4_06242021/net1013x.pcap) for packet-to-flow alignment. Full raw captures (476.6 GB) not downloaded.",
+  "bucket_inventory_2026_12_27": {
+    "objects": 523,
+    "total_bytes": 480692323100,
+    "raw_network_captures": {
+      "objects": 187,
+      "bytes": 476582000000
+    },
+    "processed_network_flows": {
+      "objects": 175,
+      "bytes": 3724000000
+    },
+    "raw_host_logs": {
+      "objects": 131,
+      "bytes": 361000000
+    },
+    "note": "Per-prefix byte totals rounded from listing; downloaded files below are exact.",
+    "prefixes": {
+      "README.txt": {
+        "objects": 1,
+        "bytes": 6400
+      },
+      "processed/": {
+        "objects": 1,
+        "bytes": 0
+      },
+      "processed/host-logs": {
+        "objects": 1,
+        "bytes": 0
+      },
+      "processed/network-flows": {
+        "objects": 175,
+        "bytes": 3723532930
+      },
+      "processed/nids": {
+        "objects": 2,
+        "bytes": 12615103
+      },
+      "raw/": {
+        "objects": 1,
+        "bytes": 0
+      },
+      "raw/host-logs": {
+        "objects": 131,
+        "bytes": 361044062
+      },
+      "raw/network-captures": {
+        "objects": 187,
+        "bytes": 476582297600
+      },
+      "raw/nids": {
+        "objects": 24,
+        "bytes": 12827005
+      }
+    }
+  },
+  "local_layout": "Outside git, mirroring bucket keys. Audit script takes --data-dir pointing at that tree.",
+  "files": [
+    {
+      "key": "README.txt",
+      "bytes": 6400,
+      "sha256": "0713dda8f5ccfdb98b04602f92ac620a1edeca0be0980a012db5ecee0bfd925a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/README.txt"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day1-2_05262021-05272021/net1011x_Flow_labeled.csv",
+      "bytes": 73480311,
+      "sha256": "423b846bf948c516d880659ccbbdc6c43d9bab6a62658003dee0c4477b87ee1d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day1-2_05262021-05272021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day1-2_05262021-05272021/net1012x_Flow_labeled.csv",
+      "bytes": 18430596,
+      "sha256": "208b86094bd617ddbd735c1b0d8ab8b0416e98cff9f07de005f97a72ea54657c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day1-2_05262021-05272021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day1-2_05262021-05272021/net1013x_Flow_labeled.csv",
+      "bytes": 31663174,
+      "sha256": "516efbcc64abbd50e83f159677ce95f54b7d01127b83840d2c80b8d996b042c4",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day1-2_05262021-05272021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day1-2_05262021-05272021/net1014x_Flow_labeled.csv",
+      "bytes": 4041629,
+      "sha256": "01ae9158d1224e74a6e233518e98e138a5aa93324f51db4ce492c8fb2433ac53",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day1-2_05262021-05272021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day1-2_05262021-05272021/net1015x_Flow_labeled.csv",
+      "bytes": 6324401,
+      "sha256": "4bfa79495fc51e2bd1bfa8eb4db9bfe1970de708cef2ec4decb68401685be31a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day1-2_05262021-05272021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day3_05282021/net1011x_Flow_labeled.csv",
+      "bytes": 38340422,
+      "sha256": "53779a239d34fe425be64db01eacb8616832c176ac0ea80ce77d3c91e73225f0",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day3_05282021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day3_05282021/net1012x_Flow_labeled.csv",
+      "bytes": 16855365,
+      "sha256": "e6c4f841b72c9ce8506b41550f682d6a97fce782fec21547a65d8a1c7766dd84",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day3_05282021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day3_05282021/net1013x_Flow_labeled.csv",
+      "bytes": 16122759,
+      "sha256": "bbb30af294bab457ce1b11db0656e11a8d3463d325344d4d00c0d2f3edb41866",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day3_05282021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day3_05282021/net1014x_Flow_labeled.csv",
+      "bytes": 2365369,
+      "sha256": "095b2385626586d50f4c126d51c8c60011c0d95b7328064439f0794b23267de5",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day3_05282021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day3_05282021/net1015x_Flow_labeled.csv",
+      "bytes": 3805175,
+      "sha256": "f24cd2e507aace269708458f4b7bde7ae0fc651d8735adbbd01ca68f477af882",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day3_05282021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day4_05292021/net1011x_Flow_labeled.csv",
+      "bytes": 7464451,
+      "sha256": "51f5311a8963e904714372f2d357c03c3919206026f54d227d5a375c7e3ebda8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day4_05292021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day4_05292021/net1012x_Flow_labeled.csv",
+      "bytes": 6416354,
+      "sha256": "d684ce62d8a80a04b8e28b1a980089f85a119bf82530a8d1d3be6a5fd458d930",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day4_05292021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day4_05292021/net1013x_Flow_labeled.csv",
+      "bytes": 7687351,
+      "sha256": "d0d9a825be12e86788ffc27cc2d9460ec2cde93ecea5203a338d00b025acb34e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day4_05292021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day4_05292021/net1014x_Flow_labeled.csv",
+      "bytes": 2970093,
+      "sha256": "3158ddc1d09157c21f0dea3ab62198e2ccfc7b043f779c724942fd62cfb19705",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day4_05292021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day4_05292021/net1015x_Flow_labeled.csv",
+      "bytes": 4280215,
+      "sha256": "01a159f33936fbb5e5169311ee40a1e87437d15b7445914b32204690d944e34d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day4_05292021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day5_05302021/net1011x_Flow_labeled.csv",
+      "bytes": 6317939,
+      "sha256": "ce238d3b1c9a574557b42c54f216a540900c7c27e4358f07b76080978c042502",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day5_05302021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day5_05302021/net1012x_Flow_labeled.csv",
+      "bytes": 5228074,
+      "sha256": "db3a9555e2324fa246c6d615e180df9ac4ca827a66978790638797608e99560c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day5_05302021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day5_05302021/net1013x_Flow_labeled.csv",
+      "bytes": 6811483,
+      "sha256": "ea9189809c2d40357fb75f68de164698fc9422859f7649fb76c3b89cf9cd8827",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day5_05302021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day5_05302021/net1014x_Flow_labeled.csv",
+      "bytes": 2812868,
+      "sha256": "971072e2748980bdc3c2af92ce5c2d51f97bd09f7861bee66ff922cbac6543e1",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day5_05302021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week1_Day5_05302021/net1015x_Flow_labeled.csv",
+      "bytes": 3925504,
+      "sha256": "2ec136411d3e93e2f89c14352e22cd47fcedcc39bdc3a3252e42116622961415",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week1_Day5_05302021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day1_05312021/net1011x_Flow_labeled.csv",
+      "bytes": 45095575,
+      "sha256": "9d0148e06db1d9f949f1afbfcc427a3718d3a534f30708eb4f246a18e20fc4c6",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day1_05312021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day1_05312021/net1012x_Flow_labeled.csv",
+      "bytes": 12030577,
+      "sha256": "8ed2e4102d09668f67076441b1bd30cb817a083e2f2757780ea4ab6d801bd124",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day1_05312021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day1_05312021/net1013x_Flow_labeled.csv",
+      "bytes": 17316361,
+      "sha256": "85b48643455548a2aff75c10718034bfad81267956b3b7265ceac726346f068b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day1_05312021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day1_05312021/net1014x_Flow_labeled.csv",
+      "bytes": 2831913,
+      "sha256": "8826a5ec2dc571f013998cfd11ff06cc57d69f7de3870afb8aba1570966ba691",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day1_05312021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day1_05312021/net1015x_Flow_labeled.csv",
+      "bytes": 3966767,
+      "sha256": "31b8201764a6f537e8c8dc5e7cf59ba0157f23aa04c283115f64074b31f77ef7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day1_05312021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day2_06012021/net1011x_Flow_labeled.csv",
+      "bytes": 416630,
+      "sha256": "1ff9edb8c33b8a17f49c1392aa8ba1268f13412880c2fc059e69f8cdc2f51208",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day2_06012021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day2_06012021/net1012x_Flow_labeled.csv",
+      "bytes": 302670,
+      "sha256": "b20197f741cd27f6d55e28c9d31b674a3ab2e692fbc031941a386b9f413e4cc7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day2_06012021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day2_06012021/net1013x_Flow_labeled.csv",
+      "bytes": 90530,
+      "sha256": "ce3b2c9f94cad785d6a362964af9c9152b8243346dc42c86f723499881dddb59",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day2_06012021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day2_06012021/net1014x_Flow_labeled.csv",
+      "bytes": 136574,
+      "sha256": "7dd330c3dc7292127f21b86d15b675420d36a40aaa6e8d25db97de051627b309",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day2_06012021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day2_06012021/net1015x_Flow_labeled.csv",
+      "bytes": 138759,
+      "sha256": "f3f7f56cf2431fde88ada205920eb50b39dc056e21ea843520f01354a550e2dc",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day2_06012021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day2_06012021/netgw_Flow_labeled.csv",
+      "bytes": 900339,
+      "sha256": "118774469877305a22eac2b0a33e2f486ce473e6147a955285b1b35858ca78c6",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day2_06012021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day3_06022021/net1011x_Flow_labeled.csv",
+      "bytes": 104283453,
+      "sha256": "b2d18c2b29ade491edbe7da2d40d04f6241fca707a6e9e119c476b8eb7cc1761",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day3_06022021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day3_06022021/net1012x_Flow_labeled.csv",
+      "bytes": 42481465,
+      "sha256": "58c03765f493cccd4b60882d177d7ddf40ad4485c3e6dda08f53bb121d6e773b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day3_06022021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day3_06022021/net1013x_Flow_labeled.csv",
+      "bytes": 59706387,
+      "sha256": "ac21d7879f7c05a905fa064a7cd95c8131fe62c7ae1af472fdc65108640697bc",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day3_06022021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day3_06022021/net1014x_Flow_labeled.csv",
+      "bytes": 14872472,
+      "sha256": "b760570822aedda195896141d88ee89774008f6e555a91138c05ff4e7402c830",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day3_06022021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day3_06022021/net1015x_Flow_labeled.csv",
+      "bytes": 1867970,
+      "sha256": "108a688472d3582c91e5b94d7634e9adc8d206e5117988edb5a3447d08902524",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day3_06022021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day3_06022021/netgw_Flow_labeled.csv",
+      "bytes": 23184100,
+      "sha256": "d91d68cfecb1e2b487fd3d9d81648d2df4ba4caff8597a3a930c63de168903d2",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day3_06022021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day4_06032021/net1011x_Flow_labeled.csv",
+      "bytes": 61438371,
+      "sha256": "6e0ec29e45c4ab56116e94ca8b3ededa65c1e6d287ac442276e2fc13e714c487",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day4_06032021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day4_06032021/net1012x_Flow_labeled.csv",
+      "bytes": 15319314,
+      "sha256": "ccfbb90ba283d39440c1da501f38ab3cd0ced74d37c32b9b1fb98d9c2891232d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day4_06032021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day4_06032021/net1013x_Flow_labeled.csv",
+      "bytes": 25671214,
+      "sha256": "1b05a2cbcba753054be9facd985e5140ac88913a22e311cffdafb346ccf5ebcb",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day4_06032021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day4_06032021/net1014x_Flow_labeled.csv",
+      "bytes": 1946067,
+      "sha256": "0f0c305921d14e3ac500856d4c0db4fd9a16c518f463fa74c5fd68122c1e1715",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day4_06032021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day4_06032021/net1015x_Flow_labeled.csv",
+      "bytes": 1867037,
+      "sha256": "5d8d23060c8c8c925134be4a27addb7eebb8cdbe04b1edf5e4f97a3ee247a794",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day4_06032021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day4_06032021/netgw_Flow_labeled.csv",
+      "bytes": 108855953,
+      "sha256": "3defad4aa9972d15f20cb5ba3c90ae04624e2ded2bb6b6ef34d8f02bb95a4206",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day4_06032021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day5-7_06042021-06062021/net1011x_Flow_labeled.csv",
+      "bytes": 33055522,
+      "sha256": "17dfd5d8acfd54335b7e81cc115039ab228a649f2514cc5e50f3c8b7169b2215",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day5-7_06042021-06062021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day5-7_06042021-06062021/net1012x_Flow_labeled.csv",
+      "bytes": 23562198,
+      "sha256": "5c48a948c256ad7d4d714362e0c5883766fa477914b723c9893bdae6aaeade38",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day5-7_06042021-06062021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day5-7_06042021-06062021/net1013x_Flow_labeled.csv",
+      "bytes": 17655971,
+      "sha256": "6bed60850cc807d037b0a8db9c80804c1336397011bca663e4eaba90d0e53f1e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day5-7_06042021-06062021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day5-7_06042021-06062021/net1014x_Flow_labeled.csv",
+      "bytes": 6492796,
+      "sha256": "2495b4980e53caf83168cef5fe9b4dd9f32ed363f3ac1455680cb29f39c16c69",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day5-7_06042021-06062021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day5-7_06042021-06062021/net1015x_Flow_labeled.csv",
+      "bytes": 5922145,
+      "sha256": "23da3bce678f26565ab1af17cf1de6018f3a30c2819e8210cca8d64092d1812e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day5-7_06042021-06062021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week2_Day5-7_06042021-06062021/netgw_Flow_labeled.csv",
+      "bytes": 71870877,
+      "sha256": "c104394cdb3d79f5007a202ad1c3e8150148951ab72e7d9be0f688b4e1108391",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week2_Day5-7_06042021-06062021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day1_06072021/net1011x_Flow_labeled.csv",
+      "bytes": 55677805,
+      "sha256": "6f0ac01b276636d352e7c539fb698a346689f55429d08c8e20f3a417e672c89a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day1_06072021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day1_06072021/net1012x_Flow_labeled.csv",
+      "bytes": 14514152,
+      "sha256": "f930cd0cf834f0d81f98cab037a1bc7bc5bfba4d38e01604614eaae04d14708a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day1_06072021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day1_06072021/net1013x_Flow_labeled.csv",
+      "bytes": 18537045,
+      "sha256": "04757bf35ee4d77232752cd332ffa522b23c58f1860a758d85bde8ffc3f07107",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day1_06072021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day1_06072021/net1014x_Flow_labeled.csv",
+      "bytes": 2125472,
+      "sha256": "56ffbadbf06f8a92deb7b59eafbf2c3053212617e27436aadc84cdc8c538f825",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day1_06072021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day1_06072021/net1015x_Flow_labeled.csv",
+      "bytes": 2042764,
+      "sha256": "239eb8e384baa2b19c8e3cb6f0c35710667be8e6e35b20ceb6c810d8484b2bf7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day1_06072021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day1_06072021/netgw_Flow_labeled.csv",
+      "bytes": 95348195,
+      "sha256": "90dedb6de6a9eabd4e3745d8275652c8da6688f21f9da03ce8c5e3630bc5b32e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day1_06072021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day2_06082021/net1011x_Flow_labeled.csv",
+      "bytes": 2840362,
+      "sha256": "eab2a171d6874ef392b5237fed34a82cdddc43a48a19f1a5a60e506d6a4d79b9",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day2_06082021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day2_06082021/net1012x_Flow_labeled.csv",
+      "bytes": 5761668,
+      "sha256": "28369dd62c884379322a76e6fa8360ea72552407486db225ef900a348bd706a7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day2_06082021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day2_06082021/net1013x_Flow_labeled.csv",
+      "bytes": 7306790,
+      "sha256": "484bc61445b2d2622d8c0445b28f6f8009d5d5858cdd2154d74ccdf5d50ebbd8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day2_06082021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day2_06082021/net1014x_Flow_labeled.csv",
+      "bytes": 138617,
+      "sha256": "990b9108abbae0381565bc6e394f212b9329a8dafef8292a48c80355da1da04d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day2_06082021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day2_06082021/net1015x_Flow_labeled.csv",
+      "bytes": 963100,
+      "sha256": "296f9752b5e2e9d60ba216b1d9058e0b5314f3746fd217799e8126fa010fbe9b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day2_06082021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day2_06082021/netgw_Flow_labeled.csv",
+      "bytes": 37315673,
+      "sha256": "26ad02fa32874d7a6ee9649ef03bc90156b149f61ad3deef73fdf51169d8b806",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day2_06082021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day3_06092021/net1011x_Flow_labeled.csv",
+      "bytes": 39440260,
+      "sha256": "a8986a3994051d478942a724fab7e730091f30fee7cef93a51d3d59a7d58bbec",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day3_06092021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day3_06092021/net1012x_Flow_labeled.csv",
+      "bytes": 8732545,
+      "sha256": "578dac3783a86ecaf8316fff6706fcfb50cce06e40aebcd9ec63906f845ea847",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day3_06092021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day3_06092021/net1013x_Flow_labeled.csv",
+      "bytes": 13579766,
+      "sha256": "57a81623a6676ddb73f74ee3024389ec58901cfbfe36f4aa5e3cd64d9bac8195",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day3_06092021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day3_06092021/net1014x_Flow_labeled.csv",
+      "bytes": 2193147,
+      "sha256": "3cd01fe5f90065f05b28689f876b4760ff87ada44c077eeee2c7a5251e711a8f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day3_06092021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day3_06092021/net1015x_Flow_labeled.csv",
+      "bytes": 2118122,
+      "sha256": "387e3d4588572677ede6a4f892273e21c44f1f4225508c6453f8ef72bf68fea2",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day3_06092021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day3_06092021/netgw_Flow_labeled.csv",
+      "bytes": 53271081,
+      "sha256": "5f43d06a7dad54ec0e5d433f7a5bedd9a337cb3e2127631e043aaf0f5ab65552",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day3_06092021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day4_06102021/netgw_Flow_labeled.csv",
+      "bytes": 57775633,
+      "sha256": "4fb3eb530152d67fb3d0c5c4c7f8643e5645a4ca76e1a3c01bb262559d6755b5",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day4_06102021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day5-7_06112021-06132021/net1011x_Flow_labeled.csv",
+      "bytes": 49552690,
+      "sha256": "01e2a582e83c5dd178d973f2ad8d99d4b2b505c8830518dafe5c9c1d08717d95",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day5-7_06112021-06132021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day5-7_06112021-06132021/net1012x_Flow_labeled.csv",
+      "bytes": 21288794,
+      "sha256": "c98cad41e57e502a719c6f9d5d8a81569888e5b62ca41fccba577da986287a76",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day5-7_06112021-06132021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day5-7_06112021-06132021/net1013x_Flow_labeled.csv",
+      "bytes": 22273335,
+      "sha256": "07ccd3d9948df7253cb45f9dd7910035b33bf6af110015175c5a9e153fc772f2",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day5-7_06112021-06132021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day5-7_06112021-06132021/net1014x_Flow_labeled.csv",
+      "bytes": 6133364,
+      "sha256": "6467416de02108c24d99ac7ea9322b222e0cee030a9a3da922609e1c6d9d86a8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day5-7_06112021-06132021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day5-7_06112021-06132021/net1015x_Flow_labeled.csv",
+      "bytes": 5622156,
+      "sha256": "1f01f3a1cb394fc60d4393b9b1fff8c77e9cc142d5477a1cff82864bcd487da3",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day5-7_06112021-06132021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week3_Day5-7_06112021-06132021/netgw_Flow_labeled.csv",
+      "bytes": 101757677,
+      "sha256": "7909c82986ffadd5f751da2e3802cebf759ca359ad217d32838af82df9bbaef5",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week3_Day5-7_06112021-06132021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day03_06162021/net1011x_Flow_labeled.csv",
+      "bytes": 43505023,
+      "sha256": "a6d7cbb867304b2ebddd020e70b17d3e9ae19212d3d6848989d7aeff6ed1bfba",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day03_06162021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day03_06162021/net1012x_Flow_labeled.csv",
+      "bytes": 15079479,
+      "sha256": "740e933b74d2e52b035dc0c9107c822440fda95bf64918674ca5c485ef4ea467",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day03_06162021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day03_06162021/net1013x_Flow_labeled.csv",
+      "bytes": 19961106,
+      "sha256": "71e1af9206a84492e9b8287bd2bd2100c74b867397d767d383788a61c86658ac",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day03_06162021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day03_06162021/net1014x_Flow_labeled.csv",
+      "bytes": 2165115,
+      "sha256": "9e6c7c233c763e49621d8dc0fa015b1fd6e9557df13eb8be9b6b90ae6ec15c94",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day03_06162021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day03_06162021/net1015x_Flow_labeled.csv",
+      "bytes": 2130084,
+      "sha256": "9ee388ae8c82845bccbd3b3e2152ae6c65f59cf149f91f7e236dc47eaf176c41",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day03_06162021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day03_06162021/netgw_Flow_labeled.csv",
+      "bytes": 73900547,
+      "sha256": "69c0df7559f763f584765613dd0a2795290c408d4824cf66f5faa13ead210831",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day03_06162021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day1_06152021/net1011x_Flow_labeled.csv",
+      "bytes": 20556127,
+      "sha256": "339665b78cb174754a46f6dd7ef81919809c57f2e0b5dd1c670b83a22c849c4c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day1_06152021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day1_06152021/net1012x_Flow_labeled.csv",
+      "bytes": 12648027,
+      "sha256": "bb95de3a597bb82d697b392fa84b2c352ef86a2bcae370e6295e675d735589af",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day1_06152021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day1_06152021/net1013x_Flow_labeled.csv",
+      "bytes": 21016915,
+      "sha256": "7c5dd80a2fd1374510639ac2370e489064ebd9d55b8af99507355978e0940214",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day1_06152021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day1_06152021/net1014x_Flow_labeled.csv",
+      "bytes": 2129412,
+      "sha256": "b89eb58da16c2833659b7ef080ba3933cde90a08854fd2160722660b0a677964",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day1_06152021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day1_06152021/net1015x_Flow_labeled.csv",
+      "bytes": 2088156,
+      "sha256": "9e7e6d6fbe148997e5bd9cfa351a735bb0e5b3f9147f88eda12d49f2481ddd96",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day1_06152021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day1_06152021/netgw_Flow_labeled.csv",
+      "bytes": 58806344,
+      "sha256": "97a91b86bad379571378b652b13fac7d050229da543f49b78e53be0e53126b2e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day1_06152021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1011x_Flow_labeled.csv",
+      "bytes": 14979329,
+      "sha256": "f1984def44073cd321d5075f1ad1284cbc4be772fb16f69b3f0735441e9aa3a7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1011x_Week4_Day2_06152021_part_Flow_labeled.csv",
+      "bytes": 1099253,
+      "sha256": "375b76af0df055c92da89209d562d46a8e7fb59b87549d1324fd540b4f9f9486",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1011x_Week4_Day2_06152021_part_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1012x_Flow_labeled.csv",
+      "bytes": 12453874,
+      "sha256": "4ad2bb2fa2dd8debfde4bc24c54da5fe30880b8521ef5f368af4d4d87ea33e50",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1012x_Week4_Day2_06152021_part_Flow_labeled.csv",
+      "bytes": 1282461,
+      "sha256": "e026647696662c13a78170babc0ab54b4d2778ab555a43a8d461c2d0188469b8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1012x_Week4_Day2_06152021_part_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1013x_Flow_labeled.csv",
+      "bytes": 19397030,
+      "sha256": "01291f7916825af3da233779595693539db6f4f4c0c0a28e15f73887eaf7025a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1013x_Week4_Day2_06152021_part_Flow_labeled.csv",
+      "bytes": 1167664,
+      "sha256": "b64b92a806740a329361e8a9a0321d8dfe50e6ee781ecd0c250d0e6f4cdb92a1",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1013x_Week4_Day2_06152021_part_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1014x_Flow_labeled.csv",
+      "bytes": 1196785,
+      "sha256": "1385a3eb85066381072e489685ae6735672684df6ee68223c6adee3ce9989c64",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1014x_Week4_Day2_06152021_part_Flow_labeled.csv",
+      "bytes": 734960,
+      "sha256": "f8bc749248916df6b6724de7d46910f2a3a1d1c8f6b3a1a2ef84d1849e3acbb6",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1014x_Week4_Day2_06152021_part_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1015x_Flow_labeled.csv",
+      "bytes": 1246905,
+      "sha256": "9bca349897b7538d1fde84e4e1017edf97a49430f0db41f80c92094b38162d9b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/net1015x_Week4_Day2_06152021_part_Flow_labeled.csv",
+      "bytes": 672494,
+      "sha256": "2a8f5af65bc268e2db53b14b3c49152d125ad7d255a4e26ed2ace3ef9e0bb60f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/net1015x_Week4_Day2_06152021_part_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day2_06152021/netgw_Flow_labeled.csv",
+      "bytes": 49205433,
+      "sha256": "59e61e6f3a7da0c3f4a00ec9d2f6a5dac971ca58b09751d82790064f083d22a8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day2_06152021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day3_7_06162021_06202021/net1011x_Flow_labeled.csv",
+      "bytes": 48042162,
+      "sha256": "8ae203832bce3288998cb3fb40e6b01b76f587f84877f4f7376f1e71b85b4da9",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day3_7_06162021_06202021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day3_7_06162021_06202021/net1012x_Flow_labeled.csv",
+      "bytes": 21505275,
+      "sha256": "eafdbc60d582f7647e66a634731f33a6535760ddba4795327c105b64f786ed25",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day3_7_06162021_06202021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day3_7_06162021_06202021/net1013x_Flow_labeled.csv",
+      "bytes": 32421300,
+      "sha256": "96daf4f61e4a32f761f78740973a6e7db9a473ff6cc752498c984a2e30aea20f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day3_7_06162021_06202021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day3_7_06162021_06202021/net1014x_Flow_labeled.csv",
+      "bytes": 5455146,
+      "sha256": "7c4db9e3159eef68c1f85a93f8c22bcd3ca91f2ff9d934387bb1ce2e17664d3f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day3_7_06162021_06202021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day3_7_06162021_06202021/net1015x_Flow_labeled.csv",
+      "bytes": 4965338,
+      "sha256": "92267dc92d8a8b65986275f644127db6de5b0a88024cca86837a9698b5042f5d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day3_7_06162021_06202021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day3_7_06162021_06202021/netgw_Flow_labeled.csv",
+      "bytes": 109703895,
+      "sha256": "5b8b503748daca6e204f5be46519bc6907a33c637adda704a81ba26a0e821d4b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day3_7_06162021_06202021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day4_06172021/net1011x_Flow_labeled.csv",
+      "bytes": 45910567,
+      "sha256": "879d06d4540440ff45d443e2deaa2ec00ab386de4da9250f550ebf0e4f9dd13f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day4_06172021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day4_06172021/net1012x_Flow_labeled.csv",
+      "bytes": 12503429,
+      "sha256": "c04ec3404bec047fdfe6a918b4251f2ce4ef18ee52f855cecd95375a0f01a101",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day4_06172021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day4_06172021/net1013x_Flow_labeled.csv",
+      "bytes": 18937514,
+      "sha256": "ab2a65933473be844b37abeccd45f061b54ae6fe94285faee69bf0316bd3ecea",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day4_06172021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day4_06172021/net1014x_Flow_labeled.csv",
+      "bytes": 2009603,
+      "sha256": "41c62ee705bd6bc6eb103c6654f6c4c2ae5330d0dbddfffc4fcf9822549fd9b4",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day4_06172021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day4_06172021/net1015x_Flow_labeled.csv",
+      "bytes": 1980843,
+      "sha256": "a33556a2bc57404b619bb0f39355e1875c5de991e4b320abd39a804b4075b3d9",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day4_06172021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week4_Day4_06172021/netgw_Flow_labeled.csv",
+      "bytes": 49446696,
+      "sha256": "49a65883dc293c1663162108a36645e507ed1dbb0cb6e80f1753130e80081ece",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week4_Day4_06172021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day1_06212021/net1011x_Flow_labeled.csv",
+      "bytes": 44721203,
+      "sha256": "01dbcc8efd0f4eda3f40361a92cd9cf3d098908d6eae1edd15ce32e0b9659919",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day1_06212021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day1_06212021/net1012x_Flow_labeled.csv",
+      "bytes": 11535221,
+      "sha256": "f2bc710cf28effa088faf5c3e2ae1db08c3c26254f9c7bf481a209636e69a550",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day1_06212021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day1_06212021/net1013x_Flow_labeled.csv",
+      "bytes": 26038650,
+      "sha256": "cbc00c3397d81972c321223e0318fd1b99f2c9d00143b98d1070359dbb56a272",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day1_06212021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day1_06212021/net1014x_Flow_labeled.csv",
+      "bytes": 1942207,
+      "sha256": "a65a67d3f1ea460a42be9aca8f3d412a01e0146b70889a86e5dabfea24b1ef2d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day1_06212021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day1_06212021/net1015x_Flow_labeled.csv",
+      "bytes": 1857937,
+      "sha256": "0a4aa265e6d5e582019e1085db82ffe279024adb42341b1bb52d10f57ec42c4c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day1_06212021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day1_06212021/netgw_Flow_labeled.csv",
+      "bytes": 77930760,
+      "sha256": "cef3eb40e6023364e226246a70c174881638bbf7fbbac5853127b1245072fa88",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day1_06212021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day2_06222021/net1012x_Flow_labeled.csv",
+      "bytes": 8715261,
+      "sha256": "ff828ad81e29d179a3ecfd9100991749882af8b0323ddeb4b0773f7d4653a480",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day2_06222021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day2_06222021/net1013x_Flow_labeled.csv",
+      "bytes": 21798174,
+      "sha256": "aaf60e435aed2cd2fe873f1315a95907c4d19f7a92edb9f3c500342cc8f5d4e1",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day2_06222021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day2_06222021/net1014x_Flow_labeled.csv",
+      "bytes": 1892434,
+      "sha256": "1fa3049ac64d75caccde42ee8a553293acd7cccbbabf2bead1a89c0616639d3f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day2_06222021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day2_06222021/net1015x_Flow_labeled.csv",
+      "bytes": 1853970,
+      "sha256": "59c2e829a922b610d71f58235a9656cf6bb0bf1c08245af6c8fc69563acd7fea",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day2_06222021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day2_06222021/netgw_Flow_labeled.csv",
+      "bytes": 60449630,
+      "sha256": "451576070262ca3a832ebf881b0d856cdef011261a1a52572557217f16e43c80",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day2_06222021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day3_06232021/net1011x_Flow_labeled.csv",
+      "bytes": 20078779,
+      "sha256": "f1a1a870ae22bb8b43575fcc9ddbc4452d69f78b3ff26ef8e80317d2e25fbe45",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day3_06232021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day3_06232021/net1012x_Flow_labeled.csv",
+      "bytes": 9520944,
+      "sha256": "39c76d5395b06328dd4eca6dc0bb564777fce5cfeb03b6fa2228af9057cf1ecd",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day3_06232021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day3_06232021/net1013x_Flow_labeled.csv",
+      "bytes": 11652222,
+      "sha256": "89377dd45992a258f93551c38da76a1aad0550a4f3dfa209a76b4f44811ae801",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day3_06232021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day3_06232021/net1014x_Flow_labeled.csv",
+      "bytes": 1743990,
+      "sha256": "3e71bf8293f6f297db0d1749f82be2a996bf26bc1d4e4c21133b684fd06ed59f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day3_06232021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day3_06232021/net1015x_Flow_labeled.csv",
+      "bytes": 1662899,
+      "sha256": "9dc9a6e25e150aeae8c737a7a9080302e2d0ce821b48babbd2e723317753f75c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day3_06232021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day3_06232021/netgw_Flow_labeled.csv",
+      "bytes": 42976363,
+      "sha256": "4a7b6e3f77599121336c12c9e277a2ade86b3028d6d5ebf5b65e12cbec6e2795",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day3_06232021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day4_06242021/net1013x_Flow_labeled.csv",
+      "bytes": 5201572,
+      "sha256": "2ee5135dcdecf8811cc5ed2de56d9230629f613a1f00bf7dc0ea2ba48b767364",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day4_06242021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day4_06242021/net1014x_Flow_labeled.csv",
+      "bytes": 2115579,
+      "sha256": "1bab5942d8072b87234933366bedcba6db0fe118cc79207fd1e70f868365b828",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day4_06242021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day4_06242021/net1015x_Flow_labeled.csv",
+      "bytes": 1986795,
+      "sha256": "d30578bf42bf41bd539dd2f60ab79b4445215ad2ad3e272a6f442dcb958e11d6",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day4_06242021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day4_06242021/netgw_Flow_labeled.csv",
+      "bytes": 18448816,
+      "sha256": "3f847774f8cf31e41e1f3e8bc5d10f7383e301e8a4bb6c09613d18b4b89505e0",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day4_06242021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day5-6_06252021-06262021/net1011x_Flow_labeled.csv",
+      "bytes": 45920985,
+      "sha256": "8a3e436144829644c3ce157aed8177617099bf6642a8e0ecbed7f054f2233ee3",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day5-6_06252021-06262021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day5-6_06252021-06262021/net1012x_Flow_labeled.csv",
+      "bytes": 15935496,
+      "sha256": "b4ceeff36944846184ea0c7bee91e6b7ce298ca5f13ebed4bbbebad7a3f0257c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day5-6_06252021-06262021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day5-6_06252021-06262021/net1013x_Flow_labeled.csv",
+      "bytes": 25538732,
+      "sha256": "8af3c70d4ce3f5e8418fe12047ec78c2667f2b851017c75184b4bca3006ef2f1",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day5-6_06252021-06262021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day5-6_06252021-06262021/net1014x_Flow_labeled.csv",
+      "bytes": 3377938,
+      "sha256": "7ba4ad3e6610ea5187ae7590e8964df768933bd8462bfce945d67bb781603beb",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day5-6_06252021-06262021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day5-6_06252021-06262021/net1015x_Flow_labeled.csv",
+      "bytes": 3200616,
+      "sha256": "ce7734fed50f99254b3baf05d87b3c4c58219530e954e772f8b829ad0a3e0345",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day5-6_06252021-06262021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day5-6_06252021-06262021/netgw_Flow_labeled.csv",
+      "bytes": 91958105,
+      "sha256": "f26343abf72df140a9d9c96c46a5d6d1be8b694943eef7016cf45ffca4054557",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day5-6_06252021-06262021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day6_06272021/net1011x_Flow_labeled.csv",
+      "bytes": 3875472,
+      "sha256": "dcb97c440c2620a5bbaee34482a7e149186609c07f1d7e566e0ac11588951f37",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day6_06272021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day6_06272021/net1012x_Flow_labeled.csv",
+      "bytes": 4410588,
+      "sha256": "cdffad7d475c019a687b5679fe36433e6750bcf02aa5af638758ae21ab643687",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day6_06272021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day6_06272021/net1013x_Flow_labeled.csv",
+      "bytes": 7008490,
+      "sha256": "1a98b0eb6c5929a5dac599e4352f28656ecf968d353113c16676fefd26db1a70",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day6_06272021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day6_06272021/net1014x_Flow_labeled.csv",
+      "bytes": 1961761,
+      "sha256": "7272255b12cfdd0d1d3957f0fafa1e57db57ef66b849a64821a45f5f2e414d95",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day6_06272021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day6_06272021/net1015x_Flow_labeled.csv",
+      "bytes": 1806239,
+      "sha256": "5271a58c11795648094c9f0467f1b649b8ccb01240e2dc858ddad1f3f9193e87",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day6_06272021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week5_Day6_06272021/netgw_Flow_labeled.csv",
+      "bytes": 12672633,
+      "sha256": "2fee24fb52574e19933ec24b4414e1766dad30d9ca1bf9e26483402e94b8b1d4",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week5_Day6_06272021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day2_06292021/net1011x_Flow_labeled.csv",
+      "bytes": 55319975,
+      "sha256": "165181e160453730d90ca1d4d3e4beb5f9f2ddbff6b60086a6bb6f80ab9f660a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day2_06292021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day2_06292021/net1012x_Flow_labeled.csv",
+      "bytes": 20539793,
+      "sha256": "354d7f53e7704edfcabec5646a0043c69483c7f9582f37535c3ff0c64d17b75a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day2_06292021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day2_06292021/net1013x_Flow_labeled.csv",
+      "bytes": 39979283,
+      "sha256": "bd15add5e58db8ae80954e40572abc19101e41a7286780c3e147c4c68f420187",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day2_06292021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day2_06292021/net1014x_Flow_labeled.csv",
+      "bytes": 7513374,
+      "sha256": "8d71fb798611b74f23a4acd4c79bc073de8ecacbd9a7f48be8ed63ef762f7dbd",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day2_06292021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day2_06292021/net1015x_Flow_labeled.csv",
+      "bytes": 3359614,
+      "sha256": "5fce5c0bc954152cb9f10eaac6f83ee360d067d6a032f507cceefed8f8902570",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day2_06292021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day2_06292021/netgw_Flow_labeled.csv",
+      "bytes": 141432814,
+      "sha256": "bc6d49fa5a0a1004ef97f108375473e36ee84dda378beffd3e2f0386e49b5841",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day2_06292021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day3_06302021/net1011x_Flow_labeled.csv",
+      "bytes": 50666936,
+      "sha256": "83ae509a1953221037715eb4a6ead7e86d454dd8c3a9050ca5d98b0d0c2a1603",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day3_06302021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day3_06302021/net1012x_Flow_labeled.csv",
+      "bytes": 19330746,
+      "sha256": "16725559b92f9e3d73adb3bf470c99e6ee924f685ca62ca312d2be9efbe8d7b2",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day3_06302021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day3_06302021/net1013x_Flow_labeled.csv",
+      "bytes": 30027494,
+      "sha256": "e5be0be272bd199d3cde91a364c1af10c53906d9635c61c73671a9b717d4eb2b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day3_06302021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day3_06302021/net1014x_Flow_labeled.csv",
+      "bytes": 5054137,
+      "sha256": "3255c5099faa297b8fe7ddfbb0189fd20fb43ee4ffc81d71d9ab0fda003f9424",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day3_06302021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day3_06302021/net1015x_Flow_labeled.csv",
+      "bytes": 2244027,
+      "sha256": "035c24aacf7d0488a9b1acba659f853cc930c6fe53c6ba8c0389564bc3a8e380",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day3_06302021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day3_06302021/netgw_Flow_labeled.csv",
+      "bytes": 100478482,
+      "sha256": "1fee98e4cf352899af4186e58505c8323b3719bf7a8cf92dbdaeb523e5611261",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day3_06302021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day4_07012021/net1011x_Flow_labeled.csv",
+      "bytes": 35493999,
+      "sha256": "85ada021af77e152ff7cea79fc4b002250cb75f604944727481a3338d1dd0a3a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day4_07012021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day4_07012021/net1012x_Flow_labeled.csv",
+      "bytes": 11845692,
+      "sha256": "f576cdc362ee4708bccaa1162f8954c84cd005e02b5c544e2ad87ff763f23eaa",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day4_07012021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day4_07012021/net1013x_Flow_labeled.csv",
+      "bytes": 21329415,
+      "sha256": "c077c628e5c89eb37957cf43c6dcfc20298165e610688a5b81d84e91eda1936e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day4_07012021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day4_07012021/net1014x_Flow_labeled.csv",
+      "bytes": 1539292,
+      "sha256": "03745e6e8360efd7a95305e2eead865d69faa78c757c431b0ff6f0ea1bcfeee1",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day4_07012021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day4_07012021/net1015x_Flow_labeled.csv",
+      "bytes": 427443,
+      "sha256": "b3b1f3d8f00843ae6e6388126d31bb79494fa1f8bac3860a974d9073eb07f4ec",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day4_07012021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day4_07012021/netgw_Flow_labeled.csv",
+      "bytes": 16398358,
+      "sha256": "526d814dcd620708d29a50252c94691d32ee49c3c0bbff022b916e3ef03c6ed7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day4_07012021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day5_07022021_part1/netgw_Flow_labeled.csv",
+      "bytes": 57055004,
+      "sha256": "4eb9e1bc17d7d7b868c8cb6f5c1801462c91d239f88a814043eae6be6003ed65",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day5_07022021_part1/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day5_07022021_part2/net1011x_Flow_labeled.csv",
+      "bytes": 20270367,
+      "sha256": "7a44aeb3d79b08ab0e53cd3ac80ce2b2583f8c12846e1ee361f59b4110e7097b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day5_07022021_part2/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day5_07022021_part2/net1012x_Flow_labeled.csv",
+      "bytes": 9754952,
+      "sha256": "322a012c4331ca845fa7a645682ffb2249213a0b2c5ef4a826e1da2257876320",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day5_07022021_part2/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day5_07022021_part2/net1013x_Flow_labeled.csv",
+      "bytes": 14664933,
+      "sha256": "b02b9a62269eed526fc31325be7c13c6493fa2f7f3f68a5ed515b4d52a770e56",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day5_07022021_part2/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day5_07022021_part2/net1014x_Flow_labeled.csv",
+      "bytes": 1388222,
+      "sha256": "5389937e2feddd35acaa8004076b43ec7967a17939cf54c464883e3d2dc2c390",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day5_07022021_part2/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day5_07022021_part2/net1015x_Flow_labeled.csv",
+      "bytes": 1245498,
+      "sha256": "0494945982bb0f47861c62d08bdd0e5ad41c189ad03f7a9b6c9eea56ea73541f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day5_07022021_part2/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day5_07022021_part2/netgw_Flow_labeled.csv",
+      "bytes": 46867727,
+      "sha256": "ba2bc69ab4f66db9a49edd1e415d986ec5fb6e6ccc0792b228715a260effcb3b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day5_07022021_part2/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day6-7_07032021-07042021/net1011x_Flow_labeled.csv",
+      "bytes": 19082154,
+      "sha256": "314cb5d2edac28fdbfddc2654333066c29ae0446f7e1ea30f9cf636bc263c4fc",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day6-7_07032021-07042021/net1011x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day6-7_07032021-07042021/net1012x_Flow_labeled.csv",
+      "bytes": 7579020,
+      "sha256": "5d325cd17a5218813bb23a8f5f5299a621e051a45d9931108a7ed331b0fb1401",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day6-7_07032021-07042021/net1012x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day6-7_07032021-07042021/net1013x_Flow_labeled.csv",
+      "bytes": 9932794,
+      "sha256": "43952a5185cd7ed88f3ec8969100117f45e4ed3d631b781acfc75b1df3cce038",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day6-7_07032021-07042021/net1013x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day6-7_07032021-07042021/net1014x_Flow_labeled.csv",
+      "bytes": 5579941,
+      "sha256": "a1a0be99b1c932fa6bd493d88216698f3a591a7893e1764ff9d6a53741fc17d5",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day6-7_07032021-07042021/net1014x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day6-7_07032021-07042021/net1015x_Flow_labeled.csv",
+      "bytes": 4937036,
+      "sha256": "18b009562ecdcc06e66700fc782eb0f6e7e60a7239f726b2e37918468229de3f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day6-7_07032021-07042021/net1015x_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/network-flows/Week6_Day6-7_07032021-07042021/netgw_Flow_labeled.csv",
+      "bytes": 45165903,
+      "sha256": "a68b65217c7d44b8b2eed003adb2879ca6d752a2bb47f1e0c204d139e3d4c36e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/network-flows/Week6_Day6-7_07032021-07042021/netgw_Flow_labeled.csv"
+    },
+    {
+      "key": "processed/nids/all_snort",
+      "bytes": 12615103,
+      "sha256": "a9aaff74fc11829629189cdec9a46045ad2e0bc2c931f3d51645afc9a806f89b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/processed/nids/all_snort"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/audit-logs/audit/audit.log",
+      "bytes": 303502,
+      "sha256": "130688e8809cd9b45259862db4bcf4d65fba633086d64bd2df254089d80695d5",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/audit-logs/audit/audit.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/auth-logs/auth.log",
+      "bytes": 3213,
+      "sha256": "76130d9ed2bdddf04915bd34048c875838eabe0ef8b93b53bc95660bcec69698",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/auth-logs/auth.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/auth-logs/auth.log.1",
+      "bytes": 31620,
+      "sha256": "60081e7224c605795506093f649c6f3f381a7148caf06cb12ce50bb634ae2955",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/auth-logs/auth.log.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/auth-logs/auth.log.2.gz",
+      "bytes": 17299,
+      "sha256": "754a8ac6c5d78c317b5782f87fd3593070c25785bea696898102c9b3d8c12853",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/auth-logs/auth.log.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/auth-logs/auth.log.3.gz",
+      "bytes": 11862,
+      "sha256": "aaab4ae2bc447e743d4c008dbb3255eeb7c65d4ceffe59bdb2387a1e3e3c9e8e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/auth-logs/auth.log.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/auth-logs/auth.log.4.gz",
+      "bytes": 11356,
+      "sha256": "164e1e447e24dbc8b6f8de85a80729250f19781a915e4eee1e596ae027341de8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/auth-logs/auth.log.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/sys-logs/syslog",
+      "bytes": 5512,
+      "sha256": "e0d27d5faec9d529da674e3bc0b965d1a12d5ee113f626907f16c494025d4676",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/sys-logs/syslog"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/sys-logs/syslog.1",
+      "bytes": 4376069,
+      "sha256": "12b9499ca0a120b3ba78f15281cdf75a7dfbd0ad0600b2f545a5b84f2f756b9f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/sys-logs/syslog.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/sys-logs/syslog.2.gz",
+      "bytes": 253445,
+      "sha256": "be85a46e7bf0aa461303c605cc663618534e59e568080e42ca8d41d9c4c6301c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/sys-logs/syslog.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/sys-logs/syslog.3.gz",
+      "bytes": 255895,
+      "sha256": "72e0d3f5b9ea5ef35c93e08e7a600df36232bbdf2607d1961947080f25e08add",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/sys-logs/syslog.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/sys-logs/syslog.4.gz",
+      "bytes": 252100,
+      "sha256": "09f60385bbabc0a10019cb3577e7666b599d498121fa360e1059c6f3dbf89923",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/sys-logs/syslog.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/sys-logs/syslog.5.gz",
+      "bytes": 256904,
+      "sha256": "e745e55d4619bba2282ff3f0761ce0e711b01b681ebe2512c6c022d0389a7ea9",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/sys-logs/syslog.5.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/sys-logs/syslog.6.gz",
+      "bytes": 256812,
+      "sha256": "913fc54ebe2e45aab43b86822c27f443f50754a154552da7897d1e4d83b685f0",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/sys-logs/syslog.6.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_11/sys-logs/syslog.7.gz",
+      "bytes": 238271,
+      "sha256": "3318600a57c967340909c986fb30d2d229fccc130ce22edf59d14f433779a615",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_11/sys-logs/syslog.7.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/audit-logs/audit/audit.log",
+      "bytes": 1533391,
+      "sha256": "dabcc6429b1f8b0bbd743332ecf1af112c695edde648d0c5c6283c8b66d6c263",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/audit-logs/audit/audit.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/auth-logs/auth.log",
+      "bytes": 40045,
+      "sha256": "db4c1faa27a3062fa59b0017b2cb511019366d5d05f321d62f9d9c357b60f603",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/auth-logs/auth.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/auth-logs/auth.log.1",
+      "bytes": 96331,
+      "sha256": "30d1dc3a74b1595305e88dc750d6df31827345777305fc5544f8645763d90eec",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/auth-logs/auth.log.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/auth-logs/auth.log.2.gz",
+      "bytes": 9702,
+      "sha256": "71a7cb6a1968a893511c1dde85fd0696eaeafb8dada7c5d28e09deb9073ae36e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/auth-logs/auth.log.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/auth-logs/auth.log.3.gz",
+      "bytes": 47174,
+      "sha256": "8d666e4a33b19b28413efda52bdb055dbba8f65fb68e0cf51df79ef9a544e0aa",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/auth-logs/auth.log.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/sys-logs/syslog",
+      "bytes": 26375,
+      "sha256": "555d4032b29e5308d0b4ad3eb4414ad6064f460bc5f8df777a88e1ba1dfe118f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/sys-logs/syslog"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/sys-logs/syslog.1",
+      "bytes": 737280,
+      "sha256": "8bacdf321c6ca273634a4d341a8945a2fe0c406c5c622230824bf3785dbe526b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/sys-logs/syslog.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/sys-logs/syslog.2.gz",
+      "bytes": 33972,
+      "sha256": "7d4f734bf9ebf2b78ee21dc553615354f527759cde3634b8be15a514dac65474",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/sys-logs/syslog.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/sys-logs/syslog.3.gz",
+      "bytes": 34749,
+      "sha256": "92a75998cf9eb33914a0bee8268c33815dcca8d63ee47812ddff90f351ab933d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/sys-logs/syslog.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/sys-logs/syslog.4.gz",
+      "bytes": 33818,
+      "sha256": "f8d0e25b616a73a8c29f6f092620efb9212d3e34f000306458e180215cf9ce52",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/sys-logs/syslog.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/sys-logs/syslog.5.gz",
+      "bytes": 35073,
+      "sha256": "f4f3fc37673748fd6953ea828f4d415ad6d8f4122d2dc9623e41c1c941b3071f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/sys-logs/syslog.5.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/sys-logs/syslog.6.gz",
+      "bytes": 33804,
+      "sha256": "0f63a8d259ce71d9f8ab22811faa0fec822737ddc36b749fd514bbb8471f0776",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/sys-logs/syslog.6.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_12/sys-logs/syslog.7.gz",
+      "bytes": 35144,
+      "sha256": "44091a48d75a9cb03e507f872a144676c83965684d833d12770b9912fe521428",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_12/sys-logs/syslog.7.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_15/vm17-administrativelogs.csv",
+      "bytes": 2789433,
+      "sha256": "2f3f471dd7cf914daa9b289db33bb5f13c961eb8fed1ec80084a4bd2057b9f61",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_15/vm17-administrativelogs.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_15/vm17-applicationlogs.csv",
+      "bytes": 8656215,
+      "sha256": "6a571e6a9c5a927aa98a4dadf6750d349c54cc542fb7de4ebfd3e2fd5d3bfcb3",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_15/vm17-applicationlogs.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_15/vm17-eventviewer.csv",
+      "bytes": 12470546,
+      "sha256": "d97472ed96091a1c6415c7900953b366ef3c33f96b37f60dea02e987679b9934",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_15/vm17-eventviewer.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_15/vm17-securityevents.csv",
+      "bytes": 27478583,
+      "sha256": "2a098e4dc74b67409db08770b12b2d1918d81e03adfdd9ea584b58fa024d0420",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_15/vm17-securityevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_4/sys-logs/syslog",
+      "bytes": 33645,
+      "sha256": "a6787f9fec9d1346be91eb679363c499f84a6bfe7728717c4d011ca8010630cf",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_4/sys-logs/syslog"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_4/sys-logs/syslog.1",
+      "bytes": 3620351,
+      "sha256": "edf16ce0d670928b5acb055ec11b44113e939f122461b006ff514cc3819db488",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_4/sys-logs/syslog.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_4/sys-logs/syslog.2.gz",
+      "bytes": 196562,
+      "sha256": "1beff5d589b9a976857d380d8cf6f2cc5930a3f9de678c066056e56e1348f4df",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_4/sys-logs/syslog.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_4/sys-logs/syslog.3.gz",
+      "bytes": 194032,
+      "sha256": "a1dd5af371bb130d42984876f8d01142ea9f29fe1b5e6ed5fbb25cf56e4494c8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_4/sys-logs/syslog.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_4/sys-logs/syslog.4.gz",
+      "bytes": 195581,
+      "sha256": "3abf164d136a164265f30a23b5ded873b6176c6c3408f7fd3f99eb7864fee2d5",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_4/sys-logs/syslog.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_4/sys-logs/syslog.5.gz",
+      "bytes": 191899,
+      "sha256": "7528c7de52b3d0596b204f1da9c3b8aaf088a0adf043051593ab0d25a8abedfb",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_4/sys-logs/syslog.5.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_4/sys-logs/syslog.6.gz",
+      "bytes": 193978,
+      "sha256": "e6f8b25851a72dd303a5c51df71c9608094cc4b720ba49cf68c1624184e077e6",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_4/sys-logs/syslog.6.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_4/sys-logs/syslog.7.gz",
+      "bytes": 196205,
+      "sha256": "36d44fffd330669146fb95ba2db74705c96f351935d32ab9217d0b8d2e7ad57d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_4/sys-logs/syslog.7.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_6/sys-logs/syslog",
+      "bytes": 44385,
+      "sha256": "66c6c16fef9b459d8d91d4b5da60b23de9eae551ddf857a19395624f5914d70d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_6/sys-logs/syslog"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_6/sys-logs/syslog.1",
+      "bytes": 3625465,
+      "sha256": "f8d0538a6a401b0dd94f4bf546a50adc8d0592944352bcb13cf9e045cf39c57c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_6/sys-logs/syslog.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_6/sys-logs/syslog.2.gz",
+      "bytes": 197570,
+      "sha256": "824d282087bc5c8b58d95edd70e4c5a492f9bb2374d44951d4b7ef85185b6ccf",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_6/sys-logs/syslog.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_6/sys-logs/syslog.3.gz",
+      "bytes": 194416,
+      "sha256": "4b85fcc17a16123873c4d6647ad06ae35348b77012f17b9c5b9ba5163b6f3109",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_6/sys-logs/syslog.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_6/sys-logs/syslog.4.gz",
+      "bytes": 196607,
+      "sha256": "0be7e1cbc873a114a97ad227a439dac1be90d0a8a693c44213fbfb72d84cd1c8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_6/sys-logs/syslog.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_6/sys-logs/syslog.5.gz",
+      "bytes": 194143,
+      "sha256": "fe228297775aba025413e38667c0e9afe482e9240b16ad84e5875c824ec642ed",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_6/sys-logs/syslog.5.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_6/sys-logs/syslog.6.gz",
+      "bytes": 194124,
+      "sha256": "14faa90579bd5c2896c4a7a3d083a4316b020f246985d26c3225f9744f639b76",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_6/sys-logs/syslog.6.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_1_6/sys-logs/syslog.7.gz",
+      "bytes": 196654,
+      "sha256": "1456df082e3b12482859fb7d232905fcdc32b3b626c83bb2a702ffb3482af120",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_1_6/sys-logs/syslog.7.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_10/sys-logs/syslog",
+      "bytes": 77600,
+      "sha256": "fc1605560fef3fb30797e0aa72cb7272128e2426c2526bf5644a2f2215369eb2",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_10/sys-logs/syslog"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_10/sys-logs/syslog.1",
+      "bytes": 3624278,
+      "sha256": "34db1b60822e15ad7e233760c56b605778274ce077bc98f2f2c78db5131af665",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_10/sys-logs/syslog.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_10/sys-logs/syslog.2.gz",
+      "bytes": 192780,
+      "sha256": "dd25859cad466d7c74766545e19be4a7545ee20d5cad537a6b00c63d35a3c6b7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_10/sys-logs/syslog.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_10/sys-logs/syslog.3.gz",
+      "bytes": 188248,
+      "sha256": "fd6c539a79a32a3ca0b9caf80bfa7524a91c004b9567d515df64363d4204da76",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_10/sys-logs/syslog.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_10/sys-logs/syslog.4.gz",
+      "bytes": 190380,
+      "sha256": "b51a0861bc93340e41746fc57d0585141372cd1766c514a0ca9ddc25980862ea",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_10/sys-logs/syslog.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_10/sys-logs/syslog.5.gz",
+      "bytes": 190482,
+      "sha256": "769d7dc6a8cdc9d2713d8abd5aa740dc4b5031f6b911168881482083a0f5366e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_10/sys-logs/syslog.5.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_10/sys-logs/syslog.6.gz",
+      "bytes": 188793,
+      "sha256": "993d56ebb7781beaa12fe2997d5a519a0e7a7993b67a4de2ebc8a3e0ca792a12",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_10/sys-logs/syslog.6.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_10/sys-logs/syslog.7.gz",
+      "bytes": 190710,
+      "sha256": "9d3b9d1426649dfbb19df10b3ca10513805393d6e43d007167ec4ecf6f74180d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_10/sys-logs/syslog.7.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_17/sys-logs/syslog",
+      "bytes": 98132,
+      "sha256": "ddcf087ec7871fa88df782f5ab9505f60799515100dbc9f113aad49801c74440",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_17/sys-logs/syslog"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_17/sys-logs/syslog.1",
+      "bytes": 4177441,
+      "sha256": "eeec290211b7d3505f736e52ab13d11d8c3cfb6ec3a7536c7ff5f6f0b9561f97",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_17/sys-logs/syslog.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_17/sys-logs/syslog.2.gz",
+      "bytes": 249681,
+      "sha256": "9e0fcd961154ae11893c472fc3445b51fe17788ba9f90c399cf5ae4405011b16",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_17/sys-logs/syslog.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_17/sys-logs/syslog.3.gz",
+      "bytes": 237224,
+      "sha256": "94645203bae7c149e24eea7657a5b9baccc9de629e0fbfcce5ba245605748302",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_17/sys-logs/syslog.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_17/sys-logs/syslog.4.gz",
+      "bytes": 230515,
+      "sha256": "f525d61636fe6a0458f05223f8acf2d237aa8599ace40f8339ad03aead0a5084",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_17/sys-logs/syslog.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_17/sys-logs/syslog.5.gz",
+      "bytes": 240301,
+      "sha256": "e7843eb23cf8305f155dbc770dd1d05cf892c8f40e1b7004878220aa8a793ec4",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_17/sys-logs/syslog.5.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_17/sys-logs/syslog.6.gz",
+      "bytes": 229132,
+      "sha256": "39c5c441ed32dd18f00aad1633ec00ee7cf6d420ea8d8b19c86644fd1ded93d0",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_17/sys-logs/syslog.6.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_17/sys-logs/syslog.7.gz",
+      "bytes": 233925,
+      "sha256": "db81c81aaa0a2b56ae2f39abe7befe82a8223d9f6d5f94dd5417c112254ede51",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_17/sys-logs/syslog.7.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_21/user-ansible/vm27-administrativeevents.csv",
+      "bytes": 8919626,
+      "sha256": "84a83bee68b94cb1bfe4fd0d200205ac7a36f9eca3fcbdd635aafabd410147a0",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_21/user-ansible/vm27-administrativeevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_21/user-ansible/vm27-applicationevents.csv",
+      "bytes": 9452035,
+      "sha256": "c73299d63a67a4fd6a325f29f70aa7cd492bcd973a8bb7e154e80b7612bd2290",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_21/user-ansible/vm27-applicationevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_21/user-ansible/vm27-securityevents.csv",
+      "bytes": 21066732,
+      "sha256": "1026bcfcf9aa0c08b2f5c2ce3f32221347bcf00335b13d4bf87afcf64dc10742",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_21/user-ansible/vm27-securityevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_21/user-ansible/vm27-systemevents.csv",
+      "bytes": 7308271,
+      "sha256": "736265dc127c2bdcc1e00ecc5bf3ddb946d4d65b93668f93ca6826e5bf00c2f5",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_21/user-ansible/vm27-systemevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_21/user-user/vm27-administrativeevents.csv",
+      "bytes": 8913372,
+      "sha256": "604051c9199ee52dd7ef385f510956a8cf2c723fb69f901f540f12f5cd714665",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_21/user-user/vm27-administrativeevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_21/user-user/vm27-applicationevents.csv",
+      "bytes": 9436827,
+      "sha256": "f9efddc6669ac7352fc296736b5f0fd4473f2d4dcb0fb54c09013d8302e66202",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_21/user-user/vm27-applicationevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_21/user-user/vm27-securityevents.csv",
+      "bytes": 27172811,
+      "sha256": "f0a9277ef7bfc6078d076931e721782197aedcc3f2437852aeae9d9c524fd392",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_21/user-user/vm27-securityevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_21/user-user/vm27-systemevents.csv",
+      "bytes": 10621196,
+      "sha256": "a323a6aca220ab02196eec920a4a2e7dbb949237b9493a40548218c58fb8096d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_21/user-user/vm27-systemevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_8/vm28-administrativeevents.csv",
+      "bytes": 7080999,
+      "sha256": "2498b5b02574541d0d689312467fba8c813d10a689330527b4915de6f43c6fb3",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_8/vm28-administrativeevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_8/vm28-applicationevents.csv",
+      "bytes": 8984676,
+      "sha256": "c0c6dc85b59cee643593bcf4b2b7021d0f8880c03fa497c49d4c61a0bfc2626b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_8/vm28-applicationevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_8/vm28-securityevents.csv",
+      "bytes": 27899904,
+      "sha256": "3ac3f930220905e844a39c83b6017604378bfc86bd0925cb07639d3f474dadd4",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_8/vm28-securityevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_2_8/vm28-systemevents.csv",
+      "bytes": 9658353,
+      "sha256": "41cd2437e3bb980454dee97763df8caf9c410bc81fa1afed84966e9e662a6fef",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_2_8/vm28-systemevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.11-dev.log",
+      "bytes": 8038,
+      "sha256": "2c53902bd8f0a67a98800bae737889323e6e216079bf3770517d1804325f8ec2",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.11-dev.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-05-28.log",
+      "bytes": 13762,
+      "sha256": "489553900aeb6bc78da0b5bfbf6139203af8196618356a6abd9e0a247a87745c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-05-28.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-05-31.log",
+      "bytes": 19489,
+      "sha256": "21948c10dd846e24f56cbe183ad633c27aba6ca1e12db951bf8d8276fa73cd02",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-05-31.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-02.log",
+      "bytes": 113697,
+      "sha256": "58ccb33797141dc9da29d2838e6edd6aea7b2bf263c244a0a44465e46cb51ddc",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-02.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-03.log",
+      "bytes": 7108,
+      "sha256": "57d68bb516ba571f8e658825064a339989642385da072b2d448af0e9b8df24eb",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-03.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-04.log",
+      "bytes": 45852,
+      "sha256": "8995741ededc82c6ba3c37fe54b4515ade0317ae93711ee13d68d49bc7109d49",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-04.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-07.log",
+      "bytes": 20662,
+      "sha256": "c36033dfe449b6076ef0b3780e6b615a9ea521ecf23c91863bdb2e80b6826804",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-07.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-09.log",
+      "bytes": 744,
+      "sha256": "6a8466a11c1e964ab5bdd324927186aab5d3235604025e7b2a63e11340770a69",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-09.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-11.log",
+      "bytes": 744,
+      "sha256": "c185621fc3af8807f6f4612d1c4ea5a1f44bcf05872e4d91a54af1ec259d2903",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-11.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-14.log",
+      "bytes": 744,
+      "sha256": "e4635249db8e50b75f0e050cdc831cf06ee2351bb894f330e22b9ecb5a25aed9",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-14.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-15.log",
+      "bytes": 744,
+      "sha256": "631d6e96cf5c2509ebd0950ff1a2ca99d0b598bf7409ec8338aad1f867f5a8d3",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-15.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-16.log",
+      "bytes": 744,
+      "sha256": "ba6fbad05c49da9eb48a4275c2bfaabc83c6c014967ea9dca232d768db6c5657",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-16.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-21.log",
+      "bytes": 140799,
+      "sha256": "5da45465510939e6466f027400fa4b5e9780c117d294130ac9f44cbfba117210",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-21.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-23.log",
+      "bytes": 16791,
+      "sha256": "c623a67f7d0dde59b116d7bb9dce3f82433d4bb53a4fbad83424c110b07966c3",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-23.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-25.log",
+      "bytes": 5276,
+      "sha256": "8b19364de12314b84bdb42b4b282698c563ebf1c28f3e61ba2cd6e7ff5b1324e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-25.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-27.log",
+      "bytes": 5284,
+      "sha256": "826e7c27ce864234755f309c914c19c327aad7cae4c8e2a233dfeb56ee9dcc00",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-27.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-29.log",
+      "bytes": 742,
+      "sha256": "17f5f24bdedf32c18c7cf0dce795205f055294e924fc6105b683c0b6a516e8cb",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-06-29.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-07-01.log",
+      "bytes": 127265,
+      "sha256": "7ff33e1c3f7c0ba8340f841842ebbd3580be99641888a60a18a238c881a09c9e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-07-01.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/kali.10.1.3.112021-07-02.log",
+      "bytes": 20037,
+      "sha256": "fb72aeb7e6a2ae24cf28bc33ca0cedd605a85abaf607902184ff29f60d7c5113",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/kali.10.1.3.112021-07-02.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/sys-logs/syslog",
+      "bytes": 132794,
+      "sha256": "261b3f3c587a32fb8af9f8f2fa0b6636ecd91ac35da15ba8ab25c2a40dd19dfd",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/sys-logs/syslog"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/sys-logs/syslog.1",
+      "bytes": 3631276,
+      "sha256": "2699fb53e41262b12777dd940052413b90bbfe83b4ef1bb763dd687bc8f67dd4",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/sys-logs/syslog.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/sys-logs/syslog.2.gz",
+      "bytes": 201176,
+      "sha256": "6298d14dda201c9b8b83ef2bc03ac962b8e06e0a966a19e2935c7f7e151fba3d",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/sys-logs/syslog.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/sys-logs/syslog.3.gz",
+      "bytes": 200468,
+      "sha256": "7bf07bee723cb43dd4136e141cb62fc635d48c2ce6ad65bbf9d0a239922963c7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/sys-logs/syslog.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/sys-logs/syslog.4.gz",
+      "bytes": 203144,
+      "sha256": "ab81775a37702ae354182d5f9bf1ead5f0e1edac6bc4d62f93e1582ac7c41d75",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/sys-logs/syslog.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/sys-logs/syslog.5.gz",
+      "bytes": 197971,
+      "sha256": "79f20654e5e9b0793c8b7bbffc023860808b36f7e3e89a70ca48a621d63e1e8f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/sys-logs/syslog.5.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/sys-logs/syslog.6.gz",
+      "bytes": 199027,
+      "sha256": "ba2112a16cde606d830b23d7a6ec2062567ba826c719f8169b2104b6d9671405",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/sys-logs/syslog.6.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_11/sys-logs/syslog.7.gz",
+      "bytes": 199249,
+      "sha256": "8040c94b00d29ae7f4312de081b4efaef3f145342d64ac5dc9e854fbd039354a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_11/sys-logs/syslog.7.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/auth-logs/auth.log",
+      "bytes": 3443,
+      "sha256": "f83484b38ae7a2f95093c66117e2441bcd7899f5fa19554fd8cb41e47ba09206",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/auth-logs/auth.log"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/auth-logs/auth.log.1",
+      "bytes": 303674,
+      "sha256": "d8dc05f52f9f31dd7ac3bbd257edb5754fdb2c55ca83d52663d59f7b6d05d420",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/auth-logs/auth.log.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/auth-logs/auth.log.2.gz",
+      "bytes": 32211,
+      "sha256": "bfb246226f68c2f393c83250f8c5bb5e27d3d2450da7d8c8bf5c0dce5c1fbbd8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/auth-logs/auth.log.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/auth-logs/auth.log.3.gz",
+      "bytes": 25071,
+      "sha256": "ace6bbdb2d7806683c5710c17e7a0329cd1a1737a6e09ea0ef9a56a3fae73ddf",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/auth-logs/auth.log.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/auth-logs/auth.log.4.gz",
+      "bytes": 26171,
+      "sha256": "bd2c216a46d36a0d5630be46c67053e3fe0a3c76c9b4758067c92c0f8d1f781b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/auth-logs/auth.log.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/sys-logs/syslog",
+      "bytes": 3291848,
+      "sha256": "1377e9f4a08c51c3a4a88dc763b8156fc8e6649b977851a9dbb780cf600671e5",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/sys-logs/syslog"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/sys-logs/syslog.1",
+      "bytes": 3433996,
+      "sha256": "ce8dd22aae10bcb86dbe7f47a7935bd6e2fa515ac3d4cb1f978fc02168f34e5c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/sys-logs/syslog.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/sys-logs/syslog.2.gz",
+      "bytes": 195390,
+      "sha256": "53a4e1af481f5f6bb7ea163a0a178fc847406c16f07e69b5b3bdf228faddb943",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/sys-logs/syslog.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/sys-logs/syslog.3.gz",
+      "bytes": 196089,
+      "sha256": "5748c6bdff80dcf962d49b2466339fc63cd3ae08be8da2fd45b1a37dbc7fcd62",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/sys-logs/syslog.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/sys-logs/syslog.4.gz",
+      "bytes": 198037,
+      "sha256": "f019a3964f08c3277cc516e9b9132c5b5a88df98feca5ec0d2d3368323bbe332",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/sys-logs/syslog.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/sys-logs/syslog.5.gz",
+      "bytes": 198208,
+      "sha256": "0d025f67d3773a79ddea5e7d3f0542922673d64bc7c8b771c007126be6977026",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/sys-logs/syslog.5.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/sys-logs/syslog.6.gz",
+      "bytes": 198658,
+      "sha256": "dbd53003a8581248349b930ff024046062fa949d31e15ed10be82e5831c10935",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/sys-logs/syslog.6.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_12/sys-logs/syslog.7.gz",
+      "bytes": 196617,
+      "sha256": "f80c63e5f8a39cf1ac37f86ec83ac349819fd8c98a4690c12bab372df1936de4",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_12/sys-logs/syslog.7.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_17/user-ansible/vm37-administrativeevents.csv",
+      "bytes": 9271111,
+      "sha256": "5c023e70bf328b199a360d1e91613fbba7ab73f9bb3ba9f11b4d3b655a912aae",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_17/user-ansible/vm37-administrativeevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_17/user-ansible/vm37-applicationevents.csv",
+      "bytes": 9357031,
+      "sha256": "59866a46ad735359f268bdaf8a986941ef953e7960c0d654714a93a8d509398c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_17/user-ansible/vm37-applicationevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_17/user-ansible/vm37-securityevents.csv",
+      "bytes": 26755989,
+      "sha256": "74c6834d831cb47a52ecae57164e4bcfc900d19914c32a5f64c325cc23c1e2d6",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_17/user-ansible/vm37-securityevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_17/user-ansible/vm37-systemevents.csv",
+      "bytes": 11002385,
+      "sha256": "242fc63b69eb56e7d3f2c9d292b560604d4476c55934fcbaa9e36613dcec0543",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_17/user-ansible/vm37-systemevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_17/user-user/vm37-administrativeevents.csv",
+      "bytes": 9275844,
+      "sha256": "b0cd0bb3ea413754366f0bd628c43d8d3bafa84914c623919e4653f058bd8e14",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_17/user-user/vm37-administrativeevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_17/user-user/vm37-applicationevents.csv",
+      "bytes": 9371588,
+      "sha256": "3b0c62b259d19d1af0f14a5f341049bb0fafdef77cefcf386478a29e53a9a9df",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_17/user-user/vm37-applicationevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_17/user-user/vm37-securityevents.csv",
+      "bytes": 26740703,
+      "sha256": "2189aa5ad5dc937a66b8c80b733c6b3b5f77c69f8cf1a8438c0054cac56e7aa2",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_17/user-user/vm37-securityevents.csv"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_8/sys-logs/syslog",
+      "bytes": 3696845,
+      "sha256": "5032bdc33eec0c378fff3a036d2410fe57f91c9275d542b9412481d37f70d766",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_8/sys-logs/syslog"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_8/sys-logs/syslog.1",
+      "bytes": 3487244,
+      "sha256": "6637c819255e5c0b9bbe64a95d8f4609ef41982583f730fc97c0c56df4707639",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_8/sys-logs/syslog.1"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_8/sys-logs/syslog.2.gz",
+      "bytes": 197308,
+      "sha256": "c56631d4fa1c6acb92a3a818b5719e3cbe1f8cd8e8f9ae99c367d2e8bce884c0",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_8/sys-logs/syslog.2.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_8/sys-logs/syslog.3.gz",
+      "bytes": 203192,
+      "sha256": "09a0fe163ca25b65dcf78692e91c65fa843c239bb90987fa7ce05fa29f77763a",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_8/sys-logs/syslog.3.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_8/sys-logs/syslog.4.gz",
+      "bytes": 196402,
+      "sha256": "0c3fd0b6e78e93610bfff41498658d516582f37b9e0b57eb2939482eb77d86d5",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_8/sys-logs/syslog.4.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_8/sys-logs/syslog.5.gz",
+      "bytes": 197226,
+      "sha256": "4cf44bd59d81d995b2e3d43050c636ed0a9cdbc6982ba30ad4bc1e81cacd65f2",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_8/sys-logs/syslog.5.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_8/sys-logs/syslog.6.gz",
+      "bytes": 197036,
+      "sha256": "3e1e2cb9330132bd8ccc4889fd1e1ebbeec25d8169d3d4c0018249e84eda1d6f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_8/sys-logs/syslog.6.gz"
+    },
+    {
+      "key": "raw/host-logs/10_1_3_8/sys-logs/syslog.7.gz",
+      "bytes": 195582,
+      "sha256": "67c8f80090f3b56b9bcb48fd9cb917e1cafad65e10b34012db16ca996162e63e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/host-logs/10_1_3_8/sys-logs/syslog.7.gz"
+    },
+    {
+      "key": "raw/network-captures/Week5_Day4_06242021/net1013x.pcap",
+      "bytes": 130875392,
+      "sha256": "7920112c486bcabd1fae1518ab0368f98d92f792298fdb335ef989f5afcfd23f",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/network-captures/Week5_Day4_06242021/net1013x.pcap"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.1.log",
+      "bytes": 1284,
+      "sha256": "a25b5dd0f57e220703929ade10c94cf6e6bc3fbe58c04311b09cba323d0d7a0b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.1.log"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log",
+      "bytes": 210186,
+      "sha256": "fa8b9f05ed4fbfb0601d6b0f9a20bf0a416d8f04ed813738b52a8e0dba73712e",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1622741859",
+      "bytes": 150,
+      "sha256": "f522a05b6e258c8f5ffc4dc16823aa35a37bdf71e96efd62c48c0a56346c9fe1",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1622741859"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1622742975",
+      "bytes": 24417,
+      "sha256": "2358f39ca61cbdf43ecaf2b142327f0607feeb25206fb398cd1ff239cda601c4",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1622742975"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1622743074",
+      "bytes": 2976,
+      "sha256": "9a9c9f0f7c34a98dd17bdbf2e6d66c2243ef1b91dd18622c4ad595fd9e4159a7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1622743074"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1622743088",
+      "bytes": 6180,
+      "sha256": "1c12a60f308e80c82fcf82ebe50869ecc147c2b854cc46732545fa5daf0c265c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1622743088"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1622743099",
+      "bytes": 400,
+      "sha256": "ff9dffc1590dbf850b2a9b2eef3fde1666c22d2148941d0022e917497aef7452",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1622743099"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1622743111",
+      "bytes": 14210,
+      "sha256": "9c7a45920e6110b351a4278b6b3e89a3f18c0dffe86ca4f479563831fd90ffd7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1622743111"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1622743468",
+      "bytes": 35311,
+      "sha256": "951c5ef5391c9308871aca33a1cad518f24a46f94b2f64e239e6926d84b383f9",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1622743468"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1623367727",
+      "bytes": 153547,
+      "sha256": "00b040199716792f3d3a4a39255a6c1e19b2c0dc292b4b636c22ec34e99d60b7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1623367727"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1623367735",
+      "bytes": 21921,
+      "sha256": "223e69e344e87ced271b81d24c1ecd897dd8786102419910aad9023752798ee6",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1623367735"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1623367742",
+      "bytes": 12960,
+      "sha256": "92c8bd47faeb02ccd95d5d73cc388ec08433f214d61918c0b3a9c7aed043c662",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1623367742"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1623367754",
+      "bytes": 38564,
+      "sha256": "e11456dc9dbd1d4b441cd53f245fc7872fb47db85f7cdc55b3637861deea1125",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1623367754"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1623367760",
+      "bytes": 1652822,
+      "sha256": "216ad971c68286db1a6bf8dca89b994438181e7d169e33c092a30f3b5ffdf00b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1623367760"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1625066634",
+      "bytes": 197744,
+      "sha256": "db8a22b0cbaedc516abece290018b0566ad42e79a890ba8a4a9106aa4c26ec38",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1625066634"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1625066650",
+      "bytes": 86264,
+      "sha256": "0cfe3997c046a0b40cdf43678adfc41714dc7a5c097c14b21d7ecc5146a340c8",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1625066650"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1625066658",
+      "bytes": 282197,
+      "sha256": "e4970d41f09886de1780bcf9840e28a495716c20d99c8958bdbdc366afdd566b",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1625066658"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1625066667",
+      "bytes": 10039870,
+      "sha256": "d3ebfafa62e9800c4037dbd094b484383780c4336440ec94c997a7883770123c",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1625066667"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1625066675",
+      "bytes": 19964,
+      "sha256": "682059b8215a48f46b9df3d0de76c2249726d0973f071c40530c06b7a4974ef3",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1625066675"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1625066685",
+      "bytes": 25560,
+      "sha256": "8e9bce88f1fbf78b23134068eee17b45f4ee327d56793108e6bb19521a417be4",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1625066685"
+    },
+    {
+      "key": "raw/nids/snort-logs/snort.log.1625102456",
+      "bytes": 478,
+      "sha256": "e59f123c501185a496c5b90822adaaa6a84a7e4f0ee30255cdd64109859726e7",
+      "source_url": "https://dapt2021.s3.amazonaws.com/raw/nids/snort-logs/snort.log.1625102456"
+    }
+  ],
+  "total_downloaded_bytes": 4240900892,
+  "file_count": 327
+}
