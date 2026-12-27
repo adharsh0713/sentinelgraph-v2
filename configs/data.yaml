@@ -1,8 +1,13 @@
-# Dataset configuration. Values are filled in during Phase 1 (dataset
-# qualification); no dataset is assumed suitable before that audit passes.
+# Dataset configuration, set by the Phase 1 qualification audit
+# (docs/v2/dataset_decision.md: PARTIAL).
 dataset:
-  name: null
-  source_url: null
-  licence: null
-  local_path: null
+  name: Unraveled (DAPT2021)
+  source_url: https://dapt2021.s3.amazonaws.com/README.txt
+  licence: >-
+    No explicit licence verified from primary source as of 2026-12-27;
+    research use with citation, no redistribution of data or derived
+    fixtures. See data/README.md.
+  local_path: null  # set locally; data lives outside git, mirroring bucket keys
   manifest: data/manifests/dataset_manifest.json
+  audit_report: reports/v2/dataset_audit.json
+  gate: PARTIAL

@@ -1,0 +1,506 @@
+{
+  "dataset": "Unraveled (DAPT2021)",
+  "audit_date_utc": "2026-12-27",
+  "flows": {
+    "files": 173,
+    "rows": 6877157,
+    "columns": 89,
+    "column_names": [
+      "id",
+      "expiration_id",
+      "src_ip",
+      "src_mac",
+      "src_oui",
+      "src_port",
+      "dst_ip",
+      "dst_mac",
+      "dst_oui",
+      "dst_port",
+      "protocol",
+      "ip_version",
+      "vlan_id",
+      "tunnel_id",
+      "bidirectional_first_seen_ms",
+      "bidirectional_last_seen_ms",
+      "bidirectional_duration_ms",
+      "bidirectional_packets",
+      "bidirectional_bytes",
+      "src2dst_first_seen_ms",
+      "src2dst_last_seen_ms",
+      "src2dst_duration_ms",
+      "src2dst_packets",
+      "src2dst_bytes",
+      "dst2src_first_seen_ms",
+      "dst2src_last_seen_ms",
+      "dst2src_duration_ms",
+      "dst2src_packets",
+      "dst2src_bytes",
+      "bidirectional_min_ps",
+      "bidirectional_mean_ps",
+      "bidirectional_stddev_ps",
+      "bidirectional_max_ps",
+      "src2dst_min_ps",
+      "src2dst_mean_ps",
+      "src2dst_stddev_ps",
+      "src2dst_max_ps",
+      "dst2src_min_ps",
+      "dst2src_mean_ps",
+      "dst2src_stddev_ps",
+      "dst2src_max_ps",
+      "bidirectional_min_piat_ms",
+      "bidirectional_mean_piat_ms",
+      "bidirectional_stddev_piat_ms",
+      "bidirectional_max_piat_ms",
+      "src2dst_min_piat_ms",
+      "src2dst_mean_piat_ms",
+      "src2dst_stddev_piat_ms",
+      "src2dst_max_piat_ms",
+      "dst2src_min_piat_ms",
+      "dst2src_mean_piat_ms",
+      "dst2src_stddev_piat_ms",
+      "dst2src_max_piat_ms",
+      "bidirectional_syn_packets",
+      "bidirectional_cwr_packets",
+      "bidirectional_ece_packets",
+      "bidirectional_urg_packets",
+      "bidirectional_ack_packets",
+      "bidirectional_psh_packets",
+      "bidirectional_rst_packets",
+      "bidirectional_fin_packets",
+      "src2dst_syn_packets",
+      "src2dst_cwr_packets",
+      "src2dst_ece_packets",
+      "src2dst_urg_packets",
+      "src2dst_ack_packets",
+      "src2dst_psh_packets",
+      "src2dst_rst_packets",
+      "src2dst_fin_packets",
+      "dst2src_syn_packets",
+      "dst2src_cwr_packets",
+      "dst2src_ece_packets",
+      "dst2src_urg_packets",
+      "dst2src_ack_packets",
+      "dst2src_psh_packets",
+      "dst2src_rst_packets",
+      "dst2src_fin_packets",
+      "application_name",
+      "application_category_name",
+      "application_is_guessed",
+      "requested_server_name",
+      "client_fingerprint",
+      "server_fingerprint",
+      "user_agent",
+      "content_type",
+      "Activity",
+      "Stage",
+      "DefenderResponse",
+      "Signature"
+    ],
+    "benign_rows": 6779914,
+    "malicious_rows": 97243,
+    "malicious_fraction": 0.01414,
+    "stage_counts": {
+      "Benign": 6779914,
+      "Reconnaissance": 34796,
+      "Lateral Movement": 27445,
+      "Establish Foothold": 27118,
+      "Data Exfiltration": 7522,
+      "Cover up": 362
+    },
+    "signature_counts": {
+      "None": 6779914,
+      "APT": 63125,
+      "AA": 34111,
+      "nan": 7
+    },
+    "activity_counts": {
+      "Normal": 6779914,
+      "Maintain Access": 27128,
+      "Encrypted Channel: Symmetric Cryptography": 27111,
+      "Bruteforce: Password Guessing": 22656,
+      "Active Scanning: Scanning IP Blocks": 11450,
+      "Data Transfer Size Limits": 6988,
+      "Remote System Discovery": 1002,
+      "Exfiltration over C2 channel": 446,
+      "Remove Traces": 362,
+      "Unsecured Credentials": 88,
+      "Hijack Execution Flow: Path Interception by PATH Environment Variable": 7,
+      "Active Scanning: Vulnerability Scanning": 5
+    },
+    "defender_response_counts": {
+      "Benign": 6842361,
+      "Detected": 34796
+    },
+    "stage_x_signature": {
+      "Benign | None": 6779914,
+      "Cover up | APT": 362,
+      "Data Exfiltration | APT": 7522,
+      "Establish Foothold | APT": 27111,
+      "Establish Foothold | nan": 7,
+      "Lateral Movement | APT": 27445,
+      "Reconnaissance | AA": 34111,
+      "Reconnaissance | APT": 685
+    },
+    "defender_x_stage": {
+      "Benign | Benign": 6779914,
+      "Benign | Cover up": 362,
+      "Benign | Data Exfiltration": 7522,
+      "Benign | Establish Foothold": 27118,
+      "Benign | Lateral Movement": 27445,
+      "Detected | Reconnaissance": 34796
+    },
+    "activity_x_stage": {
+      "Active Scanning: Scanning IP Blocks | Reconnaissance": 11450,
+      "Active Scanning: Vulnerability Scanning | Reconnaissance": 5,
+      "Bruteforce: Password Guessing | Reconnaissance": 22656,
+      "Data Transfer Size Limits | Data Exfiltration": 6988,
+      "Encrypted Channel: Symmetric Cryptography | Establish Foothold": 27111,
+      "Exfiltration over C2 channel | Data Exfiltration": 446,
+      "Hijack Execution Flow: Path Interception by PATH Environment Variable | Establish Foothold": 7,
+      "Maintain Access | Lateral Movement": 27128,
+      "Normal | Benign": 6779914,
+      "Remote System Discovery | Lateral Movement": 317,
+      "Remote System Discovery | Reconnaissance": 685,
+      "Remove Traces | Cover up": 362,
+      "Unsecured Credentials | Data Exfiltration": 88
+    },
+    "time_ranges_utc": {
+      "overall": {
+        "first": "2021-05-26T18:02:56.753000+00:00",
+        "last": "2021-07-06T06:42:18.440000+00:00"
+      },
+      "signature:AA": {
+        "first": "2021-06-27T22:57:33.140000+00:00",
+        "last": "2021-07-01T01:19:09.148000+00:00"
+      },
+      "signature:APT": {
+        "first": "2021-05-26T19:25:02.149000+00:00",
+        "last": "2021-07-06T06:33:46.442000+00:00"
+      },
+      "signature:None": {
+        "first": "2021-05-26T18:02:56.753000+00:00",
+        "last": "2021-07-06T06:42:18.440000+00:00"
+      },
+      "signature:nan": {
+        "first": "2021-06-25T18:57:36.632000+00:00",
+        "last": "2021-06-29T21:00:51.761000+00:00"
+      },
+      "stage:Benign": {
+        "first": "2021-05-26T18:02:56.753000+00:00",
+        "last": "2021-07-06T06:42:18.440000+00:00"
+      },
+      "stage:Cover up": {
+        "first": "2021-07-02T20:47:25.972000+00:00",
+        "last": "2021-07-02T22:29:09.151000+00:00"
+      },
+      "stage:Data Exfiltration": {
+        "first": "2021-06-21T23:36:16.594000+00:00",
+        "last": "2021-07-06T06:33:46.442000+00:00"
+      },
+      "stage:Establish Foothold": {
+        "first": "2021-06-22T06:58:01.383000+00:00",
+        "last": "2021-07-03T00:16:29.385000+00:00"
+      },
+      "stage:Lateral Movement": {
+        "first": "2021-05-26T19:25:02.149000+00:00",
+        "last": "2021-07-03T00:36:32.057000+00:00"
+      },
+      "stage:Reconnaissance": {
+        "first": "2021-06-03T20:39:21.601000+00:00",
+        "last": "2021-07-01T01:19:09.148000+00:00"
+      }
+    },
+    "per_day": {
+      "Week1_Day1-2_05262021-05272021": {
+        "rows": 238202,
+        "malicious": 28
+      },
+      "Week1_Day3_05282021": {
+        "rows": 138302,
+        "malicious": 0
+      },
+      "Week1_Day4_05292021": {
+        "rows": 55324,
+        "malicious": 0
+      },
+      "Week1_Day5_05302021": {
+        "rows": 48807,
+        "malicious": 0
+      },
+      "Week2_Day1_05312021": {
+        "rows": 146791,
+        "malicious": 0
+      },
+      "Week2_Day2_06012021": {
+        "rows": 4160,
+        "malicious": 0
+      },
+      "Week2_Day3_06022021": {
+        "rows": 569848,
+        "malicious": 0
+      },
+      "Week2_Day4_06032021": {
+        "rows": 382309,
+        "malicious": 131
+      },
+      "Week2_Day5-7_06042021-06062021": {
+        "rows": 304217,
+        "malicious": 291
+      },
+      "Week3_Day1_06072021": {
+        "rows": 339142,
+        "malicious": 162
+      },
+      "Week3_Day2_06082021": {
+        "rows": 101883,
+        "malicious": 45
+      },
+      "Week3_Day3_06092021": {
+        "rows": 217021,
+        "malicious": 62
+      },
+      "Week3_Day4_06102021": {
+        "rows": 102590,
+        "malicious": 38
+      },
+      "Week3_Day5-7_06112021-06132021": {
+        "rows": 388276,
+        "malicious": 32
+      },
+      "Week4_Day03_06162021": {
+        "rows": 277530,
+        "malicious": 20
+      },
+      "Week4_Day1_06152021": {
+        "rows": 215747,
+        "malicious": 18
+      },
+      "Week4_Day2_06152021": {
+        "rows": 186930,
+        "malicious": 20
+      },
+      "Week4_Day3_7_06162021_06202021": {
+        "rows": 404455,
+        "malicious": 24
+      },
+      "Week4_Day4_06172021": {
+        "rows": 230340,
+        "malicious": 18
+      },
+      "Week5_Day1_06212021": {
+        "rows": 288462,
+        "malicious": 969
+      },
+      "Week5_Day2_06222021": {
+        "rows": 168160,
+        "malicious": 3561
+      },
+      "Week5_Day3_06232021": {
+        "rows": 159370,
+        "malicious": 5490
+      },
+      "Week5_Day4_06242021": {
+        "rows": 54875,
+        "malicious": 5835
+      },
+      "Week5_Day5-6_06252021-06262021": {
+        "rows": 333094,
+        "malicious": 11665
+      },
+      "Week5_Day6_06272021": {
+        "rows": 63282,
+        "malicious": 10614
+      },
+      "Week6_Day2_06292021": {
+        "rows": 480778,
+        "malicious": 39877
+      },
+      "Week6_Day3_06302021": {
+        "rows": 364710,
+        "malicious": 12169
+      },
+      "Week6_Day4_07012021": {
+        "rows": 156651,
+        "malicious": 3366
+      },
+      "Week6_Day5_07022021_part1": {
+        "rows": 99863,
+        "malicious": 0
+      },
+      "Week6_Day5_07022021_part2": {
+        "rows": 167571,
+        "malicious": 1420
+      },
+      "Week6_Day6-7_07032021-07042021": {
+        "rows": 188467,
+        "malicious": 1388
+      }
+    },
+    "per_subnet_file": {
+      "net1011x": {
+        "rows": 1792756,
+        "malicious": 0
+      },
+      "net1012x": {
+        "rows": 734331,
+        "malicious": 0
+      },
+      "net1013x": {
+        "rows": 1072368,
+        "malicious": 34122
+      },
+      "net1014x": {
+        "rows": 210371,
+        "malicious": 2948
+      },
+      "net1015x": {
+        "rows": 175662,
+        "malicious": 1156
+      },
+      "netgw": {
+        "rows": 2891669,
+        "malicious": 59017
+      }
+    },
+    "episodes_by_signature": {
+      "AA": {
+        "malicious_flows": 34111,
+        "first": "2021-06-27T22:57:33.140000+00:00",
+        "last": "2021-07-01T01:19:09.148000+00:00",
+        "stage_first_seen_utc": {
+          "Reconnaissance": "2021-06-27T22:57:33.140000+00:00"
+        },
+        "episodes_gap_1h": 6,
+        "episodes_gap_6h": 5,
+        "episodes_gap_24h": 1
+      },
+      "APT": {
+        "malicious_flows": 63125,
+        "first": "2021-05-26T19:25:02.149000+00:00",
+        "last": "2021-07-06T06:33:46.442000+00:00",
+        "stage_first_seen_utc": {
+          "Lateral Movement": "2021-05-26T19:25:02.149000+00:00",
+          "Reconnaissance": "2021-06-03T20:39:21.601000+00:00",
+          "Data Exfiltration": "2021-06-21T23:36:16.594000+00:00",
+          "Establish Foothold": "2021-06-22T06:58:01.383000+00:00",
+          "Cover up": "2021-07-02T20:47:25.972000+00:00"
+        },
+        "episodes_gap_1h": 45,
+        "episodes_gap_6h": 17,
+        "episodes_gap_24h": 5
+      },
+      "nan": {
+        "malicious_flows": 7,
+        "first": "2021-06-25T18:57:36.632000+00:00",
+        "last": "2021-06-29T21:00:51.761000+00:00",
+        "stage_first_seen_utc": {
+          "Establish Foothold": "2021-06-25T18:57:36.632000+00:00"
+        },
+        "episodes_gap_1h": 4,
+        "episodes_gap_6h": 2,
+        "episodes_gap_24h": 2
+      }
+    },
+    "unique_src_ips_benign": 5937,
+    "unique_src_ips_malicious": 6,
+    "unique_dst_ips_malicious": 5,
+    "src_ips_both_benign_and_malicious": 6,
+    "malicious_src_ip_counts": {
+      "10.8.10.87": 34111,
+      "10.1.3.8": 27874,
+      "192.168.0.11": 27135,
+      "10.1.3.17": 7438,
+      "10.8.10.76": 551,
+      "10.8.10.70": 134
+    },
+    "malicious_dst_ip_counts": {
+      "10.8.10.84": 60019,
+      "192.168.0.11": 31848,
+      "10.1.4.16": 2948,
+      "10.1.5.21": 2421,
+      "10.8.10.79": 7
+    },
+    "exact_duplicate_flow_keys_across_files": 13963,
+    "monotonic_violations_within_files": 1658816,
+    "negative_duration_rows": 0,
+    "last_before_first_rows": 0,
+    "missing_label_rows": 0,
+    "malformed_field_count_rows": 13169,
+    "malformed_note": "Rows whose field count differs from the header, caused by unquoted commas in user_agent; labels recovered from the last four fields."
+  },
+  "host_logs_raw": {
+    "note": "Raw host logs in the bucket are unlabelled; processed/labelled host logs are not present under processed/host-logs/ in S3.",
+    "files": 130,
+    "total_bytes": 361044062,
+    "total_lines_or_rows": 928244,
+    "files_by_host": {
+      "10_1_1_11": 14,
+      "10_1_1_12": 13,
+      "10_1_1_15": 4,
+      "10_1_1_4": 8,
+      "10_1_1_6": 8,
+      "10_1_2_10": 8,
+      "10_1_2_17": 8,
+      "10_1_2_21": 8,
+      "10_1_2_8": 4,
+      "10_1_3_11": 27,
+      "10_1_3_12": 13,
+      "10_1_3_17": 7,
+      "10_1_3_8": 8
+    },
+    "files_by_kind": {
+      "audit": 2,
+      "auth": 14,
+      "kali-attacker": 19,
+      "syslog": 72,
+      "windows-other": 17,
+      "windows-security": 6
+    },
+    "linux_log_epoch_range_utc_assuming_2021_syslog": {
+      "first": "2021-05-24T06:29:27+00:00",
+      "last": "2021-07-13T06:03:24+00:00"
+    },
+    "windows_csv_rows": 561742,
+    "windows_date_range_local_naive": {
+      "first": "2020-07-27T16:50:24",
+      "last": "2021-07-17T22:53:00",
+      "unparsed_rows": 0,
+      "note": "12-hour clock with AM/PM, no timezone in the source; alignment to UTC flow timestamps needs an explicit offset assumption and verification."
+    }
+  },
+  "snort_processed": {
+    "present": true,
+    "bytes": 12615103,
+    "magic_hex": "d4c3b2a1",
+    "format": "pcap (libpcap magic d4c3b2a1), not text Snort alerts",
+    "lines_if_read_as_text": 361045,
+    "first_lines": [
+      "\ufffd\u00f2\ufffd\u0002\u0000\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffd\u0000\u0000\u0001\u0000\u0000\u0000\ufffd\ufffd`\ufffd\u0014\u000b\u0000J\u0000\u0000\u0000J\u0000\u0000\u0000\ufffd\u0016>-\ufffdR\ufffd\u0016>o\ufffd\ufffd\b\u0000E\u0000\u0000<\ufffdK@\u0000;\u0006\u001f\u0001",
+      "\b",
+      "W"
+    ]
+  },
+  "pcap_flow_alignment": {
+    "pcap_file": "net1013x.pcap",
+    "pcap_bytes": 130875392,
+    "flow_file": "net1013x_Flow_labeled.csv",
+    "packets_in_capture": 257356,
+    "capture_time_range_utc": {
+      "first": "2021-06-24T07:05:02.905000+00:00",
+      "last": "2021-06-25T07:21:30.454000+00:00"
+    },
+    "malicious_flows_in_file": 2914,
+    "benign_flows_in_file": 6948,
+    "malicious_sample": {
+      "sampled": 200,
+      "with_at_least_one_packet_in_window": 200,
+      "packet_count_exactly_matches_flow": 200
+    },
+    "benign_sample": {
+      "sampled": 200,
+      "with_at_least_one_packet_in_window": 198,
+      "packet_count_exactly_matches_flow": 198
+    },
+    "match_rule": "5-tuple either direction, packet timestamp within [flow_first_seen - 1s, flow_last_seen + 1s]"
+  }
+}
