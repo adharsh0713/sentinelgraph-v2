@@ -14,15 +14,17 @@ python scripts/audit_dataset.py --data-dir <unraveled-dir> \
 
 ## Headline verdict
 
-**PARTIAL.** Unraveled is usable as a development benchmark for future
-attack-presence forecasting and, with caps, stage progression. It does not
-support the conditional onset-hazard (early-warning) target as formulated:
+**PARTIAL** (accepted 2026-12-27 with reduced scope; see
+`dataset_decision.md`). Unraveled is usable as a development benchmark for
+same-campaign future attack-presence forecasting and, exploratory only,
+dataset-native stage prediction. It does not support conditional onset
+hazard or any early-warning claim:
 the APT campaign is already active on the first capture day, and there are
 only two attacker signatures in the flow labels, one of which performs
 reconnaissance only. Several catalogue descriptions of this dataset do not
 match the distributed data (signature names, stage set, size, labelled host
 logs, Snort format); details below. The per-target decision is in
-`dataset_decision.md`. Phase 2 does not begin until this audit is reviewed.
+`dataset_decision.md`. Phase 2 does not begin; research is paused pending resource allocation.
 
 ## Provenance and download route
 

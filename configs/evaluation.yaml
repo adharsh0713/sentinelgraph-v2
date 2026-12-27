@@ -1,11 +1,21 @@
-# Evaluation protocol. The sealed confirmation partition is reserved before
-# any modelling and recorded in the exposure ledger (see
-# docs/v2/problem_formulation.md, claim boundaries).
+# Evaluation protocol, reduced scope accepted 2026-12-27 after the Phase 1
+# PARTIAL dataset audit (docs/v2/dataset_decision.md). The sealed
+# confirmation partition is reserved before any modelling and recorded in
+# the exposure ledger; it confirms same-campaign performance only.
+scope:
+  evaluation: same_campaign_future_presence_only
+  onset_hazard: descoped  # no early-warning claim; burst resumption is not onset
+  stage_prediction: exploratory_dataset_native_only  # not validated MITRE progression
+  second_dataset: not_acquired
 splits:
   strategy: chronological
   sealed_confirmation_reserved_before_modelling: true
   exposure_ledger: docs/v2/exposure_ledger.md
+  limitation: >-
+    One timeline, two campaigns: a sealed chronological tail confirms
+    same-campaign performance only, never unseen-campaign generalisation.
 targets:
   - future_attack_presence
-  - conditional_onset_hazard
-  - future_attack_progression
+  - dataset_native_stage_exploratory
+mandatory_baselines:
+  - persistence

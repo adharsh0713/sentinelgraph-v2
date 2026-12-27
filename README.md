@@ -3,25 +3,37 @@
 Can the near future of a network under attack be simulated well enough to
 forecast infiltration before it completes? SentinelGraph v2 learns a
 state-transition (world) model of network telemetry, `P(S_t+1 | S_t)`, rolls
-it forward K steps, and forecasts three separate targets from observed and
-simulated trajectories:
+it forward K steps, and forecasts future malicious activity from observed
+and simulated trajectories. The Phase 1 dataset audit (below) reduced the
+scope to what the qualified data can support:
 
 1. **Future attack presence** — will malicious activity be present in a
-   future window?
-2. **Conditional onset hazard** — given no attack yet, what is the
-   probability an attack begins in the next window?
-3. **Future attack progression** — which attack stages or techniques are
-   likely to appear next?
+   future window? Evaluated only as same-campaign future-presence
+   prediction, always against a mandatory persistence baseline.
+2. **Dataset-native stage prediction (exploratory)** — which of the
+   dataset's own stage labels appear next? This is exploratory research
+   only; it is not validated MITRE ATT&CK progression.
 
-Each target has its own evaluation gate. A good state-dynamics score never
-substitutes for a failed risk or progression result, and no early-warning or
-MITRE-progression claim is made without its own passing gate.
+Conditional onset hazard and all early-warning claims are **descoped**:
+the qualified dataset contains no usable attack onset (the APT campaign is
+already active 82 minutes after capture start, leaving one observable
+onset), and activity-burst resumption is not attack onset. No second
+dataset will be acquired for this. A good state-dynamics score never
+substitutes for a failed risk result.
 
 ## Status
 
-Phase 0 (project setup and specification). No model results exist yet; this
-README reports results only after they are verified. Development proceeds in
-phases, each merged through a pull request after its acceptance gate passes:
+**Phase 1 complete — research paused pending resource allocation.** The
+Unraveled (DAPT2021) dataset audit closed with a PARTIAL gate (presence
+PARTIAL, onset FAIL, progression PARTIAL), accepted 2026-12-27 with the
+reduced scope above; see `reports/v2/phase1_completion_report.md`. No model
+results exist yet. Phase 2 has not begun and does not begin until one of
+the reopening conditions holds: explicitly allocated spare hours, a better
+onset-annotated dataset, or a specific testable question on the existing
+Unraveled data. The phase plan below is the original plan, retained for
+reference; phases 2-9 are paused and their scope is reduced as described
+above (no onset/early-warning target, stage prediction exploratory only,
+same-campaign evaluation only, persistence baseline mandatory).
 
 | Phase | Scope | Gate |
 | --- | --- | --- |
@@ -31,7 +43,7 @@ phases, each merged through a pull request after its acceptance gate passes:
 | 3 | Targets, labels, temporal splits | Label provenance and split protocol frozen |
 | 4 | Baseline experiments | Baselines reproduce saved metrics |
 | 5 | World model | K-step dynamics vs persistence and ridge references |
-| 6 | Infiltration and MITRE forecasting | Independent risk and progression gates |
+| 6 | Presence forecasting; exploratory dataset-native stage prediction | Independent risk gate; no MITRE-progression claim |
 | 7 | Explainability | Measurable faithfulness under perturbation |
 | 8 | Offline application | Clean-machine offline inference |
 | 9 | Independent evaluation and release | Sealed confirmation run, full manifest published |
@@ -87,7 +99,8 @@ gate stated explicitly.
 
 ## Licence
 
-Code is MIT-licensed (see `LICENSE`). Any dataset used by this project keeps
-its own licence, verified from its primary source and recorded in
-`data/README.md`; dataset files are never redistributed through this
-repository.
+Code is MIT-licensed (see `LICENSE`). The Unraveled dataset licence is
+**unverified**: no explicit licence was verified from a primary source as
+of 2026-12-27 (research use with citation, no redistribution). The MIT code
+licence does not apply to the dataset. See `data/README.md`; dataset files
+are never redistributed through this repository.

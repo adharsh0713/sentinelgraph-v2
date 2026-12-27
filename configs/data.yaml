@@ -4,7 +4,7 @@ dataset:
   name: Unraveled (DAPT2021)
   source_url: https://dapt2021.s3.amazonaws.com/README.txt
   licence: >-
-    No explicit licence verified from primary source as of 2026-12-27;
+    UNVERIFIED: no explicit licence verified from primary source as of 2026-12-27;
     research use with citation, no redistribution of data or derived
     fixtures. See data/README.md.
   local_path: null  # set locally; data lives outside git, mirroring bucket keys

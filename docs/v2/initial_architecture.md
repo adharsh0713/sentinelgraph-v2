@@ -1,8 +1,12 @@
 # Initial architecture
 
-This is the Phase 0 architecture proposal. Interfaces are refined per phase;
-the dataset audit (Phase 1) may change feature and state design before any
-model code depends on it.
+This is the Phase 0 architecture proposal. Interfaces are refined per phase.
+The Phase 1 audit closed PARTIAL and the accepted scope (2026-12-27) is:
+same-campaign future-presence prediction with mandatory persistence
+baseline, exploratory dataset-native stage prediction only, onset /
+early-warning descoped, no validated MITRE progression, Phase 2 not begun
+and research paused pending resource allocation. References below to onset
+hazard and progression heads are superseded by that scope.
 
 ## Pipeline
 
@@ -25,7 +29,7 @@ models/ (baselines,          rollout/  recursive K-step simulation
         |                              |
         +--------------+---------------+
                        v
-models/ forecasting heads: presence, onset hazard, progression
+models/ forecasting heads: presence; exploratory dataset-native stage
 mitre/  explicit stage-to-ATT&CK mapping, pinned taxonomy version
 explainability/ attribution + faithfulness tests
 evaluation/ splits, metrics, benchmark protocol, reporting
@@ -41,7 +45,7 @@ evaluation/ splits, metrics, benchmark protocol, reporting
   defined here, with coverage/missingness handling.
 - **`state/`** — builds the windowed state sequence. Deterministic replay is
   a tested contract: same input, same states, no future-data leakage.
-- **`labels/`** — the three targets (presence, onset hazard, progression)
+- **`labels/`** — presence target; exploratory dataset-native stage labels
   constructed from annotations with documented provenance (Phase 3).
 - **`models/`** — matched baselines first (persistence, current-window and
   history logistic regression, tree ensemble, temporal classifier without
@@ -50,7 +54,7 @@ evaluation/ splits, metrics, benchmark protocol, reporting
   Deterministic dynamics before any distributional modelling.
 - **`rollout/`** — recursive simulation and multi-step rollout loss.
   Training covers the full claimed horizon.
-- **`mitre/`** — pinned ATT&CK taxonomy, explicit mapping table, progression
+- **`mitre/`** — pinned ATT&CK taxonomy, explicit mapping table, exploratory stage labels
   label construction with abstention.
 - **`explainability/`** — integrated gradients, temporal attribution,
   feature masking, top-k faithfulness evaluation.

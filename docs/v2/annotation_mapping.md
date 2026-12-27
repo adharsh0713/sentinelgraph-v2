@@ -3,7 +3,9 @@
 Unraveled (DAPT2021) labels every processed flow with four fields. This
 document defines their semantics and the explicit mapping to MITRE ATT&CK
 used by this project. Counts and coverage are in `dataset_audit.md`; this
-file is the semantic contract. ATT&CK version pinned for v2: **v15.1**
+file is the semantic contract. Stage prediction using these labels is
+exploratory research only and supports no validated MITRE progression
+claim (accepted scope, 2026-12-27). ATT&CK version pinned for v2: **v15.1**
 (enterprise matrix). If the mapping is revised, the version and the change
 are recorded here, not silently edited.
 
@@ -59,7 +61,7 @@ Populated from the audit's observed Activity values (see
   technique, with its tactic(s) recorded.
 - Descriptive values that name a stage or a mechanism rather than a
   technique are marked **unmapped** and excluded from technique-level
-  targets; they may still support stage-level progression.
+  targets; they may still support exploratory dataset-native stage prediction.
 - Values that could correspond to several techniques are marked
   **ambiguous** with the candidates listed; they are not force-mapped.
 

@@ -16,7 +16,7 @@ download instructions, provenance, and manifests
   The full bucket is 480.7 GB (raw captures alone are 476.6 GB); do not
   mirror it. The Phase 1 audit downloaded all processed flows, processed
   and raw NIDS, raw host logs (326 objects, 4.11 GB) plus one sampled PCAP.
-- Licence: no explicit licence was verified from a primary source as of
+- Licence: **unverified** — no explicit licence was verified from a primary source as of
   2026-12-27 (bucket README: public bucket, intended for research purposes;
   the named GitLab source repository was unreachable from the audit
   environment). This is separate from this repository's MIT code licence.

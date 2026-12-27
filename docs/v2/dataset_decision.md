@@ -1,11 +1,23 @@
 # Dataset decision: Unraveled (DAPT2021)
 
 Phase 1 gate assessment, 2026-12-27, from `dataset_audit.md` and
-`timeline_analysis.md`. **Overall: PARTIAL.** The dataset is approved as a
-development benchmark for two of the three targets, with explicit claim
-caps. It does not support the onset-hazard target as formulated. Phase 2
-begins only after this decision is reviewed and the target scope below is
-accepted or revised.
+`timeline_analysis.md`. **Overall: PARTIAL.**
+
+**Decision accepted 2026-12-27.** The PARTIAL audit is accepted with this
+reduced scope:
+
+1. Conditional onset hazard and all early-warning claims are descoped.
+   Burst resumption is not redefined as attack onset.
+2. Attack-presence experiments are retained only for same-campaign
+   future-presence prediction. Persistence is a mandatory baseline.
+3. Dataset-native stage prediction is retained as exploratory research
+   only. No claim of validated MITRE progression.
+4. No second dataset will be acquired.
+5. Phase 2 does not begin. Phase 1 is complete and research is paused
+   pending resource allocation (see `reports/v2/phase1_completion_report.md`
+   for reopening conditions).
+
+The per-target verdicts below are the audit evidence behind that decision.
 
 ## Per-target verdicts
 
@@ -34,13 +46,10 @@ activity resumptions by an established attacker, not infiltration onsets.
 Lead-time and false-alarms-per-benign-hour estimates from one onset would
 be meaningless. Early-warning claims cannot be gated on this dataset.
 
-Options if onset remains a goal: (a) descope onset to a clearly labelled
-exploratory analysis of activity-burst resumption, with no early-warning
-claim; (b) add a second dataset with multiple observable onsets for that
-target only; (c) drop the target. This is a scope decision for review, not
-something to model around silently.
+Decision (2026-12-27): onset is descoped entirely and no second dataset
+will be acquired. Burst resumption must not be redefined as attack onset.
 
-### Future attack progression — PARTIAL (proceed, capped)
+### Dataset-native stage prediction — PARTIAL (exploratory only, capped)
 
 Evidence for: five stages with real volume except Cover up (362 flows, one
 1.7-hour window); 11 activity values, most of which name ATT&CK techniques
@@ -73,8 +82,7 @@ general ATT&CK progression forecasting is supportable.
 6. No dataset rows in git or fixtures (licence unverified); synthetic
    fixtures only, citation in all reports.
 
-## Decision required at review
+## Decision recorded
 
-Accept the PARTIAL scope (presence + capped progression, onset descoped or
-redefined), or redirect: choose a different/additional dataset before
-Phase 2. Modelling does not start on an unreviewed audit.
+Accepted 2026-12-27 as stated at the top of this document. Phase 2 does
+not begin; research is paused pending resource allocation.
