@@ -4,30 +4,42 @@ Design rules (Phase 2):
 - The source schema is discovered and validated against the known 89-column
   NFStream layout; an unknown header quarantines the whole file explicitly.
 - Malformed rows are never silently field-shifted. Rows with extra fields
-  are *recoverable* only when the fields before the free-text block parse
-  cleanly and the final four label fields match the known label vocabulary;
-  the free-text block is then discarded as missing and the record is
-  flagged. Anything else is quarantined with a machine-readable reason.
+  are *recoverable* only when the entire 77-field fixed-width prefix before
+  the free-text block validates field by field (schema type/format, value
+  ranges, identity formats, and cross-field arithmetic invariants) and the
+  final four fields form an audited label tuple exactly; the free-text
+  block is then discarded as missing and the record is flagged. The label
+  tuple is taken positionally from the last four fields only after that
+  validation; it is never reconstructed or inferred from neighbouring
+  columns. Anything else is quarantined with a machine-readable reason.
 - Labels, identity and provenance live in separate containers from the
   feature mapping, which is built by iterating the feature allowlist.
 - Accounting reconciles exactly per file:
   input_rows = accepted + quarantined + verified_duplicates_removed.
   Recoverable rows are a flagged subset of accepted.
 - Deduplication fingerprint: BLAKE2b-128 over the canonical identity,
-  timestamps, feature values and labels (provenance, row id and exporter
-  bookkeeping excluded). Exact fingerprint repeats are verified duplicates
-  (sub-classified as different-source-file when the duplicate appears
-  in another file, e.g. another capture point or an overlapping folder).
-  Records sharing a flow key (identity + first_seen) with a *different*
-  fingerprint are key collisions: preserved and flagged, never removed.
-  Legitimate repeats differ in first_seen and are untouched.
+  timestamps, feature values and labels. The raw source fields excluded
+  from the fingerprint are enumerated in ``EXCLUDED_FROM_FINGERPRINT``
+  with their categories; fingerprint repeats are *canonical-equivalent*
+  duplicates (identical canonical representation), which is not the same
+  claim as byte-identical source records — see
+  ``scripts/audit_deduplication.py`` and the Phase 2 data-quality report
+  for the measured difference. Duplicates are sub-classified as
+  different-source-file when they appear in another file (e.g. another
+  capture point or an overlapping folder). Records sharing a flow key
+  (identity + first_seen) with a *different* fingerprint are key
+  collisions: preserved and flagged, never removed. Legitimate repeats
+  differ in first_seen and are untouched.
 """
 
 from __future__ import annotations
 
 import csv
 import hashlib
+import ipaddress
 import json
+import math
+import re
 from collections import Counter
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
@@ -84,6 +96,95 @@ KNOWN_STAGES = frozenset(
 )
 KNOWN_SIGNATURES = frozenset({"None", "AA", "APT", "nan"})
 KNOWN_DEFENDER = frozenset({"Benign", "Detected"})
+#: Audited Activity vocabulary (Phase 1): ``Normal`` plus the 11 malicious
+#: values observed in the distributed flows. Nothing else is invented.
+KNOWN_ACTIVITIES = frozenset(
+    {
+        "Normal",
+        "Maintain Access",
+        "Encrypted Channel: Symmetric Cryptography",
+        "Bruteforce: Password Guessing",
+        "Active Scanning: Scanning IP Blocks",
+        "Data Transfer Size Limits",
+        "Remote System Discovery",
+        "Exfiltration over C2 channel",
+        "Remove Traces",
+        "Unsecured Credentials",
+        "Hijack Execution Flow: Path Interception by PATH Environment Variable",
+        "Active Scanning: Vulnerability Scanning",
+    }
+)
+#: Audited (Activity, Stage, DefenderResponse, Signature) tuples. Label
+#: validation is tuple-level, not per-field: a combination that never
+#: occurs in the audited corpus is not a valid label, however plausible
+#: each field looks alone. ``Detected`` occurs exactly on Reconnaissance
+#: flows; the seven ``nan`` signatures are the Hijack Execution Flow rows.
+ALLOWED_LABEL_TUPLES = frozenset(
+    {
+        ("Normal", "Benign", "Benign", "None"),
+        ("Maintain Access", "Lateral Movement", "Benign", "APT"),
+        ("Encrypted Channel: Symmetric Cryptography", "Establish Foothold", "Benign", "APT"),
+        ("Bruteforce: Password Guessing", "Reconnaissance", "Detected", "AA"),
+        ("Active Scanning: Scanning IP Blocks", "Reconnaissance", "Detected", "AA"),
+        ("Active Scanning: Vulnerability Scanning", "Reconnaissance", "Detected", "AA"),
+        ("Remote System Discovery", "Reconnaissance", "Detected", "APT"),
+        ("Remote System Discovery", "Lateral Movement", "Benign", "APT"),
+        ("Data Transfer Size Limits", "Data Exfiltration", "Benign", "APT"),
+        ("Exfiltration over C2 channel", "Data Exfiltration", "Benign", "APT"),
+        ("Unsecured Credentials", "Data Exfiltration", "Benign", "APT"),
+        ("Remove Traces", "Cover up", "Benign", "APT"),
+        (
+            "Hijack Execution Flow: Path Interception by PATH Environment Variable",
+            "Establish Foothold",
+            "Benign",
+            "nan",
+        ),
+    }
+)
+
+# --- Fixed-width prefix schema (fields before the free-text block) ---------
+# Recovery of an extra-field row is allowed only if every one of these 77
+# fields validates against its schema below. An extra delimiter anywhere
+# in the prefix shifts subsequent values into wrong-typed slots and breaks
+# the format, range, identity or arithmetic checks, so a shifted prefix
+# cannot pass silently; ambiguous rows are quarantined instead.
+PREFIX_FIELDS: tuple[str, ...] = EXPECTED_HEADER[:_FREE_TEXT_START]
+_INT_PREFIX_FIELDS = frozenset(
+    {
+        "id", "expiration_id", "src_port", "dst_port", "protocol",
+        "ip_version", "vlan_id", "tunnel_id",
+        "bidirectional_first_seen_ms", "bidirectional_last_seen_ms",
+        "bidirectional_duration_ms", "bidirectional_packets",
+        "bidirectional_bytes", "src2dst_first_seen_ms",
+        "src2dst_last_seen_ms", "src2dst_duration_ms", "src2dst_packets",
+        "src2dst_bytes", "dst2src_first_seen_ms", "dst2src_last_seen_ms",
+        "dst2src_duration_ms", "dst2src_packets", "dst2src_bytes",
+    }
+    | {
+        f"{direction}_{flag}_packets"
+        for direction in ("bidirectional", "src2dst", "dst2src")
+        for flag in ("syn", "cwr", "ece", "urg", "ack", "psh", "rst", "fin")
+    }
+)
+_FLOAT_PREFIX_FIELDS = frozenset(
+    f"{direction}_{stat}_{kind}"
+    for direction in ("bidirectional", "src2dst", "dst2src")
+    for stat in ("min", "mean", "stddev", "max")
+    for kind in ("ps", "piat_ms")
+)
+_IP_PREFIX_FIELDS = frozenset({"src_ip", "dst_ip"})
+_MAC_PREFIX_FIELDS = frozenset({"src_mac", "dst_mac"})
+_OUI_PREFIX_FIELDS = frozenset({"src_oui", "dst_oui"})
+assert (
+    _INT_PREFIX_FIELDS | _FLOAT_PREFIX_FIELDS | _IP_PREFIX_FIELDS
+    | _MAC_PREFIX_FIELDS | _OUI_PREFIX_FIELDS
+) == frozenset(PREFIX_FIELDS)
+_INT_RE = re.compile(r"-?\d+")
+_MAC_RE = re.compile(r"([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}")
+_OUI_RE = re.compile(r"([0-9a-fA-F]{2}:){2}[0-9a-fA-F]{2}")
+# Plausible epoch-millisecond window for capture timestamps (2000-2100 UTC).
+_MIN_EPOCH_MS = 946_684_800_000
+_MAX_EPOCH_MS = 4_102_444_800_000
 
 _CORE_INT_FIELDS = (
     "src_port", "dst_port", "protocol",
@@ -93,6 +194,51 @@ _CORE_INT_FIELDS = (
 _MISSING_TOKENS = frozenset({"", "nan", "NaN", "None", "null"})
 _IDX = {name: i for i, name in enumerate(EXPECTED_HEADER)}
 _FEATURE_IDX = tuple(_IDX[name] for name in FLOW_FEATURE_NAMES)
+
+#: Raw source fields included in the deduplication fingerprint: canonical
+#: identity, bidirectional timestamps, allowlisted features and labels.
+FINGERPRINT_FIELDS: tuple[str, ...] = tuple(
+    name
+    for name in EXPECTED_HEADER
+    if name
+    in frozenset(
+        {"src_ip", "dst_ip", "bidirectional_first_seen_ms",
+         "bidirectional_last_seen_ms"}
+        | frozenset(FLOW_FEATURE_NAMES)
+        | frozenset(LABEL_FIELDS)
+    )
+)
+#: Every raw source field excluded from the fingerprint, by category.
+#: A fingerprint repeat may therefore differ in these fields; it is a
+#: canonical-equivalent duplicate, not automatically an exact source
+#: record duplicate. ``scripts/audit_deduplication.py`` measures how
+#: often removed duplicates actually differ in each of these fields.
+EXCLUDED_FROM_FINGERPRINT: dict[str, str] = {
+    "id": "bookkeeping: exporter row identifier",
+    "expiration_id": "bookkeeping: exporter flow-expiry identifier",
+    "src_mac": "identity/topology: raw MAC address",
+    "dst_mac": "identity/topology: raw MAC address",
+    "src_oui": "identity/topology: MAC vendor prefix",
+    "dst_oui": "identity/topology: MAC vendor prefix",
+    "vlan_id": "identity/topology: capture/topology identifier",
+    "tunnel_id": "identity/topology: capture/topology identifier",
+    "src2dst_first_seen_ms": "directional timestamp: alignment metadata",
+    "src2dst_last_seen_ms": "directional timestamp: alignment metadata",
+    "dst2src_first_seen_ms": "directional timestamp: alignment metadata",
+    "dst2src_last_seen_ms": "directional timestamp: alignment metadata",
+    "application_name": "DPI/free-text: application classification string",
+    "application_category_name": "DPI/free-text: application category string",
+    "application_is_guessed": "DPI/free-text: DPI bookkeeping flag",
+    "requested_server_name": "DPI/free-text: raw hostname identity",
+    "client_fingerprint": "DPI/free-text: identity fingerprint string",
+    "server_fingerprint": "DPI/free-text: identity fingerprint string",
+    "user_agent": "DPI/free-text: raw identity string",
+    "content_type": "DPI/free-text: payload-derived string",
+}
+assert frozenset(FINGERPRINT_FIELDS) | frozenset(EXCLUDED_FROM_FINGERPRINT) == frozenset(
+    EXPECTED_HEADER
+)
+assert not frozenset(FINGERPRINT_FIELDS) & frozenset(EXCLUDED_FROM_FINGERPRINT)
 
 
 @dataclass(frozen=True)
@@ -250,11 +396,129 @@ def _parse_number(raw: str) -> float | None:
 
 def _labels_valid(labels: FlowLabels) -> bool:
     return (
-        labels.stage in KNOWN_STAGES
+        labels.activity in KNOWN_ACTIVITIES
+        and labels.stage in KNOWN_STAGES
         and labels.signature in KNOWN_SIGNATURES
         and labels.defender_response in KNOWN_DEFENDER
-        and bool(labels.activity)
+        and (
+            labels.activity,
+            labels.stage,
+            labels.defender_response,
+            labels.signature,
+        )
+        in ALLOWED_LABEL_TUPLES
     )
+
+
+def _validate_fixed_prefix(fields: Sequence[str]) -> str | None:
+    """Validate all 77 fixed-width prefix fields; return a reason or None.
+
+    Every field must be present and match its schema type/format and value
+    range, identity fields must parse as IP/MAC/OUI with the OUI equal to
+    the MAC prefix and ``ip_version`` matching both address families, and
+    the cross-field arithmetic invariants of the NFStream export must hold
+    (directional packets/bytes/flag counts sum to the bidirectional
+    counts, durations equal last-minus-first, directional timestamps lie
+    inside the bidirectional interval, min <= mean <= max statistics).
+    A prefix shifted by an extra delimiter cannot satisfy all of these.
+    """
+    if len(fields) < _FREE_TEXT_START:
+        return "recovery_prefix_too_short"
+    numeric: dict[str, float] = {}
+    for name in PREFIX_FIELDS:
+        raw = fields[_IDX[name]].strip()
+        if raw in _MISSING_TOKENS:
+            return f"recovery_prefix_missing:{name}"
+        if name in _IP_PREFIX_FIELDS:
+            try:
+                ipaddress.ip_address(raw)
+            except ValueError:
+                return f"recovery_prefix_invalid:{name}"
+        elif name in _MAC_PREFIX_FIELDS:
+            if not _MAC_RE.fullmatch(raw):
+                return f"recovery_prefix_invalid:{name}"
+        elif name in _OUI_PREFIX_FIELDS:
+            if not _OUI_RE.fullmatch(raw):
+                return f"recovery_prefix_invalid:{name}"
+        elif name in _INT_PREFIX_FIELDS:
+            if not _INT_RE.fullmatch(raw):
+                return f"recovery_prefix_invalid:{name}"
+            numeric[name] = float(int(raw))
+        else:  # float statistic
+            try:
+                value = float(raw)
+            except ValueError:
+                return f"recovery_prefix_invalid:{name}"
+            if not math.isfinite(value):
+                return f"recovery_prefix_invalid:{name}"
+            numeric[name] = value
+    # Value ranges.
+    for name in ("src_port", "dst_port"):
+        if not 0 <= numeric[name] <= 65535:
+            return f"recovery_prefix_out_of_range:{name}"
+    if not 0 <= numeric["protocol"] <= 255:
+        return "recovery_prefix_out_of_range:protocol"
+    if numeric["ip_version"] not in (4, 6):
+        return "recovery_prefix_out_of_range:ip_version"
+    if not 0 <= numeric["vlan_id"] <= 4095:
+        return "recovery_prefix_out_of_range:vlan_id"
+    for name, value in numeric.items():
+        if value < 0:
+            return f"recovery_prefix_out_of_range:{name}"
+    for name in (
+        "bidirectional_first_seen_ms", "bidirectional_last_seen_ms",
+        "src2dst_first_seen_ms", "src2dst_last_seen_ms",
+        "dst2src_first_seen_ms", "dst2src_last_seen_ms",
+    ):
+        if not _MIN_EPOCH_MS <= numeric[name] <= _MAX_EPOCH_MS:
+            return f"recovery_prefix_out_of_range:{name}"
+    # Identity consistency.
+    for side in ("src", "dst"):
+        mac = fields[_IDX[f"{side}_mac"]].strip().lower()
+        oui = fields[_IDX[f"{side}_oui"]].strip().lower()
+        if oui != mac[:8]:
+            return f"recovery_prefix_inconsistent:{side}_oui"
+        family = ipaddress.ip_address(fields[_IDX[f"{side}_ip"]].strip()).version
+        if family != int(numeric["ip_version"]):
+            return f"recovery_prefix_inconsistent:{side}_ip_version"
+    # Cross-field arithmetic invariants.
+    for measure in ("packets", "bytes"):
+        if numeric[f"bidirectional_{measure}"] != (
+            numeric[f"src2dst_{measure}"] + numeric[f"dst2src_{measure}"]
+        ):
+            return f"recovery_prefix_inconsistent:bidirectional_{measure}"
+    for flag in ("syn", "cwr", "ece", "urg", "ack", "psh", "rst", "fin"):
+        if numeric[f"bidirectional_{flag}_packets"] != (
+            numeric[f"src2dst_{flag}_packets"] + numeric[f"dst2src_{flag}_packets"]
+        ):
+            return f"recovery_prefix_inconsistent:bidirectional_{flag}_packets"
+    for direction in ("bidirectional", "src2dst", "dst2src"):
+        if numeric[f"{direction}_duration_ms"] != (
+            numeric[f"{direction}_last_seen_ms"] - numeric[f"{direction}_first_seen_ms"]
+        ):
+            return f"recovery_prefix_inconsistent:{direction}_duration_ms"
+        for kind in ("ps", "piat_ms"):
+            if not (
+                numeric[f"{direction}_min_{kind}"]
+                <= numeric[f"{direction}_mean_{kind}"]
+                <= numeric[f"{direction}_max_{kind}"]
+            ):
+                return f"recovery_prefix_inconsistent:{direction}_{kind}_order"
+    if numeric["src2dst_first_seen_ms"] != numeric["bidirectional_first_seen_ms"]:
+        return "recovery_prefix_inconsistent:src2dst_first_seen_ms"
+    if numeric["bidirectional_last_seen_ms"] != max(
+        numeric["src2dst_last_seen_ms"], numeric["dst2src_last_seen_ms"]
+    ):
+        return "recovery_prefix_inconsistent:bidirectional_last_seen_ms"
+    for direction in ("src2dst", "dst2src"):
+        if not (
+            numeric["bidirectional_first_seen_ms"]
+            <= numeric[f"{direction}_first_seen_ms"]
+            <= numeric[f"{direction}_last_seen_ms"]
+            <= numeric["bidirectional_last_seen_ms"]
+        ):
+            return f"recovery_prefix_inconsistent:{direction}_timestamps"
+    return None
 
 
 def parse_flow_row(
@@ -265,9 +529,14 @@ def parse_flow_row(
     if len(fields) < len(EXPECTED_HEADER):
         return "field_count_too_few"
     if len(fields) > len(EXPECTED_HEADER):
-        # Recoverable only if the pre-free-text block is intact and the last
-        # four fields are a valid label tuple. The free-text block (which
-        # contains the unquoted commas) is discarded, never reinterpreted.
+        # Recoverable only if the entire fixed-width prefix validates field
+        # by field and the last four fields are an audited label tuple.
+        # The free-text block (which contains the unquoted commas) is
+        # discarded, never reinterpreted; labels are never inferred from
+        # neighbouring columns. Ambiguous corruption is quarantined.
+        prefix_reason = _validate_fixed_prefix(fields)
+        if prefix_reason is not None:
+            return prefix_reason
         labels = FlowLabels(*(f.strip() for f in fields[-4:]))
         if not _labels_valid(labels):
             return "field_count_too_many_labels_unrecoverable"
