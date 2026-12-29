@@ -90,6 +90,8 @@ _CORE_INT_FIELDS = (
     "bidirectional_packets",
 )
 _MISSING_TOKENS = frozenset({"", "nan", "NaN", "None", "null"})
+_IDX = {name: i for i, name in enumerate(EXPECTED_HEADER)}
+_FEATURE_IDX = tuple(_IDX[name] for name in FLOW_FEATURE_NAMES)
 
 
 @dataclass(frozen=True)
@@ -214,10 +216,9 @@ class Deduplicator:
         if fp in self._fingerprints:
             return "duplicate_overlapping" if self._fingerprints[fp] != folder else "duplicate"
         key = self._hash(
-            canonical_json(
-                [record.identity.src_ip, record.identity.dst_ip, record.identity.src_port,
-                 record.identity.dst_port, record.identity.protocol, record.first_seen_ms]
-            )
+            "|".join((record.identity.src_ip, record.identity.dst_ip,
+                      str(record.identity.src_port), str(record.identity.dst_port),
+                      str(record.identity.protocol), str(record.first_seen_ms)))
         )
         collision = key in self._key_to_fingerprint
         self._fingerprints[fp] = folder
@@ -226,17 +227,18 @@ class Deduplicator:
 
 
 def _fingerprint(record: FlowRecord) -> str:
-    payload = {
-        "identity": [record.identity.src_ip, record.identity.dst_ip,
-                     record.identity.src_port, record.identity.dst_port,
-                     record.identity.protocol],
-        "first_seen_ms": record.first_seen_ms,
-        "last_seen_ms": record.last_seen_ms,
-        "features": record.features,
-        "labels": [record.labels.activity, record.labels.stage,
-                   record.labels.defender_response, record.labels.signature],
-    }
-    return hashlib.blake2b(canonical_json(payload).encode(), digest_size=16).hexdigest()
+    parts = [
+        record.identity.src_ip, record.identity.dst_ip,
+        str(record.identity.src_port), str(record.identity.dst_port),
+        str(record.identity.protocol), str(record.first_seen_ms),
+        str(record.last_seen_ms), record.labels.activity, record.labels.stage,
+        record.labels.defender_response, record.labels.signature,
+    ]
+    parts.extend(
+        "None" if record.features[name] is None else repr(record.features[name])
+        for name in FLOW_FEATURE_NAMES
+    )
+    return hashlib.blake2b("|".join(parts).encode(), digest_size=16).hexdigest()
 
 
 def _parse_number(raw: str) -> float | None:
@@ -272,19 +274,21 @@ def parse_flow_row(
             _LABEL_START - _FREE_TEXT_START
         ) + list(fields[-4:])
         flags.append("recovered_malformed_free_text")
-    row = dict(zip(EXPECTED_HEADER, fields, strict=True))
+    def col(name: str) -> str:
+        return fields[_IDX[name]]
+
     labels = FlowLabels(
-        activity=row["Activity"].strip(),
-        stage=row["Stage"].strip(),
-        defender_response=row["DefenderResponse"].strip(),
-        signature=row["Signature"].strip(),
+        activity=col("Activity").strip(),
+        stage=col("Stage").strip(),
+        defender_response=col("DefenderResponse").strip(),
+        signature=col("Signature").strip(),
     )
     if not _labels_valid(labels):
         return "label_vocabulary_mismatch"
     core: dict[str, int] = {}
     for name in _CORE_INT_FIELDS:
         try:
-            value = _parse_number(row[name])
+            value = _parse_number(col(name))
         except ValueError:
             return f"core_field_invalid:{name}"
         if value is None:
@@ -292,14 +296,14 @@ def parse_flow_row(
         core[name] = int(value)
     if core["bidirectional_last_seen_ms"] < core["bidirectional_first_seen_ms"]:
         return "last_seen_before_first_seen"
-    if not row["src_ip"].strip() or not row["dst_ip"].strip():
+    if not col("src_ip").strip() or not col("dst_ip").strip():
         return "identity_missing"
     features: dict[str, float | None] = {}
     missing: list[str] = []
     invalid: list[str] = []
-    for name in FLOW_FEATURE_NAMES:
+    for name, idx in zip(FLOW_FEATURE_NAMES, _FEATURE_IDX, strict=True):
         try:
-            value = _parse_number(row[name])
+            value = _parse_number(fields[idx])
         except ValueError:
             value = None
             invalid.append(name)
@@ -312,8 +316,8 @@ def parse_flow_row(
         features=features,
         labels=labels,
         identity=FlowIdentity(
-            src_ip=row["src_ip"].strip(),
-            dst_ip=row["dst_ip"].strip(),
+            src_ip=col("src_ip").strip(),
+            dst_ip=col("dst_ip").strip(),
             src_port=core["src_port"],
             dst_port=core["dst_port"],
             protocol=core["protocol"],

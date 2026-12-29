@@ -140,7 +140,7 @@ def build_states(
 
 
 def descriptive_window_evidence(
-    flows: Sequence[FlowRecord], window_seconds_options: Sequence[int]
+    flows: Sequence[FlowRecord] | Sequence[int], window_seconds_options: Sequence[int]
 ) -> list[dict[str, Any]]:
     """Descriptive (label-blind) evidence for Phase 3 window choice.
 
@@ -149,7 +149,7 @@ def descriptive_window_evidence(
     """
     if not flows:
         return []
-    stamps = sorted(f.first_seen_ms for f in flows)
+    stamps = sorted(f if isinstance(f, int) else f.first_seen_ms for f in flows)
     span_ms = max(1, stamps[-1] - stamps[0])
     evidence: list[dict[str, Any]] = []
     for width in window_seconds_options:
