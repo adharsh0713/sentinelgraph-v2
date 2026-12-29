@@ -46,14 +46,14 @@ def test_malformed_unrecoverable_quarantined() -> None:
     assert parse_flow_row(row[:10], "a.csv", 2) == "field_count_too_few"
 
 
-def test_exact_duplicate_and_overlapping_folder(tmp_path: Path) -> None:
+def test_exact_duplicate_and_different_source_file(tmp_path: Path) -> None:
     write_flow_csv(tmp_path / "WeekA" / "net_Flow_labeled.csv", [flow_row(), flow_row()])
     write_flow_csv(tmp_path / "WeekB" / "net_Flow_labeled.csv", [flow_row()])
     files = sorted(tmp_path.rglob("*.csv"))
     accountings, records = ingest_flow_files(files, base_dir=tmp_path)
     assert len(list(records)) == 1
     assert sum(a.duplicates_removed for a in accountings) == 2
-    assert sum(a.duplicates_overlapping_folder for a in accountings) == 1
+    assert sum(a.duplicates_different_source_file for a in accountings) == 1
     assert all(a.reconciles() for a in accountings)
 
 

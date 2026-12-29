@@ -16,7 +16,8 @@ Design rules (Phase 2):
 - Deduplication fingerprint: BLAKE2b-128 over the canonical identity,
   timestamps, feature values and labels (provenance, row id and exporter
   bookkeeping excluded). Exact fingerprint repeats are verified duplicates
-  (sub-classified as overlapping-folder when the source folder differs).
+  (sub-classified as different-source-file when the duplicate appears
+  in another file, e.g. another capture point or an overlapping folder).
   Records sharing a flow key (identity + first_seen) with a *different*
   fingerprint are key collisions: preserved and flagged, never removed.
   Legitimate repeats differ in first_seen and are untouched.
@@ -168,7 +169,7 @@ class FileAccounting:
     recoverable: int = 0
     quarantined: int = 0
     duplicates_removed: int = 0
-    duplicates_overlapping_folder: int = 0
+    duplicates_different_source_file: int = 0
     key_collisions_preserved: int = 0
     quarantine_reasons: Counter[str] = field(default_factory=Counter)
     missing_feature_counts: Counter[str] = field(default_factory=Counter)
@@ -187,7 +188,7 @@ class FileAccounting:
             "recoverable_subset_of_accepted": self.recoverable,
             "quarantined": self.quarantined,
             "duplicates_removed": self.duplicates_removed,
-            "duplicates_overlapping_folder": self.duplicates_overlapping_folder,
+            "duplicates_different_source_file": self.duplicates_different_source_file,
             "key_collisions_preserved": self.key_collisions_preserved,
             "accepted_malicious": self.accepted_malicious,
             "header_ok": self.header_ok,
@@ -202,7 +203,7 @@ class Deduplicator:
     """Cross-file exact-duplicate removal with key-collision preservation."""
 
     def __init__(self) -> None:
-        self._fingerprints: dict[int, str] = {}  # fingerprint hash -> source folder
+        self._fingerprints: dict[int, str] = {}  # fingerprint hash -> first source file
         self._key_to_fingerprint: dict[int, int] = {}
 
     @staticmethod
@@ -210,11 +211,11 @@ class Deduplicator:
         return int.from_bytes(hashlib.blake2b(text.encode(), digest_size=16).digest(), "big")
 
     def classify(self, record: FlowRecord) -> str:
-        """Return 'new', 'duplicate', 'duplicate_overlapping' or 'key_collision'."""
+        """Return 'new', 'duplicate', 'duplicate_different_file' or 'key_collision'."""
         fp = self._hash(record.fingerprint)
-        folder = str(Path(record.source_file).parent)
+        folder = record.source_file
         if fp in self._fingerprints:
-            return "duplicate_overlapping" if self._fingerprints[fp] != folder else "duplicate"
+            return "duplicate_different_file" if self._fingerprints[fp] != folder else "duplicate"
         key = self._hash(
             "|".join((record.identity.src_ip, record.identity.dst_ip,
                       str(record.identity.src_port), str(record.identity.dst_port),
@@ -367,10 +368,10 @@ def iter_flow_file(
                     continue
                 if deduplicator is not None:
                     verdict = deduplicator.classify(parsed)
-                    if verdict in ("duplicate", "duplicate_overlapping"):
+                    if verdict in ("duplicate", "duplicate_different_file"):
                         accounting.duplicates_removed += 1
-                        if verdict == "duplicate_overlapping":
-                            accounting.duplicates_overlapping_folder += 1
+                        if verdict == "duplicate_different_file":
+                            accounting.duplicates_different_source_file += 1
                         continue
                     if verdict == "key_collision":
                         accounting.key_collisions_preserved += 1

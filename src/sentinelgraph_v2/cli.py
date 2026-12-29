@@ -96,8 +96,8 @@ def ingest_flows_main(argv: list[str] | None = None) -> int:
             "recoverable_subset_of_accepted": sum(a.recoverable for a in accountings),
             "quarantined": sum(a.quarantined for a in accountings),
             "duplicates_removed": sum(a.duplicates_removed for a in accountings),
-            "duplicates_overlapping_folder": sum(
-                a.duplicates_overlapping_folder for a in accountings),
+            "duplicates_different_source_file": sum(
+                a.duplicates_different_source_file for a in accountings),
             "key_collisions_preserved": sum(
                 a.key_collisions_preserved for a in accountings),
             "accepted_malicious": sum(a.accepted_malicious for a in accountings),

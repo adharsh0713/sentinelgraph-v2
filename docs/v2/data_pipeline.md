@@ -39,7 +39,8 @@ cli.py: sentinelgraph-ingest-flows, sentinelgraph-build-states
 - Deduplication fingerprint: BLAKE2b-128 over identity, timestamps,
   allowlisted feature values and labels (provenance, row id and exporter
   bookkeeping excluded). Exact repeats are verified duplicates,
-  sub-classified as overlapping-folder when the source folder differs.
+  sub-classified as different-source-file when the duplicate appears in
+  another file (another capture point or an overlapping folder).
   Same flow key (identity + first_seen) with a different fingerprint is a
   key collision: preserved and flagged. Legitimate repeats differ in
   first_seen and are untouched. Unclassifiable records are never removed.
