@@ -1,0 +1,23 @@
+# Phase 2 telemetry pipeline configuration. Window/history/horizon stay
+# configurable until Phase 3 freezes the evaluation protocol; the values
+# below are descriptive defaults, not a frozen protocol.
+ingestion:
+  chunk_rows: 50000
+  deduplication: exact_fingerprint_blake2b128
+  malformed_rows: recover_flagged_or_quarantine
+  accounting_invariant: input = accepted + quarantined + duplicates_removed
+packet:
+  alignment_tolerance_ms: 1000
+  payload_retention: none
+  host_logs: excluded
+state:
+  window_seconds: 60
+  history_windows: null
+  horizon_windows: null
+  emit_empty_windows: true
+  missingness: explicit_never_zero_filled
+scope:
+  evaluation: same_campaign_future_presence_only
+  mandatory_baselines: [persistence]
+  onset_hazard: descoped
+  stage_prediction: exploratory_dataset_native_only
