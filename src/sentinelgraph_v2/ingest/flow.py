@@ -468,10 +468,26 @@ def _validate_fixed_prefix(fields: Sequence[str]) -> str | None:
     for name in (
         "bidirectional_first_seen_ms", "bidirectional_last_seen_ms",
         "src2dst_first_seen_ms", "src2dst_last_seen_ms",
-        "dst2src_first_seen_ms", "dst2src_last_seen_ms",
     ):
         if not _MIN_EPOCH_MS <= numeric[name] <= _MAX_EPOCH_MS:
             return f"recovery_prefix_out_of_range:{name}"
+    # Exporter semantics, verified on the corpus: an empty dst2src
+    # direction (no response packets) is encoded with first/last/duration
+    # all zero, not epoch timestamps. That exact sentinel is valid; any
+    # other zero or out-of-range directional timestamp is not.
+    dst2src_empty = numeric["dst2src_packets"] == 0
+    if dst2src_empty:
+        if not (
+            numeric["dst2src_bytes"] == 0
+            and numeric["dst2src_first_seen_ms"] == 0
+            and numeric["dst2src_last_seen_ms"] == 0
+            and numeric["dst2src_duration_ms"] == 0
+        ):
+            return "recovery_prefix_inconsistent:dst2src_empty_direction"
+    else:
+        for name in ("dst2src_first_seen_ms", "dst2src_last_seen_ms"):
+            if not _MIN_EPOCH_MS <= numeric[name] <= _MAX_EPOCH_MS:
+                return f"recovery_prefix_out_of_range:{name}"
     # Identity consistency.
     for side in ("src", "dst"):
         mac = fields[_IDX[f"{side}_mac"]].strip().lower()
@@ -511,6 +527,8 @@ def _validate_fixed_prefix(fields: Sequence[str]) -> str | None:
     ):
         return "recovery_prefix_inconsistent:bidirectional_last_seen_ms"
     for direction in ("src2dst", "dst2src"):
+        if direction == "dst2src" and dst2src_empty:
+            continue  # zero sentinel, checked above
         if not (
             numeric["bidirectional_first_seen_ms"]
             <= numeric[f"{direction}_first_seen_ms"]

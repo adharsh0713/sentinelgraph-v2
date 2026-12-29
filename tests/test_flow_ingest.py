@@ -115,6 +115,32 @@ def test_recovery_rejects_inconsistent_prefix() -> None:
     assert parsed == "recovery_prefix_missing:bidirectional_bytes"
 
 
+def test_recovery_empty_dst2src_direction_sentinel() -> None:
+    # Exporter semantics: no response packets => dst2src timestamps and
+    # duration are the zero sentinel, not epoch values. That exact
+    # sentinel recovers; a partial sentinel is ambiguous and quarantines.
+    empty = flow_row(
+        bidirectional_packets="6", bidirectional_bytes="600",
+        dst2src_first_seen_ms="0", dst2src_last_seen_ms="0",
+        dst2src_duration_ms="0", dst2src_packets="0", dst2src_bytes="0",
+        dst2src_min_ps="0", dst2src_mean_ps="0.0",
+        dst2src_stddev_ps="0.0", dst2src_max_ps="0",
+        dst2src_min_piat_ms="0", dst2src_mean_piat_ms="0.0",
+        dst2src_stddev_piat_ms="0.0", dst2src_max_piat_ms="0",
+        bidirectional_ack_packets="2", dst2src_ack_packets="0",
+        bidirectional_psh_packets="1", dst2src_psh_packets="0",
+        bidirectional_fin_packets="0", dst2src_fin_packets="0",
+    )
+    parsed = parse_flow_row(_split_field(empty, "user_agent", "Agent", " x"), "a.csv", 2)
+    assert not isinstance(parsed, str)
+    assert "recovered_malformed_free_text" in parsed.flags
+    partial = flow_row(dst2src_first_seen_ms="0")
+    parsed = parse_flow_row(
+        _split_field(partial, "user_agent", "Agent", " x"), "a.csv", 2
+    )
+    assert parsed == "recovery_prefix_out_of_range:dst2src_first_seen_ms"
+
+
 def test_invalid_label_tuples_quarantined() -> None:
     # Each field is individually in vocabulary, but the tuple never occurs
     # in the audited corpus: not a valid label, in either row shape.
