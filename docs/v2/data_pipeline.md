@@ -24,26 +24,46 @@ cli.py: sentinelgraph-ingest-flows, sentinelgraph-build-states
   `input = accepted + quarantined + verified duplicates removed`
   reconciles exactly. Recoverable rows are a flagged subset of accepted.
 - Malformed rows (13,169 in the corpus, unquoted commas in free-text
-  fields) are recoverable only when the pre-free-text block is intact and
-  the final four label fields match the known label vocabulary; the
-  free-text block is discarded as missing and the record flagged
-  `recovered_malformed_free_text`. Fields are never silently shifted and
-  labels are never inferred beyond that validated positional check.
-  Anything else is quarantined with a machine-readable reason.
+  fields) are recoverable only when the entire 77-field fixed-width prefix
+  validates field by field — schema type/format, value ranges, IP/MAC/OUI
+  identity formats with OUI matching the MAC prefix and `ip_version`
+  matching both address families, and cross-field arithmetic invariants
+  (directional packets/bytes/flag counts sum to bidirectional, durations
+  equal last-minus-first, directional timestamps inside the bidirectional
+  interval, min <= mean <= max statistics) — and the final four fields
+  form an audited (Activity, Stage, DefenderResponse, Signature) tuple
+  exactly. The free-text block is discarded as missing and the record
+  flagged `recovered_malformed_free_text`. An extra delimiter inside the
+  prefix shifts values into wrong-typed slots and fails these checks, so
+  fields are never silently shifted; labels are taken positionally only
+  after validation and never reconstructed or inferred from neighbouring
+  columns. Ambiguous corruption is quarantined with a machine-readable
+  reason (`recovery_prefix_*`).
 - Core fields (ports, protocol, timestamps, packet count) missing or
   invalid quarantine the row. Non-core feature values that are missing
   (`nan`/empty) or invalid become explicit `None` plus a missing/invalid
   flag and per-file counts — never zero.
 - Timestamps are epoch milliseconds UTC. Deterministic order is
   `(first_seen_ms, fingerprint)`; file order is sorted relative path.
-- Deduplication fingerprint: BLAKE2b-128 over identity, timestamps,
-  allowlisted feature values and labels (provenance, row id and exporter
-  bookkeeping excluded). Exact repeats are verified duplicates,
-  sub-classified as different-source-file when the duplicate appears in
-  another file (another capture point or an overlapping folder).
-  Same flow key (identity + first_seen) with a different fingerprint is a
-  key collision: preserved and flagged. Legitimate repeats differ in
-  first_seen and are untouched. Unclassifiable records are never removed.
+- Deduplication fingerprint: BLAKE2b-128 over canonical identity,
+  bidirectional timestamps, allowlisted feature values and labels. Twenty
+  raw source fields are excluded from the fingerprint, enumerated with
+  categories in `EXCLUDED_FROM_FINGERPRINT` (`ingest/flow.py`):
+  bookkeeping (`id`, `expiration_id`), identity/topology (MACs, OUIs,
+  `vlan_id`, `tunnel_id`), directional timestamps
+  (`src2dst_*_seen_ms`, `dst2src_*_seen_ms`), and DPI/free-text strings
+  (application name/category/guessed flag, requested server name,
+  client/server fingerprints, `user_agent`, `content_type`). A fingerprint
+  repeat is therefore a **canonical-equivalent duplicate** — identical
+  canonical representation — not automatically an exact source-record
+  duplicate; `scripts/audit_deduplication.py` measures how many removed
+  duplicates differ from their retained twin in each excluded field (see
+  the data-quality report). Duplicates are sub-classified as
+  different-source-file when they appear in another file (another capture
+  point or an overlapping folder). Same flow key (identity + first_seen)
+  with a different fingerprint is a key collision: preserved and flagged.
+  Legitimate repeats differ in first_seen and are untouched.
+  Unclassifiable records are never removed.
 - Ingestion streams in chunks (`chunk_rows`, buffering only; chunked vs
   unchunked equivalence is tested) and never loads the corpus into memory.
   Canonical JSONL output and its manifest (source checksums, config

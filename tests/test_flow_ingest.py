@@ -176,6 +176,31 @@ def test_canonical_equivalent_duplicate_excluded_field_differences(
     assert accountings[0].reconciles()
 
 
+def test_deduplication_audit_fingerprint_replication() -> None:
+    # scripts/audit_deduplication.py replicates pipeline acceptance and
+    # fingerprinting from raw fields; keep the two in lockstep.
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "audit_deduplication",
+        Path(__file__).parent.parent / "scripts" / "audit_deduplication.py",
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for row in (
+        flow_row(),
+        _split_field(flow_row(), "user_agent", "Agent", " with comma"),
+        flow_row(bidirectional_bytes="2000"),
+    ):
+        parsed = parse_flow_row(row, "a.csv", 2)
+        assert not isinstance(parsed, str)
+        assert module.canonical_fingerprint(row) == parsed.fingerprint
+    quarantined = _split_field(flow_row(), "src_ip", "192.0", "2.1")
+    assert isinstance(parse_flow_row(quarantined, "a.csv", 2), str)
+    assert module.canonical_fingerprint(quarantined) is None
+
+
 def test_key_collision_preserved_and_legit_repeat(tmp_path: Path) -> None:
     collision = flow_row(bidirectional_bytes="2000")  # same key, different measurement
     repeat = flow_row(bidirectional_first_seen_ms="1624492900000",
