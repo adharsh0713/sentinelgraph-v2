@@ -8,21 +8,23 @@ single process. Machine-readable output: `reports/v2/phase2_benchmark.json`
 
 | Stage | Sample | Time | Rate |
 | --- | --- | ---: | ---: |
-| Flow ingestion (parse, validate, dedupe, fingerprint) | 304,501 rows, 6 files | 29.0 s | 10,516 rows/s |
-| Packet parsing (sampled PCAP) | 234,334 IP packets | 4.2 s | 55,781 packets/s |
+| Flow ingestion (parse, validate, dedupe, fingerprint) | 304,501 rows, 6 files | 28.9 s | 10,535 rows/s |
+| Packet parsing (sampled PCAP) | 234,334 IP packets | 4.2 s | 56,249 packets/s |
 | Packet-to-flow alignment | 9,862 flows × 234,334 packets | 1.0 s | — |
 | State construction (60 s windows) | 9,862 flows + 234,334 packets → 1,457 states | 1.1 s | — |
 
-Peak RSS during the benchmark: 379.9 MB. Flow ingestion streams in chunks
+Peak RSS during the benchmark: 380.0 MB. Flow ingestion streams in chunks
 and retains only deduplication hashes, so memory does not grow with corpus
 size beyond the fingerprint/key hash tables.
 
 ## Full-corpus accounting run (measured, not estimated)
 
 The full flow corpus (173 files, 6,877,157 rows) was ingested in
-report-only mode in 638.6 s (~10,800 rows/s), reconciling exactly; see
-`phase2_data_quality.md`. The sample-based linear estimate was 654 s,
-within 3% of measured. Writing canonical JSONL for the full corpus was
+report-only mode in 576.6 s (~11,900 rows/s) after the PR #3 review
+corrections, reconciling exactly; see `phase2_data_quality.md`. The
+sample-based linear estimate was 652.8 s, conservative against the
+measured full-corpus run. The deduplication semantics audit
+(`scripts/audit_deduplication.py`, two passes) took 347.6 s. Writing canonical JSONL for the full corpus was
 not benchmarked; it is I/O-bound and cached/resumable outside git.
 
 Packet parsing at the measured rate implies roughly 30 minutes per

@@ -21,7 +21,7 @@ cli.py: sentinelgraph-ingest-flows, sentinelgraph-build-states
   layout; a mismatched header quarantines the whole file with reason
   `header_mismatch` instead of guessing column meanings.
 - Every row ends in exactly one class, and per file
-  `input = accepted + quarantined + verified duplicates removed`
+  `input = accepted + quarantined + canonical-equivalent duplicates removed`
   reconciles exactly. Recoverable rows are a flagged subset of accepted.
 - Malformed rows (13,169 in the corpus, unquoted commas in free-text
   fields) are recoverable only when the entire 77-field fixed-width prefix
