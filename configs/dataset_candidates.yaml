@@ -1,0 +1,49 @@
+# Phase 6 machine-readable candidate metadata. Verdicts per
+# docs/v2/dataset_qualification_spec.md; evidence in reports/v2/phase6_*.md
+candidates:
+  - id: ait-lds-v2
+    role: primary-qualification-candidate
+    source: https://zenodo.org/records/5789064
+    licence: unknown-primary-unverified
+    size_gb_compressed: 130.6
+    verdict: partial-pending-verification
+  - id: cam-lds
+    role: progression-attack-supplement
+    source: https://zenodo.org/records/18861762
+    pcap_source: https://zenodo.org/records/18701095
+    licence: unknown-primary-unverified
+    benign_traffic: fail
+    verdict: partial
+  - id: cse-cic-ids2018
+    role: retrospective-stress-disclosed-prior-exposure
+    source: https://www.unb.ca/cic/datasets/ids-2018.html
+    licence: redistribute-with-citation-and-aws-link
+    verdict: partial
+  - id: ctu-13
+    role: flow-only-generalisation-stress
+    source: https://www.stratosphereips.org/datasets-ctu13/
+    licence: cc-by-version-unspecified
+    verdict: partial
+  - id: uwf-zeekdata22
+    role: auxiliary-detection-only
+    source: https://datasets.uwf.edu/
+    licence: cc-by-4.0
+    verdict: fail-for-progression
+  - id: uwf-zeekdata24
+    role: attack-labelled-comparator
+    source: https://datasets.uwf.edu/
+    licence: cc-by
+    verdict: partial-pending-sample
+  - id: ainception
+    role: conditional-timeline-diversity
+    source: https://zenodo.org/records/17659656
+    licence: unknown
+    verdict: conditional
+  - id: cicapt-iiot2024
+    role: conditional-stage-packet
+    source: https://www.unb.ca/cic/datasets/iiot-dataset-2024.html
+    licence: unknown
+    verdict: conditional
+strategy: multi-dataset-conditional
+full_acquisition_authorized: false
+model_training_authorized: false
