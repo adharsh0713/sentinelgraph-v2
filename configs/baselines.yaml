@@ -1,0 +1,49 @@
+# Phase 4 frozen baseline configuration (see
+# docs/v2/phase4_experiment_preregistration.md; frozen before training).
+version: phase4-v1
+target: A1_same_campaign_future_presence
+train_population: development_APT_only
+primary_evaluation: validation_APT
+aa_validation: separate_exploratory_diagnostic_never_pooled
+sealed_confirmation: untouched_discard_records_at_or_after_validation_end
+feature_assignment: flow_completion_window_last_seen
+history_windows: 60
+threshold: 0.5
+practical_ap_margin_over_strongest_non_oracle: 0.02
+temporal_blocks_validation_apt: 4
+heuristic:
+  id: label_blind_traffic_activity
+  recent_windows: 15
+  formula: >-
+    0.5*log1p(mean completed flows/min recent15)
+    + 0.5*log1p(mean completed bytes/min recent15 / 1000)
+logistic_regression:
+  C: 1.0
+  solver: lbfgs
+  max_iter: 1000
+  preprocessing: median_imputation_plus_standardisation_development_fitted
+hist_gradient_boosting:
+  max_iter: 200
+  learning_rate: 0.05
+  max_leaf_nodes: 15
+  min_samples_leaf: 50
+  l2_regularization: 0.1
+  random_state: 0
+forbidden_features:
+  - Signature
+  - Activity
+  - Stage
+  - DefenderResponse
+  - nids_alert
+  - src_ip
+  - dst_ip
+  - src_mac
+  - dst_mac
+  - src_oui
+  - dst_oui
+  - vlan_id
+  - tunnel_id
+  - capture_point
+  - campaign
+  - current_presence
+  - recent_presence
