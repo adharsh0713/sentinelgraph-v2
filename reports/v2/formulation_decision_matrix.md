@@ -8,7 +8,7 @@ convenient class balance. Evidence: `formulation_review.md`,
 | Candidate | Input | Target | Campaign identity required? | Deployment interpretation |
 |---|---|---|---|---|
 | Original A1 | Global network state | APT/AA-specific future presence | Yes | Failed identifiability (230/253 conflicts) |
-| G1 | Global network state | Any future malicious presence | No | Candidate network-wide prediction; PARTIAL viability |
+| G1 | Global network state | Any future malicious presence | No | Internally coherent network-wide target, not deployment-qualified; labels ≡ APT-A1, zero AA-only positives; PARTIAL viability |
 | Conditioned target | Global state + legitimate observable context | Selected campaign future presence | Observable signal required | Rejected: no qualified signal exists in this data |
 | APT-only retrospective | Global network state | APT-labelled future presence | Only in retrospective labels | Research benchmark only |
 
@@ -20,7 +20,7 @@ convenient class balance. Evidence: `formulation_review.md`,
 | Prevalence (dev/val) | APT 0.248/0.739, AA —/0.091 | 0.248 / 0.739 (≡ APT-A1 labels) | — | 0.248 / 0.739 |
 | Temporal saturation | Val blocks 2–3 all-positive | Identical saturation | — | Identical |
 | Persistence difficulty | Oracle AP 0.987 val | Oracle AP 0.987 val; future\|current 0.999 | — | Same |
-| Operational usefulness | None as stated | Network-wide next-hour presence; not onset/attribution | Would be highest, unavailable | None deployable |
+| Operational usefulness | None as stated | No independent broader capability established (≡ APT-A1 labels); not onset/attribution | Would be highest, unavailable | None deployable |
 | Generalisation scope | Same-campaign only, and not even identifiable | Same timeline/regime only; no unseen-campaign claim | — | Retrospective only |
 | Leakage risk | Campaign supplied via labels | Low if sidecar discipline holds | High for every candidate signal found | Low with qualifier retained |
 | Evaluation feasibility | Confounded by conflicts | Feasible; validation half-saturated | Infeasible | Done (Phase 4) |
@@ -28,9 +28,11 @@ convenient class balance. Evidence: `formulation_review.md`,
 
 ## Recommendation
 
-**Continue only as retrospective research.** G1 is the coherent
-formulation and should be the framing for any retrospective
-reporting, but a separately authorised global-presence baseline
+**Continue only as retrospective research.** G1 is internally
+coherent as a network-wide future-presence target, but mathematical
+coherence is not empirical deployment qualification: no independent
+evidence of broader network-wide predictive capability was
+established, and a separately authorised global-presence baseline
 phase would retrain on labels identical to Phase 4's on every
 inspectable population, and validation saturation plus oracle
 persistence dominance mean Unraveled cannot distinguish a useful

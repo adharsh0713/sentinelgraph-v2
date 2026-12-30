@@ -1,10 +1,14 @@
 # Phase 5 completion report — formulation review and G1 qualification
 
-Overall verdict: **PARTIAL**. G1 global future presence is the only
-coherent, deployable-shaped formulation available, but on Unraveled
-it is heavily limited by persistence dominance, prevalence shift and
-validation saturation, and its dev/validation labels are numerically
-identical to the APT-labelled A1 experiment already run in Phase 4.
+Overall verdict: **PARTIAL**. G1 is internally coherent as a
+network-wide future-presence target, but mathematical coherence is not
+empirical deployment qualification: on Unraveled it is heavily limited
+by persistence dominance, prevalence shift and validation saturation,
+its development and validation labels are numerically identical to the
+APT-labelled A1 experiment already run in Phase 4, there are zero
+AA-only positive origins, and no independent evidence of broader
+network-wide predictive capability was established. The recommendation
+remains retrospective research only.
 No learned model was trained, retrained or tuned; no world model;
 sealed partition untouched (audit-exposed, not unseen); Phase 4
 findings preserved verbatim. Preregistration:

@@ -101,11 +101,15 @@ duplicate-sample conflict ✓; causal inputs ✓; chronological
 evaluation feasible ✓; no sealed reliance ✓. But sufficient
 variation / meaningful non-saturated validation blocks ✗ (half of
 validation saturated, prevalence shift 0.248→0.739, persistence
-dominance). G1 is mathematically coherent and is the only
-deployable-shaped formulation available, yet on Unraveled it is
-heavily limited by persistence, prevalence shift and saturation —
-and numerically identical to the APT-labelled experiment already
-run. Not FAIL: development and validation block 1 do contain
-discriminative variation. Not PASS: validation cannot support a
+dominance). G1 is internally coherent as a network-wide
+future-presence target, but that mathematical coherence is not
+empirical deployment qualification: on Unraveled it is heavily
+limited by persistence, prevalence shift and saturation, its
+development and validation labels are numerically identical to the
+APT-labelled experiment already run, there are zero AA-only positive
+origins, and no independent evidence of broader network-wide
+predictive capability was established. The recommendation remains
+retrospective research only. Not FAIL: development and validation
+block 1 do contain discriminative variation. Not PASS: validation cannot support a
 strong predictive claim, and no new evidence would come from
 retraining on identical labels.
