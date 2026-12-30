@@ -115,13 +115,45 @@ def windows_intersected(first_ms: int, last_ms: int, window_ms: int) -> range:
     return range(first_ms // window_ms, last_ms // window_ms + 1)
 
 
+@dataclass(frozen=True)
+class TargetEvent:
+    """One canonical record reduced to label-side fields + fingerprint."""
+
+    first_seen_ms: int
+    last_seen_ms: int
+    labels: FlowLabels
+    fingerprint: str = ""
+
+
+EventLike = TargetEvent | tuple[int, int, FlowLabels]
+
+
+def _as_event(event: EventLike) -> TargetEvent:
+    if isinstance(event, TargetEvent):
+        return event
+    first_ms, last_ms, labels = event
+    return TargetEvent(first_ms, last_ms, labels)
+
+
 def build_presence(
-    events: Iterable[tuple[int, int, FlowLabels]], config: TargetConfig
+    events: Iterable[EventLike],
+    config: TargetConfig,
+    excluded_fingerprints: frozenset[str] = frozenset(),
 ) -> tuple[dict[str, set[int]], dict[str, int]]:
-    """Campaign -> set of presence windows; plus exclusion counters."""
+    """Campaign -> set of presence windows; plus exclusion counters.
+
+    Records whose canonical fingerprint is in ``excluded_fingerprints``
+    (boundary-purge collision families) never contribute presence.
+    """
     presence: dict[str, set[int]] = {c: set() for c in CAMPAIGNS}
     excluded: dict[str, int] = {}
-    for first_ms, last_ms, labels in events:
+    for raw in events:
+        event = _as_event(raw)
+        first_ms, last_ms, labels = event.first_seen_ms, event.last_seen_ms, event.labels
+        if event.fingerprint in excluded_fingerprints:
+            key = "collision_boundary_purge_family"
+            excluded[key] = excluded.get(key, 0) + 1
+            continue
         verdict = classify_labels(labels)
         if verdict.malicious is not True or verdict.campaign is None:
             if verdict.malicious is not False:
@@ -134,7 +166,9 @@ def build_presence(
 
 
 def build_stage_sidecar(
-    events: Iterable[tuple[int, int, FlowLabels]], config: TargetConfig
+    events: Iterable[EventLike],
+    config: TargetConfig,
+    excluded_fingerprints: frozenset[str] = frozenset(),
 ) -> dict[tuple[str, int], tuple[str, ...]]:
     """(campaign, window) -> sorted native stages present (multi-label).
 
@@ -142,7 +176,11 @@ def build_stage_sidecar(
     stages are excluded rather than mapped.
     """
     acc: dict[tuple[str, int], set[str]] = {}
-    for first_ms, last_ms, labels in events:
+    for raw in events:
+        event = _as_event(raw)
+        if event.fingerprint in excluded_fingerprints:
+            continue
+        first_ms, last_ms, labels = event.first_seen_ms, event.last_seen_ms, event.labels
         verdict = classify_labels(labels)
         if verdict.campaign is None or verdict.stage not in STAGES:
             continue
