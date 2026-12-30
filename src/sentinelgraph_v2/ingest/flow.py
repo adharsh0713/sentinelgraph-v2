@@ -25,8 +25,9 @@ Design rules (Phase 2):
   claim as byte-identical source records — see
   ``scripts/audit_deduplication.py`` and the Phase 2 data-quality report
   for the measured difference. Duplicates are sub-classified as
-  different-source-file when they appear in another file (e.g. another
-  capture point or an overlapping folder). Records sharing a flow key
+  different-source-file when they appear in another file (for example in
+  an overlapping folder; a different source file alone does not establish
+  a different capture point). Records sharing a flow key
   (identity + first_seen) with a *different* fingerprint are key
   collisions: preserved and flagged, never removed. Legitimate repeats
   differ in first_seen and are untouched.
@@ -346,7 +347,7 @@ class FileAccounting:
 
 
 class Deduplicator:
-    """Cross-file exact-duplicate removal with key-collision preservation."""
+    """Cross-file canonical-equivalent duplicate removal, preserving collisions."""
 
     def __init__(self) -> None:
         self._fingerprints: dict[int, str] = {}  # fingerprint hash -> first source file

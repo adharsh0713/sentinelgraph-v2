@@ -59,8 +59,9 @@ cli.py: sentinelgraph-ingest-flows, sentinelgraph-build-states
   duplicate; `scripts/audit_deduplication.py` measures how many removed
   duplicates differ from their retained twin in each excluded field (see
   the data-quality report). Duplicates are sub-classified as
-  different-source-file when they appear in another file (another capture
-  point or an overlapping folder). Same flow key (identity + first_seen)
+  different-source-file when they appear in another file (for example in
+  an overlapping folder; a different source file alone does not establish
+  a different capture point). Same flow key (identity + first_seen)
   with a different fingerprint is a key collision: preserved and flagged.
   Legitimate repeats differ in first_seen and are untouched.
   Unclassifiable records are never removed.

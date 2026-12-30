@@ -80,27 +80,32 @@ directional timestamps (`src2dst_first/last_seen_ms`,
 Measured against the retained first occurrence for all 3,991 removed
 duplicates (`scripts/audit_deduplication.py`):
 
-- **Exact source-record duplicates (all raw fields identical): 0.**
-  Every removed duplicate is canonical-equivalent only; earlier wording
+- **Exact source-record duplicates (all raw fields identical): 0 of
+  3,991.**
+- **Canonical-equivalent duplicates: 3,991 of 3,991.** Earlier wording
   calling them exact duplicates was wrong and has been corrected
   throughout the Phase 2 documents.
-- All 3,991 differ in `src_mac` and `dst_mac`; 3,989 differ in `id`.
-- No removed duplicate differs in any other excluded field: directional
-  timestamps, OUIs, VLAN/tunnel, expiration id and — where comparable —
-  every DPI/free-text field are identical. (For 154 duplicate occurrences
-  involving a malformed row, free-text excluded fields are not
-  field-aligned and therefore not comparable; their prefix excluded
-  fields were compared and follow the same pattern.)
+- All 3,991 differ in the MAC fields (`src_mac` and `dst_mac`); 3,989
+  differ in the exporter ID (`id`).
+- Among the excluded fields that could be compared, no other differences
+  were measured: directional timestamps, OUIs, VLAN/tunnel, expiration
+  id and comparable DPI/free-text fields are identical. However, 154
+  malformed duplicate occurrences have free-text fields that are not
+  field-aligned and could not be compared (their prefix excluded fields
+  were compared and follow the same pattern). The excluded-field
+  differences are therefore **not** conclusively limited to MAC fields
+  and exporter ID.
 
-Interpretation: these are the same flow observed at a different capture
-point — identical IP identity, timestamps, measurements, labels and DPI
-strings, differing only in the link-layer MACs seen at that point and the
-exporter row id. MAC identity is an excluded leakage/topology field, so
-the canonical records are genuinely identical and removal is correct
-under the documented canonical-equivalence definition. Nothing
-semantically meaningful in the retained representation is lost; had any
-duplicate differed in directional timestamps or DPI fields, it would have
-been preserved instead. Key collisions are the larger class and are
+Interpretation: the MAC differences are consistent with multiple
+observation points, but the available evidence does not independently
+establish that explanation. What is established is narrower: identical
+canonical identity, timestamps, measurements and labels, with measured
+excluded-field differences in MAC fields (3,991) and exporter ID (3,989)
+and the 154 free-text comparisons above left unresolved. MAC identity is
+an excluded leakage/topology field, so the canonical records are
+identical in the retained representation and removal follows the
+documented canonical-equivalence definition; nothing in that retained
+representation is lost. Key collisions are the larger class and are
 information-bearing (same 5-tuple and start time, different
 measurements), so they are preserved; Phase 3 split construction must
 keep collision groups on one side of any split boundary or account for

@@ -48,12 +48,18 @@ excluded.
   empty-`dst2src` zero sentinel (`phase2_data_quality.md`).
 - Deduplication semantics audit (`scripts/audit_deduplication.py`,
   `phase2_deduplication_audit.json`): 0 of the 3,991 removed duplicates
-  are exact source-record duplicates; all differ from their retained twin
-  in `src_mac`/`dst_mac` and 3,989 in `id`, and none differs in any other
-  fingerprint-excluded field (directional timestamps, OUIs, VLAN/tunnel,
-  expiration id, or comparable DPI/free-text). They are the same flow
-  observed at a different capture point, removed under the documented
-  canonical-equivalence definition.
+  are exact source-record duplicates; all 3,991 are canonical-equivalent
+  duplicates. All 3,991 differ from their retained twin in the MAC fields
+  (`src_mac`/`dst_mac`) and 3,989 differ in the exporter ID (`id`).
+  Among comparable fingerprint-excluded fields no other differences were
+  measured (directional timestamps, OUIs, VLAN/tunnel, expiration id,
+  comparable DPI/free-text), but 154 malformed duplicate occurrences have
+  free-text fields that could not be compared, so the excluded-field
+  differences are not conclusively limited to MAC fields and exporter ID.
+  The MAC differences are consistent with multiple observation points,
+  but the available evidence does not independently establish that
+  explanation. Removal follows the documented canonical-equivalence
+  definition.
 - Sampled PCAP alignment: 234,222/234,334 parsed packets matched to
   exactly one flow (99.95%), 4 ambiguous, 108 unmatched; exact packet
   counts for 9,760/9,862 flows (`phase2_packet_alignment.md`).
@@ -67,8 +73,14 @@ excluded.
 - Repository About description set to: "Research pipeline for
   leakage-controlled network telemetry and same-campaign future
   attack-presence experiments. Onset and early-warning claims are
-  descoped; stage prediction remains exploratory." Verified on the
-  public repository page, not only via the API.
+  descoped; stage prediction remains exploratory." Re-verified
+  2026-12-30 on a fresh public, logged-out fetch of the repository
+  page: the page title, meta/og description and About text all show
+  this wording, matching the API. An independent check that still
+  displayed the old onset-hazard description is therefore attributed
+  to a stale/cached page render, not to the stored metadata, which was
+  not changed again. ("Onset hazard" still appears in the README body
+  only in the sentence descoping it.)
 
 ## Acceptance gate
 
@@ -76,7 +88,7 @@ excluded.
 | --- | --- | --- |
 | Ingestion | PASS | Deterministic parsing; recovery only after whole-prefix validation + audited label tuple, ambiguous corruption quarantined with reasons; synthetic tests |
 | Accounting | PASS | Exact reconciliation, all 173 files, full corpus |
-| Deduplication | PASS | 3,991 canonical-equivalent duplicates removed (0 exact source-record duplicates; differences confined to MACs and row id); 9,972 key collisions preserved/flagged; sums to audit's 13,963 |
+| Deduplication | PASS | 3,991 canonical-equivalent duplicates removed (0/3,991 exact source-record duplicates; 3,991 differ in MAC fields, 3,989 in exporter ID, 154 malformed occurrences have free-text fields that could not be compared, so differences are not conclusively limited to MAC/ID); 9,972 key collisions preserved/flagged; sums to audit's 13,963 |
 | Features | PASS | Allowlist + provenance config; leakage exclusion enforced and tested |
 | Packet pipeline | PASS | Sampled PCAP reproducible; coverage/malformed/unsupported reported |
 | Alignment | PASS | Tests pass; 99.95% packets matched, ambiguous never forced |

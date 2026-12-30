@@ -227,6 +227,15 @@ def main() -> int:
             "(BLAKE2b-128 fingerprint). Exact source-record duplicate: all "
             "raw CSV fields identical to the retained first occurrence."
         ),
+        "interpretation_note": (
+            "Free-text excluded fields could not be compared for the "
+            "malformed duplicate occurrences counted in "
+            "free_text_excluded_not_comparable_malformed, so measured "
+            "excluded-field differences are not conclusively limited to "
+            "the fields with non-zero counts. MAC differences are "
+            "consistent with multiple observation points, but this audit "
+            "does not independently establish that explanation."
+        ),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

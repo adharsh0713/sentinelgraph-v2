@@ -31,6 +31,7 @@
   "files": 173,
   "free_text_excluded_not_comparable_malformed": 154,
   "input_rows": 6877157,
+  "interpretation_note": "Free-text excluded fields could not be compared for the malformed duplicate occurrences counted in free_text_excluded_not_comparable_malformed, so measured excluded-field differences are not conclusively limited to the fields with non-zero counts. MAC differences are consistent with multiple observation points, but this audit does not independently establish that explanation.",
   "parseable_rows": 6877157,
   "removed_differing_by_category": {
     "bookkeeping": 3989,
