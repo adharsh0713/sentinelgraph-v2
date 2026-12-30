@@ -9,7 +9,7 @@ description = "Network attack forecasting with a learned state-transition (world
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = ["PyYAML>=6.0,<7", "scikit-learn>=1.5,<1.7"]
+dependencies = ["PyYAML>=6.0,<7", "scikit-learn>=1.5,<1.7", "numpy>=1.26,<2.3", "scipy>=1.11,<1.16"]
 
 [project.optional-dependencies]
 dev = [
