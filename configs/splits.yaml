@@ -1,0 +1,42 @@
+# Phase 3 chronological split protocol. No concrete sealed boundary was
+# reserved in Phase 1/2 (only the commitment to reserve one), so the
+# boundary rule below was predeclared from capture timestamps alone:
+# development = first 60% of capture duration, validation = next 20%,
+# sealed confirmation = final 20%. Boundaries are immutable from
+# 2026-12-30; the sealed partition is audit-exposed (Phase 1 examined
+# the full timeline) and must not be described as unseen. See
+# docs/v2/exposure_ledger.md and reports/v2/split_protocol.md.
+version: phase3-v1
+strategy: chronological_no_random_splitting
+capture_start_ms: 1622052176753   # 2021-05-26T18:02:56.753Z
+capture_end_ms: 1625553741075     # 2021-07-06T06:42:21.075Z (exclusive bound +1ms in code)
+partitions:
+  - name: development
+    start_ms: 1622052176753
+    end_ms: 1624153115346         # 2021-06-20T01:38:35.346Z
+  - name: validation
+    start_ms: 1624153115346
+    end_ms: 1624853428210         # 2021-06-28T04:10:28.210Z
+  - name: sealed_confirmation
+    start_ms: 1624853428210
+    end_ms: 1625553741076
+boundary_purge:
+  rule: >-
+    A sample is valid only if its complete support
+    [(j-L+1)*Delta, (j+H+1)*Delta) lies within one partition;
+    crossing samples are purged with reason
+    support_crosses_partition_boundary_purged.
+  purge_width_windows_each_side: 120  # derived: L + H = 60 + 60
+collision_handling:
+  canonical_equivalent_groups: deduplicated_before_splitting_never_straddle
+  key_collision_families: >-
+    preserved in their single partition; boundary-crossing families
+    (boundary_purge_family) excluded in full by canonical fingerprint
+    from targets, stage sidecar and feature construction per
+    docs/v2/collision_exclusion_policy.md; missing/inconsistent
+    inventory fails target generation
+sealed_confirmation:
+  immutable_boundary: true
+  audit_exposed_not_unseen: true
+  forbidden_uses: [target_tuning, model_fitting, model_selection, threshold_selection]
+  claim_scope: same_campaign_only_never_unseen_campaign_generalisation

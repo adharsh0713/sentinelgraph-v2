@@ -1,0 +1,43 @@
+# Machine-readable label registry (Phase 3). Source: processed flow CSVs,
+# final four columns. Full provenance: docs/v2/label_provenance.md.
+version: phase3-v1
+source_files: "*_Flow_labeled.csv (173 files; hashes in data/manifests/dataset_manifest.json)"
+fields:
+  - name: Activity
+    role: label_only_never_feature
+    benign_value: Normal
+    malicious_values:
+      - Maintain Access
+      - "Encrypted Channel: Symmetric Cryptography"
+      - "Bruteforce: Password Guessing"
+      - "Active Scanning: Scanning IP Blocks"
+      - Data Transfer Size Limits
+      - Remote System Discovery
+      - Exfiltration over C2 channel
+      - Remove Traces
+      - Unsecured Credentials
+      - "Hijack Execution Flow: Path Interception by PATH Environment Variable"
+      - "Active Scanning: Vulnerability Scanning"
+    normalization: none_original_spelling_preserved
+  - name: Stage
+    role: exploratory_stage_label_never_feature
+    benign_value: Benign
+    malicious_values: [Reconnaissance, Establish Foothold, Lateral Movement,
+                       Data Exfiltration, Cover up]
+    authoritative_for_presence: true  # malicious iff Stage != Benign
+    normalization: none_no_invented_stages_no_mitre_remapping
+  - name: DefenderResponse
+    role: leakage_field_never_feature
+    values: [Benign, Detected]
+    note: Detected is exactly the Reconnaissance flows; no Mitigated value.
+  - name: Signature
+    role: campaign_identity_label_side_only_never_feature
+    values: [APT, AA, None, nan]
+    campaign_values: [APT, AA]
+    benign_value: None
+    unknown_value: nan  # 7 malicious flows, campaign not established
+validation:
+  rule: exact_audited_13_tuple_match_only
+  unknown_or_contradictory: excluded_with_reason_never_inferred
+  ambiguous_campaign: malicious_campaign_unknown_signature_nan
+presence_rule: stage_not_benign_equivalent_activity_not_normal_on_audited_tuples
