@@ -21,11 +21,13 @@ explicitly documented; only idle background events, filtered against a
 AttackBed has no benign user-simulation module; generating benign traffic
 is custom work on an OpenStack deployment.
 
-Unknowns (primary-unverified, Zenodo records unreachable in this pass —
-not absent, not assumed): exact data licences for both records separately
-(code GPL-3.0 is not data licence), file inventory/sizes/checksums,
-NetFlow schema/format/capture point, PCAP archive-to-run mapping and
-timebase, timestamp precision/clock sync. Reported PCAP scale ~182 GB is
+Licences (checked 2026-12-30, kept separate): main log/flow record
+18861762 is CC BY 4.0; separate PCAP record 18701095 is licence UNKNOWN —
+the main record's licence does not apply to the PCAP archive, and PCAP
+acquisition is gated on verifying it (code GPL-3.0 is not a data licence).
+Remaining unknowns: file inventory/sizes/checksums, NetFlow
+schema/format/capture point, PCAP archive-to-run mapping and timebase,
+timestamp precision/clock sync. Reported PCAP scale ~182 GB is
 unverified. Leakage: audit-log `key=` fields embed technique labels and
 Wazuh alerts carry MITRE mappings — strip before any feature use.
 
@@ -33,7 +35,8 @@ Ratings: flow UNKNOWN/PARTIAL, packet PARTIAL, alignment PARTIAL, benign
 FAIL, onset FAIL, progression PASS, ATT&CK PASS, campaigns PARTIAL
 (7 scenarios, variant branches, S1 = 18/34 runs), chronological PARTIAL,
 holdout PARTIAL, explainability PASS, reproducibility PARTIAL, licence
-UNKNOWN, compute PARTIAL/FAIL.
+PARTIAL (logs/flows CC BY 4.0; PCAP UNKNOWN), compute PARTIAL/FAIL.
 
-Role if licence verifies: progression/ATT&CK-stage and log-alert
-explainability supplement. Never alone for presence/onset.
+Role: supplementary progression/ATT&CK-stage and log-alert
+explainability dataset, conditional on the separate PCAP licence being
+verified before acquisition. Never alone for presence/onset.

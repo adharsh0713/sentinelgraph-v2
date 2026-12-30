@@ -3,8 +3,8 @@
 Verdict: **PARTIAL** — supplementary flow-only scenario/family
 generalisation stress test only. Source:
 https://www.stratosphereips.org/datasets-ctu13/ ; García et al. 2014,
-Computers & Security 45, DOI 10.1016/j.cose.2014.05.011. Licence CC-BY
-(version unspecified) with citation.
+Computers & Security 45, DOI 10.1016/j.cose.2014.05.011. Licence CC-BY,
+version unspecified, with citation (checked 2026-12-30).
 
 Evidence: 13 captures, 7 botnet families, one university network (2011),
 ~142.9 capture-hours, ~20.6M bidirectional Argus NetFlows. Labels:

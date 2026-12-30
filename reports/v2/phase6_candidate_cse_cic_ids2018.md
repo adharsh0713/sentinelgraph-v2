@@ -25,8 +25,10 @@ Alignment FAIL in released form (no flow/packet/log IDs, IPs absent in
 most CSVs); PARTIAL only via PCAP re-extraction derivative (Liu improved,
 LycoS-Unicas, NF-*), which must be pinned as a derivative dataset.
 
-Licence PASS: redistribute/republish/mirror in any form with citation +
-AWS link (UNB terms; no SPDX identifier). No published checksums; sizes
+Licence PASS: official UNB redistribution permission — redistribute/
+republish/mirror in any form, including attribution (citation) and the
+AWS-link requirement (checked 2026-12-30; no SPDX identifier is claimed
+or invented for these terms). No published checksums; sizes
 unofficial (flows ~6.4 GB, PCAP+logs ~0.5 TB — selective extraction only).
 
 Ratings: flow PARTIAL, packet PARTIAL, alignment FAIL, benign PARTIAL,

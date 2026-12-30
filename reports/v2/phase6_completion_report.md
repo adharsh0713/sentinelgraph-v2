@@ -6,8 +6,10 @@ no large download, Unraveled track remains closed/retrospective, Phase
 1–5 reports unaltered.
 
 Answers to the Definition of Done:
-1. Supporting datasets: none alone; conditionally AIT-LDS v2 (primary
-   qualification), CAM-LDS (progression supplement), CSE-CIC-IDS2018
+1. Supporting datasets: none alone and none fully qualified; Strategy B
+   accepted conditionally — AIT-LDS v2.0 + matching AIT-NDS v2 (first
+   sample qualification candidates), CAM-LDS (supplementary progression
+   dataset, conditional on its separate PCAP licence), CSE-CIC-IDS2018
    corrected derivative (retrospective stress, prior-exposure disclosed),
    CTU-13 (flow generalisation), UWF-ZeekData24 (comparator).
 2. Onset/progression labels: step timestamps in CAM-LDS/AIT-LDS;
@@ -23,19 +25,37 @@ Answers to the Definition of Done:
    corpora must be designed around, not ignored.
 7. Interview-defensible targets: presence/progression/ATT&CK as mapped
    in the strategy report; onset only if AIT-LDS audit passes.
-8. Acquisition cost: metadata verification first, ≤~25 GB sample stage;
-   full corpora 130–182 GB each need explicit approval.
-9. Next stages: (a) licence/metadata verification, (b) one-scenario
-   sample audits, (c) dataset-selection approval, (d) acquisition +
-   canonical pipeline adaptation, (e) baselines, (f) dynamics/world
-   model only if gates pass.
+8. Acquisition cost: first sample AIT-LDS v2.0 `russellmitchell.zip`
+   7.1 GB compressed / 14 GB unpacked plus AIT-NDS v2
+   `russellmitchell_netflows.zip` 20.8 MB compressed (compressed and
+   unpacked sizes never mixed); full AIT-LDS v2.0 ~130.6 GB compressed,
+   ~206 GB sum of listed unpacked testbed sizes; CAM-LDS PCAP ~182 GB
+   unverified. Full corpora need explicit approval.
+9. Next stages: (a) remaining licence/metadata verification (CAM-LDS
+   PCAP licence, newer AIT-LDS version investigated separately),
+   (b) sample qualification only when authorised, (c) dataset-selection
+   approval, (d) acquisition + canonical pipeline adaptation,
+   (e) baselines, (f) dynamics/world model only if gates pass.
 
-Key risks: Zenodo licences/inventories unverified (records unreachable
-from this environment — retry required, not assumed); AIT-LDS chain
-diversity and scripted benign; CAM-LDS benign absence; CIC label/leakage
-defects and prior exposure; no proven flow+packet+benign+progression
-conjunction yet.
+Licences (checked 2026-12-30, primary sources, per component):
+AIT-LDS v2.0 CC BY-NC-SA 4.0 (DOI 10.5281/zenodo.5789064); AIT-NDS v2
+CC BY 4.0 (DOI 10.5281/zenodo.13168643), NetFlows documented as
+generated from AIT-LDS v2.0 PCAPs — source provenance only, not
+packet-to-flow alignment proof; CAM-LDS main record CC BY 4.0, separate
+PCAP record licence UNKNOWN (main licence does not transfer);
+CSE-CIC-IDS2018 official redistribution permission with attribution and
+AWS-link requirements, no SPDX identifier; CTU-13 CC-BY version
+unspecified; UWF-ZeekData22 licence UNKNOWN (not inferred from the
+paper); UWF-ZeekData24 dataset paper CC-BY version unspecified,
+separate from the article CC BY 4.0; AInception and CICAPT-IIoT2024
+UNKNOWN.
 
-Recommendation: approve Strategy B verification steps 1–2 only. Stop for
-dataset-selection authorization; no Phase 7, no full acquisition, no
-training.
+Key risks: CAM-LDS PCAP licence UNKNOWN; AIT-LDS chain diversity and
+scripted benign; CAM-LDS benign absence; CIC label/leakage defects and
+prior exposure; no proven flow+packet+benign+progression conjunction
+yet; newer AIT-LDS version uninvestigated (do not switch unchecked).
+
+Recommendation: Strategy B accepted conditionally. Stop for explicit
+sample-qualification authorization; do not download datasets, start
+sample qualification, Phase 7, full acquisition, or training
+automatically.

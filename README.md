@@ -41,9 +41,13 @@ qualification and research recovery) is underway: qualifying data that
 can support the original NTRO SIH 26153 objective — flow+packet
 telemetry, temporal dynamics, multi-step forecasting, progression and
 ATT&CK mapping, explainability, offline interface — against the frozen
-specification in `docs/v2/dataset_qualification_spec.md`. No model
-training or full dataset acquisition is authorized in Phase 6; the
-dataset strategy requires explicit approval. The phase plan below is the
+specification in `docs/v2/dataset_qualification_spec.md`. Strategy B
+(multi-dataset) is accepted conditionally; Phase 6 overall is PARTIAL
+and no candidate is fully qualified. AIT-LDS v2.0 + matching AIT-NDS v2
+are the first sample qualification candidates; CAM-LDS is a
+supplementary progression dataset conditional on its separate PCAP
+licence. No model training, dataset download, sample qualification or
+full acquisition is authorized automatically. The phase plan below is the
 original plan, retained for reference.
 
 | Phase | Scope | Gate |

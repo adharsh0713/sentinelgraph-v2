@@ -3,7 +3,7 @@
 PASS/PARTIAL/FAIL/UNKNOWN, evidence in candidate reports. No numeric
 scores; fundamental FAILs are not averaged away.
 
-| Requirement | CAM-LDS | CSE-CIC-IDS2018 | CTU-13 | UWF-ZeekData22 | AIT-LDS v2* |
+| Requirement | CAM-LDS | CSE-CIC-IDS2018 | CTU-13 | UWF-ZeekData22 | AIT-LDS v2.0 + AIT-NDS v2* |
 |---|---|---|---|---|---|
 | Flow telemetry | UNKNOWN | PARTIAL | PASS | PASS | PARTIAL* |
 | Raw packet | PARTIAL | PARTIAL | PARTIAL | FAIL | PARTIAL* |
@@ -17,11 +17,17 @@ scores; fundamental FAILs are not averaged away.
 | Campaign holdout | PARTIAL | FAIL | PARTIAL | FAIL | PARTIAL* |
 | Explainability | PASS | PARTIAL | PARTIAL | PARTIAL | PASS* |
 | Reproducibility | PARTIAL | PARTIAL | PARTIAL | PARTIAL | UNKNOWN* |
-| Licence | UNKNOWN | PASS | PASS | PASS | UNKNOWN* |
+| Licence | PARTIAL (logs CC BY 4.0; PCAP UNKNOWN) | PASS | PASS | UNKNOWN | PASS* (LDS CC BY-NC-SA 4.0; NDS CC BY 4.0, separate) |
 | Compute feasibility | PARTIAL | PARTIAL | PARTIAL | PASS | PARTIAL* |
 
-*AIT-LDS ratings are discovery-stage, pending primary-record licence
-verification and one-scenario sample audit; they are not yet qualified.
+*AIT-LDS v2.0 (DOI 10.5281/zenodo.5789064, CC BY-NC-SA 4.0) and
+AIT-NDS v2 (DOI 10.5281/zenodo.13168643, CC BY 4.0) licences checked
+2026-12-30 and kept separate. AIT-NDS NetFlows are documented as
+generated from AIT-LDS v2.0 PCAPs — source-level provenance only, not
+proof of individual packet-to-flow alignment, so alignment stays
+UNKNOWN pending sample qualification. Ratings remain discovery-stage;
+no candidate is fully qualified. A newer AIT-LDS version exists and
+must be investigated separately; do not switch versions unchecked.
 
 ## Per-task suitability
 
@@ -38,5 +44,7 @@ verification and one-scenario sample audit; they are not yet qualified.
 No candidate passes everything. In particular **no qualified candidate
 yet proves same-capture flow+packet alignment with benign traffic and
 step-level progression simultaneously** — that conjunction is exactly
-what the one-scenario AIT-LDS sample audit (and CAM-LDS metadata/sample
-checks) must establish or refute before acquisition.
+what the AIT-LDS v2.0 + AIT-NDS v2 sample qualification (and CAM-LDS
+PCAP-licence/metadata checks) must establish or refute before
+acquisition. Sample qualification has not started and is not
+automatically authorised.
