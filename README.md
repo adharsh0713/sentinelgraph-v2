@@ -23,13 +23,14 @@ substitutes for a failed risk result.
 
 ## Status
 
-**Phase 2 implemented — under review, not merged.** Phase 1 closed with a
+**Phase 3 implemented — under review, not merged.** Phase 1 closed with a
 PARTIAL gate accepted 2026-12-27 with the reduced scope above; Phase 2
-(canonical deterministic flow+packet telemetry pipeline, no model
-training) was authorised 2026-12-29 and is in
-`reports/v2/phase2_completion_report.md`. No model results exist yet.
-Phase 3 (targets, labels, temporal splits, sealed confirmation partition)
-requires separate review and authorisation. The phase plan below is the
+(canonical deterministic flow+packet telemetry pipeline) merged
+2026-12-30. Phase 3 (target definition, label construction, chronological
+splits with sealed audit-exposed confirmation partition, persistence
+baseline, evaluation protocol; no model training) is in
+`reports/v2/phase3_completion_report.md` with an overall PARTIAL gate.
+No model results exist yet. Phase 4 requires separate authorisation. The phase plan below is the
 original plan, retained for reference; scope is reduced as described
 above (no onset/early-warning target, stage prediction exploratory only,
 same-campaign evaluation only, persistence baseline mandatory).
