@@ -23,24 +23,28 @@ substitutes for a failed risk result.
 
 ## Status
 
-Phases 0–5 have been implemented; Phase 5 (formulation review and
-global-target qualification, `reports/v2/phase5_completion_report.md`)
-is currently under review. The limitations and PARTIAL verdicts of
+**Unraveled research track: completed and closed.** Phases 0–5 are
+implemented and merged. The limitations and PARTIAL verdicts of
 Phases 1–5 remain documented in their completion reports and are not
-superseded by later phases. Unraveled predictive development is
-stopped: campaign-specific identifiability fails (Phase 4), no
-legitimate observable campaign-conditioning signal exists, and global
-future presence (G1) has not established an independent global
-predictive task — its development/validation labels are numerically
-identical to the APT-labelled experiment, with zero AA-only positive
-origins. APT-only results are retrospective research, not a deployable
-campaign-specific predictor. No world model or subsequent modelling
-phase is authorized. SentinelGraph v2's Unraveled predictive research
-is considered closed after the Phase 5 review is accepted. The phase
-plan below is the original plan, retained for reference; scope is
-reduced as described above (no onset/early-warning target, stage
-prediction exploratory only, same-campaign evaluation only, persistence
-baseline mandatory).
+superseded. Unraveled predictive development is stopped and the track is
+retrospective research only: campaign-specific identifiability fails
+(Phase 4), no legitimate observable campaign-conditioning signal exists,
+and global future presence (G1) has not established an independent
+global predictive task — its development/validation labels are
+numerically identical to the APT-labelled experiment, with zero AA-only
+positive origins. APT-only results are retrospective research, not a
+deployable campaign-specific predictor. No world model was built on
+Unraveled and its results do not justify one.
+
+**Overall SentinelGraph project: active.** Phase 6 (dataset expansion,
+qualification and research recovery) is underway: qualifying data that
+can support the original NTRO SIH 26153 objective — flow+packet
+telemetry, temporal dynamics, multi-step forecasting, progression and
+ATT&CK mapping, explainability, offline interface — against the frozen
+specification in `docs/v2/dataset_qualification_spec.md`. No model
+training or full dataset acquisition is authorized in Phase 6; the
+dataset strategy requires explicit approval. The phase plan below is the
+original plan, retained for reference.
 
 | Phase | Scope | Gate |
 | --- | --- | --- |
