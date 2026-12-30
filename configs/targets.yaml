@@ -1,0 +1,44 @@
+# Phase 3 frozen target configuration (2026-12-30). Chosen on temporal
+# coverage grounds documented in reports/v2/phase3_completion_report.md,
+# never on model performance (no model has been trained in v2).
+version: phase3-v1
+window:
+  delta_seconds: 60
+  alignment: unix_epoch_utc_half_open  # window j = [j*Delta, (j+1)*Delta)
+  presence_rule: malicious_flow_interval_intersects_window
+history_windows: 60        # L: 60 minutes of feature history
+horizon_windows: 60        # H: presence in next 60 minutes after origin
+origin: end_of_window_j    # history j-L+1..j, future j+1..j+H
+primary_target:
+  id: A1_same_campaign_future_presence
+  definition: >-
+    Y=1 iff the same campaign (dataset-native Signature) has malicious
+    presence in any window j+1..j+H, for origins at/after the campaign's
+    first observed window. Initial onset is never an eligible origin.
+secondary_sensitivity_target:
+  id: A3_future_presence_after_gap
+  gap_windows: 60
+  definition: >-
+    A1 restricted to origins with no presence in windows j-59..j
+    (return after >=60-minute observed gap). Sensitivity analysis only;
+    a return is future presence, never initial onset.
+rejected_candidate:
+  id: A2_future_presence_conditioned_current_active
+  reason: >-
+    Near-trivial persistence subset (dev prevalence 0.958); retained only
+    as the persistence baseline's operating population, not a target.
+campaign_identity:
+  source_field: Signature
+  values: [APT, AA]
+  unknown: nan  # 7 malicious flows; excluded from campaign targets
+  never_a_feature: true
+persistence_baseline:
+  primary: current_window_presence_carried_forward
+  variant: presence_in_recent_15_windows_carried_forward
+  recent_windows: 15
+stage_target:
+  status: exploratory_dataset_native_multilabel_sidecar
+  stages: [Reconnaissance, Establish Foothold, Lateral Movement,
+           Data Exfiltration, Cover up]
+  mitre_mapping_claimed: false
+onset_early_warning: descoped_no_target_no_metric
