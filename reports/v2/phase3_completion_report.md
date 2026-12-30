@@ -56,20 +56,48 @@ and audit-exposed (exposure ledger). Boundary purge derived from
 L+H: 120 origins/campaign/boundary, 482 purged total with reasons.
 Validation prevalence (APT 0.739, AA 0.091 over 253 origins) differs
 sharply from dev — reported, not pooled. Collisions: 9,972 families
-audited, 6 boundary-crossing family-purged, canonical-equivalent
-groups deduplicated pre-split. Persistence primary = current-window
+audited with member canonical-fingerprint mappings; 6
+boundary-crossing families (12 records) excluded in full from
+presence, stage sidecar and feature construction via a shared
+exclusion manifest, canonical-equivalent groups deduplicated
+pre-split (policy: `docs/v2/collision_exclusion_policy.md`). Persistence primary = current-window
 carry-forward, variant = recent-15-windows. Metrics and uncertainty
 rules pre-registered in `docs/v2/evaluation_protocol.md`; with 2
 campaigns, descriptive reporting replaces fabricated intervals.
 
 ## Implementation and reproducibility
 
-`src/sentinelgraph_v2/targets/`, `evaluation/protocol.py`,
-`scripts/build_targets.py`, `audit_targets.py`, `build_splits.py`,
-`audit_collisions.py`; configs `targets.yaml`, `splits.yaml`,
-`label_registry.yaml`. Derived labels are written outside git only.
-Deterministic rerun verified: identical targets SHA-256 across two
-builds. Split manifest hash recorded in `split_manifest.json`.
+`src/sentinelgraph_v2/targets/` (incl. `collisions.py` exclusion
+manifest), `features/builder.py` (same manifest for feature
+records), `evaluation/protocol.py`, `scripts/build_targets.py`,
+`audit_targets.py`, `build_splits.py`, `audit_collisions.py`;
+configs `targets.yaml`, `splits.yaml`, `label_registry.yaml`.
+Derived labels are written outside git only. Deterministic rerun
+verified: identical targets SHA-256 (`fd45a785…`) and stage-sidecar
+SHA-256 (`661d6115…`) across two builds. Split manifest
+(`cb177013…`) links source checksums, config hashes, collision
+inventory hash (`62b644e1…`), excluded family ids, actual
+per-partition counts, purge counts by reason and output hashes.
+
+## Collision-exclusion correction: before/after evidence
+
+Regenerated end-to-end 2026-12-30 after PR #4 review. Excluded:
+6 families / 12 records, all benign, each member found exactly once
+in the canonical input. Presence windows removed 0 (APT/AA);
+samples changed 0/116,722; stage sidecar 16,343 entries before and
+after. Eligible counts identical before/after exclusion:
+
+| Partition/campaign | A1 origins | A1 positive | A1 prevalence | A3 origins | A3 positive |
+|---|---:|---:|---:|---:|---:|
+| Development APT | 34,873 | 8,648 | 0.248 | 26,165 | 1,379 |
+| Validation APT | 11,552 | 8,532 | 0.739 | 3,080 | 298 |
+| Validation AA | 253 | 23 | 0.091 | 170 | 0 |
+| Sealed (counted only) | 23,104 | — | — | — | — |
+
+Actual purges: 482 support-crossing origins, 46,458
+not-yet-observed origins. Boundaries, A1/A3, Delta/L/H and
+persistence unchanged; sealed partition remains audit-exposed, not
+unseen. Zero target impact is measured, not assumed.
 
 ## Gate verdicts
 
@@ -78,7 +106,7 @@ builds. Split manifest hash recorded in `split_manifest.json`.
 | Future-presence target | PARTIAL | Definition/leakage/eligibility sound; dev evidence APT-only, AA dev-absent |
 | Persistence baseline | PASS | Exact, frozen, origin-only |
 | Stage-label target | PARTIAL | Multi-label sidecar sound; Cover up unevaluable, episodes few |
-| Collision handling | PASS | 9,972 families inventoried, split-safe treatment |
+| Collision handling | PASS | 9,972 families with member fingerprints; 6 boundary families excluded end-to-end (presence/sidecar/features), fail-safe inventory, measured zero target change |
 | Evaluation split | PARTIAL | Chronological + purge sound; sealed audit-exposed, AA validation thin |
 | **Overall Phase 3** | **PARTIAL** | Protocol frozen and reproducible; dataset evidence limits claims |
 

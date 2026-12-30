@@ -1,12 +1,17 @@
 {
+  "accepted_canonical_records": 6873166,
+  "boundary_purge_families": 6,
+  "boundary_purge_records": 12,
+  "canonical_equivalent_duplicates_removed": 3991,
   "collision_families_in_inventory": 9972,
   "family_kinds": {
-    "canonical_equivalent_duplicate_group": 3991,
     "key_collision": 9966,
-    "key_collision_crossing_boundary": 6,
-    "singleton": 6849231
+    "key_collision_crossing_boundary": 6
   },
   "input_rows": 6877157,
-  "inventory_sha256": "470947a75c8723cecce1d47b203d335d14972084ede62b3464fd0785db8f38e0",
-  "key_families": 6863194
+  "inventory_sha256": "62b644e1972eb149c51d8dcb38c914d69c9635151dade260405340777d9b5b8d",
+  "key_collisions_preserved": 9972,
+  "member_mapping": "Phase 2 canonical fingerprint per member; family_id = sha256(sorted member fingerprints)[:24]",
+  "quarantined": 0,
+  "singleton_keys": 6853222
 }

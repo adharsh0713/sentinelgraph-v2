@@ -44,13 +44,17 @@ def main() -> int:
                         default=ROOT / "reports/v2/collision_group_inventory.jsonl")
     parser.add_argument("--canonical-out", type=Path, default=None,
                         help="also write canonical JSONL here (outside git)")
+    parser.add_argument("--events-out", type=Path, default=None,
+                        help="also write slim target events JSONL (outside git): "
+                             "first/last, labels, fingerprint per canonical record")
     args = parser.parse_args()
-    if args.canonical_out is not None:
-        for parent in [args.canonical_out.resolve(),
-                       *args.canonical_out.resolve().parents]:
+    for out_path in (args.canonical_out, args.events_out):
+        if out_path is None:
+            continue
+        for parent in [out_path.resolve(), *out_path.resolve().parents]:
             if (parent / ".git").exists():
                 raise SystemExit("refusing to write canonical records inside git")
-        args.canonical_out.parent.mkdir(parents=True, exist_ok=True)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
     splits = yaml.safe_load((ROOT / "configs/splits.yaml").read_text())
     boundaries = [p["end_ms"] for p in splits["partitions"][:-1]]
 
@@ -61,11 +65,23 @@ def main() -> int:
     accepted = 0
     canonical_fh = (args.canonical_out.open("w", encoding="utf-8")
                     if args.canonical_out is not None else None)
+    events_fh = (args.events_out.open("w", encoding="utf-8")
+                 if args.events_out is not None else None)
     try:
         for record in records:
             accepted += 1
             if canonical_fh is not None:
                 canonical_fh.write(canonical_json(record.to_canonical()) + "\n")
+            if events_fh is not None:
+                events_fh.write(json.dumps({
+                    "first_seen_ms": record.first_seen_ms,
+                    "last_seen_ms": record.last_seen_ms,
+                    "labels": {"activity": record.labels.activity,
+                               "stage": record.labels.stage,
+                               "defender_response": record.labels.defender_response,
+                               "signature": record.labels.signature},
+                    "fingerprint": record.fingerprint,
+                }, sort_keys=True) + "\n")
             key = _key_hash(record.identity.src_ip, record.identity.dst_ip,
                             record.identity.src_port, record.identity.dst_port,
                             record.identity.protocol, record.first_seen_ms)
@@ -79,6 +95,8 @@ def main() -> int:
     finally:
         if canonical_fh is not None:
             canonical_fh.close()
+        if events_fh is not None:
+            events_fh.close()
 
     inventory: list[dict[str, object]] = []
     kinds: Counter[str] = Counter()

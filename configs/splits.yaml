@@ -29,7 +29,12 @@ boundary_purge:
   purge_width_windows_each_side: 120  # derived: L + H = 60 + 60
 collision_handling:
   canonical_equivalent_groups: deduplicated_before_splitting_never_straddle
-  key_collision_families: preserved; interval-crossing families boundary-purged
+  key_collision_families: >-
+    preserved in their single partition; boundary-crossing families
+    (boundary_purge_family) excluded in full by canonical fingerprint
+    from targets, stage sidecar and feature construction per
+    docs/v2/collision_exclusion_policy.md; missing/inconsistent
+    inventory fails target generation
 sealed_confirmation:
   immutable_boundary: true
   audit_exposed_not_unseen: true

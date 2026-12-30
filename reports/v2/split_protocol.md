@@ -1,8 +1,10 @@
 # Chronological split protocol (Phase 3)
 
 Config: `configs/splits.yaml`; manifest: `split_manifest.json`
-(173 source flow-file hashes, config hashes, manifest hash
-`3d61c95a…`). No concrete sealed boundary existed from Phase 1/2 —
+(173 source flow-file hashes, config hashes, collision inventory
+hash, excluded family ids, actual generated counts and purge
+counts by reason, target/stage-sidecar hashes, manifest hash
+`cb177013…`). No concrete sealed boundary existed from Phase 1/2 —
 only the commitment to reserve one — so the rule was predeclared from
 capture timestamps: development first 60% of capture duration,
 validation next 20%, sealed confirmation final 20%. No random
@@ -26,8 +28,12 @@ effects), each with reason `support_crosses_partition_boundary_purged`.
 Flow-duration overlap is inside the support definition because
 presence uses interval intersection; packet support is bounded by the
 same windows. Canonical-equivalent groups are deduplicated before
-splitting; 6 boundary-crossing collision families are family-purged
-(see collision audit).
+splitting; 6 boundary-crossing collision families (12 records, all
+benign) are excluded in full by canonical fingerprint from presence,
+stage sidecar and feature construction, with measured zero change to
+target counts (see collision audit and
+`docs/v2/collision_exclusion_policy.md`). Actual purge counts:
+482 support-crossing origins, 46,458 not-yet-observed origins.
 
 **Sealing:** boundary immutable from 2026-12-30; partition is
 audit-exposed, not unseen (`docs/v2/exposure_ledger.md`); forbidden

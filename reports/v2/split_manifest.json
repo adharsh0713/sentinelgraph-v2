@@ -1,11 +1,137 @@
 {
+  "actual_generated_counts": {
+    "by_campaign_partition": {
+      "AA/excluded": 46556,
+      "AA/sealed_confirmation": 11552,
+      "AA/validation": 253,
+      "APT/development": 34873,
+      "APT/excluded": 384,
+      "APT/sealed_confirmation": 11552,
+      "APT/validation": 11552
+    },
+    "by_partition": {
+      "development": 34873,
+      "excluded": 46940,
+      "sealed_confirmation": 23104,
+      "validation": 11805
+    },
+    "eligible_after_exclusion": {
+      "development/APT": {
+        "a1_origins": 34873,
+        "a1_positive": 8648,
+        "a1_prevalence": 0.247986,
+        "a3_origins": 26165,
+        "a3_positive": 1379,
+        "a3_prevalence": 0.052704
+      },
+      "sealed_confirmation/AA": {
+        "origins_counted_only": 11552
+      },
+      "sealed_confirmation/APT": {
+        "origins_counted_only": 11552
+      },
+      "validation/AA": {
+        "a1_origins": 253,
+        "a1_positive": 23,
+        "a1_prevalence": 0.090909,
+        "a3_origins": 170,
+        "a3_positive": 0,
+        "a3_prevalence": 0.0
+      },
+      "validation/APT": {
+        "a1_origins": 11552,
+        "a1_positive": 8532,
+        "a1_prevalence": 0.738573,
+        "a3_origins": 3080,
+        "a3_positive": 298,
+        "a3_prevalence": 0.096753
+      }
+    },
+    "eligible_before_exclusion": {
+      "development/APT": {
+        "a1_origins": 34873,
+        "a1_positive": 8648,
+        "a1_prevalence": 0.247986,
+        "a3_origins": 26165,
+        "a3_positive": 1379,
+        "a3_prevalence": 0.052704
+      },
+      "sealed_confirmation/AA": {
+        "origins_counted_only": 11552
+      },
+      "sealed_confirmation/APT": {
+        "origins_counted_only": 11552
+      },
+      "validation/AA": {
+        "a1_origins": 253,
+        "a1_positive": 23,
+        "a1_prevalence": 0.090909,
+        "a3_origins": 170,
+        "a3_positive": 0,
+        "a3_prevalence": 0.0
+      },
+      "validation/APT": {
+        "a1_origins": 11552,
+        "a1_positive": 8532,
+        "a1_prevalence": 0.738573,
+        "a3_origins": 3080,
+        "a3_positive": 298,
+        "a3_prevalence": 0.096753
+      }
+    },
+    "samples": 116722
+  },
+  "boundaries_ms": [
+    1624153115346,
+    1624853428210
+  ],
   "boundary_rule": "chronological 60/20/20 of capture duration, predeclared",
+  "canonical_input_sha256": "ea4052c2d44f212c226257be25ac22c0aed05d90a549e8888046db8d0048e695",
+  "canonical_records": 6873166,
+  "collision_exclusion": {
+    "collision_inventory_sha256": "62b644e1972eb149c51d8dcb38c914d69c9635151dade260405340777d9b5b8d",
+    "excluded_benign_records": 12,
+    "excluded_families": 6,
+    "excluded_family_ids": [
+      "0b78e2dd799d6172c4a5b1d5",
+      "308201f75b51a502960f9be7",
+      "38364ad138c22b840820bd06",
+      "46de2ad5fa0178a32ebe0405",
+      "66bb9e1a6c9656594798b235",
+      "b4be2b30b81a5a410029d9a9"
+    ],
+    "excluded_malicious_records": 0,
+    "excluded_member_fingerprints": [
+      "069a7aba0d4afd352f41522db1ebec61",
+      "2bc67f223d3c05a9ac1eaf6416622825",
+      "449602266d6f21d48e24104ec65fc7c3",
+      "5f8dc3f2ff9b51793fa1e637adf8b63d",
+      "9e9709f2338dc6bb04e7f89e2cacb316",
+      "a8262d0716ef40ce1a7a3eef3ecd331f",
+      "cda3655b5f8ad57259f8179da8477c33",
+      "d43a73a65f3d28a5e545e9d291327179",
+      "d9ca19071f57d217dca36cfbaacd8a07",
+      "daf9874ef118ab6ed6e5f3a36f241824",
+      "ff5aedb9d649a9b9ba0c744d771ac6fa",
+      "ffdd50d501adc458cc708c07d9886a42"
+    ],
+    "excluded_records": 12,
+    "excluded_records_found_in_input": 12,
+    "policy": "boundary_purge_family excluded in full from targets, stage sidecar and feature construction",
+    "presence_windows_removed_by_campaign": {
+      "AA": 0,
+      "APT": 0
+    },
+    "samples_changed_by_exclusion": 0,
+    "stage_sidecar_entries_after": 16343,
+    "stage_sidecar_entries_before": 16343
+  },
   "config_hashes": {
     "label_registry.yaml": "908cd42d105877351bf727b23bbdeed94ca318640affe76443029340e1211fde",
-    "splits.yaml": "6f596ae7a8bda3bf99214f38108899b1817c8846cf9c4ccb56609a5f4851936b",
+    "splits.yaml": "2867271e4167abfcc87b30fad006ead97a35136fe269650b22df757a1c611073",
     "targets.yaml": "7e35722800b418a05ac6e0ea2a6bd330f7befb464d65a8f90a19b9eb72cca6d8"
   },
-  "manifest_hash": "3d61c95a8bc4ec2297d59d5ed4fa94ac9c2c2c4736cdca434d8ac921a0c8933f",
+  "manifest_hash": "cb177013277f34f134764e46be6cf87605ed8b95fcfd18c1c74a2142977b8766",
   "package_version": "0.1.0",
   "partitions": [
     {
@@ -25,11 +151,11 @@
     }
   ],
   "purge": {
-    "boundaries_ms": [
-      1624153115346,
-      1624853428210
-    ],
-    "origins_purged_per_boundary_per_campaign": 120,
+    "actual_purge_counts_by_reason": {
+      "campaign_not_yet_observed_no_onset_origin": 46458,
+      "support_crosses_partition_boundary_purged": 482
+    },
+    "derived_width_windows": 120,
     "rule": "A sample is valid only if its complete support [(j-L+1)*Delta, (j+H+1)*Delta) lies within one partition; crossing samples are purged with reason support_crosses_partition_boundary_purged."
   },
   "script": "scripts/build_splits.py",
@@ -210,6 +336,7 @@
     "f930cd0cf834f0d81f98cab037a1bc7bc5bfba4d38e01604614eaae04d14708a",
     "ff828ad81e29d179a3ecfd9100991749882af8b0323ddeb4b0773f7d4653a480"
   ],
+  "stage_sidecar_sha256": "661d6115b0c2da40e46df8f3f7d2e6371fdb970b93e84a31a441fee17b8e6fb7",
   "target_config": {
     "gap_windows": 60,
     "history_windows": 60,
@@ -217,5 +344,7 @@
     "persistence_recent_windows": 15,
     "window_seconds": 60
   },
-  "version": "phase3-v1"
+  "targets_manifest_hash": "701541633acf8f200d0a267dd5b60de608cccdf80de30a6151e3d7a519b8929a",
+  "targets_sha256": "fd45a785125f0baa8e0da07907ca1d2e26cc03ef27aab306855d655549d69dc9",
+  "version": "phase3-v2-collision-exclusion"
 }
