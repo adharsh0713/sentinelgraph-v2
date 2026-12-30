@@ -1,0 +1,35 @@
+# Phase 5 candidate G1 configuration (2026-12-30). Candidate only,
+# not an approved replacement for A1. Frozen in
+# docs/v2/phase5_formulation_preregistration.md before any G1
+# statistic or baseline was computed. No learned model uses this.
+version: phase5-g1-candidate-v1
+target:
+  id: G1_global_future_presence
+  definition: >-
+    Y=1 iff at least one valid malicious flow interval intersects any
+    window j+1..j+H (network-wide presence in the next hour). One
+    sample per unique eligible global origin; campaign identity is
+    audit-sidecar only and never a predictor input. Not onset, not
+    early warning, not campaign attribution.
+window:
+  delta_seconds: 60
+  alignment: unix_epoch_utc_half_open
+  presence_rule: malicious_flow_interval_intersects_window
+history_windows: 60
+horizon_windows: 60
+origin: end_of_window_j
+eligibility:
+  first_observed_global_presence_required: true
+  complete_support_within_partition: true
+unknown_signature_malicious_flows:
+  count_total: 7
+  malicious_status: established_by_audited_label_tuple
+  primary_g1: included
+  sensitivity: excluded_variant_reported
+non_learned_baselines:
+  - global_current_presence_persistence_oracle_reference
+  - global_recent15_presence_persistence_oracle_reference
+  - phase4_label_blind_traffic_heuristic_unchanged
+  - random_prevalence_reference
+sealed_confirmation: untouched_discard_records_at_or_after_validation_end
+learned_models: none_in_phase5

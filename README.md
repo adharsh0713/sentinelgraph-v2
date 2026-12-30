@@ -23,20 +23,24 @@ substitutes for a failed risk result.
 
 ## Status
 
-**Phase 4 baselines implemented — under review, not merged.** Phase 1
-closed with a PARTIAL gate accepted 2026-12-27 with the reduced scope
-above; Phase 2 (canonical telemetry pipeline) and Phase 3 (targets,
-chronological splits with sealed audit-exposed confirmation partition,
-persistence, evaluation protocol) merged 2026-12-30, Phase 3 overall
-PARTIAL. Phase 4 conventional baselines are in
-`reports/v2/phase4_completion_report.md`, overall PARTIAL:
-telemetry ranking signal beyond a traffic heuristic on validation APT,
-but campaign-specific identifiability fails and oracle persistence
-explains most signal. No world model is justified yet; Phase 5
-requires separate authorisation after a formulation review. The phase plan below is the
-original plan, retained for reference; scope is reduced as described
-above (no onset/early-warning target, stage prediction exploratory only,
-same-campaign evaluation only, persistence baseline mandatory).
+Phases 0–5 have been implemented; Phase 5 (formulation review and
+global-target qualification, `reports/v2/phase5_completion_report.md`)
+is currently under review. The limitations and PARTIAL verdicts of
+Phases 1–5 remain documented in their completion reports and are not
+superseded by later phases. Unraveled predictive development is
+stopped: campaign-specific identifiability fails (Phase 4), no
+legitimate observable campaign-conditioning signal exists, and global
+future presence (G1) has not established an independent global
+predictive task — its development/validation labels are numerically
+identical to the APT-labelled experiment, with zero AA-only positive
+origins. APT-only results are retrospective research, not a deployable
+campaign-specific predictor. No world model or subsequent modelling
+phase is authorized. SentinelGraph v2's Unraveled predictive research
+is considered closed after the Phase 5 review is accepted. The phase
+plan below is the original plan, retained for reference; scope is
+reduced as described above (no onset/early-warning target, stage
+prediction exploratory only, same-campaign evaluation only, persistence
+baseline mandatory).
 
 | Phase | Scope | Gate |
 | --- | --- | --- |

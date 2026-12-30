@@ -45,6 +45,8 @@ FORBIDDEN_FEATURE_FIELDS: frozenset[str] = frozenset(
         "activity", "stage", "defender_response", "signature",
         "src_ip", "dst_ip", "src_mac", "dst_mac", "src_oui", "dst_oui",
         "vlan_id", "tunnel_id", "capture_point", "nids_alert",
+        "campaign", "campaign_id", "current_presence", "recent_presence",
+        "future_presence",
     }
 )
 
