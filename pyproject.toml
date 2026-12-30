@@ -36,3 +36,7 @@ mypy_path = "src"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[project.scripts]
+sentinelgraph-ingest-flows = "sentinelgraph_v2.cli:ingest_flows_main"
+sentinelgraph-build-states = "sentinelgraph_v2.cli:build_states_main"

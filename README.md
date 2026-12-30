@@ -23,15 +23,14 @@ substitutes for a failed risk result.
 
 ## Status
 
-**Phase 1 complete — research paused pending resource allocation.** The
-Unraveled (DAPT2021) dataset audit closed with a PARTIAL gate (presence
-PARTIAL, onset FAIL, progression PARTIAL), accepted 2026-12-27 with the
-reduced scope above; see `reports/v2/phase1_completion_report.md`. No model
-results exist yet. Phase 2 has not begun and does not begin until one of
-the reopening conditions holds: explicitly allocated spare hours, a better
-onset-annotated dataset, or a specific testable question on the existing
-Unraveled data. The phase plan below is the original plan, retained for
-reference; phases 2-9 are paused and their scope is reduced as described
+**Phase 2 implemented — under review, not merged.** Phase 1 closed with a
+PARTIAL gate accepted 2026-12-27 with the reduced scope above; Phase 2
+(canonical deterministic flow+packet telemetry pipeline, no model
+training) was authorised 2026-12-29 and is in
+`reports/v2/phase2_completion_report.md`. No model results exist yet.
+Phase 3 (targets, labels, temporal splits, sealed confirmation partition)
+requires separate review and authorisation. The phase plan below is the
+original plan, retained for reference; scope is reduced as described
 above (no onset/early-warning target, stage prediction exploratory only,
 same-campaign evaluation only, persistence baseline mandatory).
 
@@ -74,7 +73,7 @@ docs/v2/                 problem formulation, requirements, architecture, audits
 docs/adr/                architecture decision records
 src/sentinelgraph_v2/    ingest, features, state, labels, models, rollout,
                          mitre, explainability, evaluation
-scripts/                 audit, training, and prediction entry points
+scripts/                 audit, benchmark, and pipeline entry points
 app/                     offline application (Phase 8)
 tests/                   unit and contract tests (synthetic fixtures only)
 reports/                 experiment reports and result artefacts

@@ -1,0 +1,641 @@
+# Feature allowlist + provenance (Phase 2). Generated from
+# src/sentinelgraph_v2/features/schema.py; a regression test keeps them in sync.
+flow_features:
+- name: src_port
+  source_field: src_port
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst_port
+  source_field: dst_port
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: protocol
+  source_field: protocol
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: ip_version
+  source_field: ip_version
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_duration_ms
+  source_field: bidirectional_duration_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_packets
+  source_field: bidirectional_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_bytes
+  source_field: bidirectional_bytes
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_duration_ms
+  source_field: src2dst_duration_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_packets
+  source_field: src2dst_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_bytes
+  source_field: src2dst_bytes
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_duration_ms
+  source_field: dst2src_duration_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_packets
+  source_field: dst2src_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_bytes
+  source_field: dst2src_bytes
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_min_ps
+  source_field: bidirectional_min_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_mean_ps
+  source_field: bidirectional_mean_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_stddev_ps
+  source_field: bidirectional_stddev_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_max_ps
+  source_field: bidirectional_max_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_min_ps
+  source_field: src2dst_min_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_mean_ps
+  source_field: src2dst_mean_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_stddev_ps
+  source_field: src2dst_stddev_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_max_ps
+  source_field: src2dst_max_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_min_ps
+  source_field: dst2src_min_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_mean_ps
+  source_field: dst2src_mean_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_stddev_ps
+  source_field: dst2src_stddev_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_max_ps
+  source_field: dst2src_max_ps
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_min_piat_ms
+  source_field: bidirectional_min_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_mean_piat_ms
+  source_field: bidirectional_mean_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_stddev_piat_ms
+  source_field: bidirectional_stddev_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_max_piat_ms
+  source_field: bidirectional_max_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_min_piat_ms
+  source_field: src2dst_min_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_mean_piat_ms
+  source_field: src2dst_mean_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_stddev_piat_ms
+  source_field: src2dst_stddev_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_max_piat_ms
+  source_field: src2dst_max_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_min_piat_ms
+  source_field: dst2src_min_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_mean_piat_ms
+  source_field: dst2src_mean_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_stddev_piat_ms
+  source_field: dst2src_stddev_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_max_piat_ms
+  source_field: dst2src_max_piat_ms
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_syn_packets
+  source_field: bidirectional_syn_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_cwr_packets
+  source_field: bidirectional_cwr_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_ece_packets
+  source_field: bidirectional_ece_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_urg_packets
+  source_field: bidirectional_urg_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_ack_packets
+  source_field: bidirectional_ack_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_psh_packets
+  source_field: bidirectional_psh_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_rst_packets
+  source_field: bidirectional_rst_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: bidirectional_fin_packets
+  source_field: bidirectional_fin_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_syn_packets
+  source_field: src2dst_syn_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_cwr_packets
+  source_field: src2dst_cwr_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_ece_packets
+  source_field: src2dst_ece_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_urg_packets
+  source_field: src2dst_urg_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_ack_packets
+  source_field: src2dst_ack_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_psh_packets
+  source_field: src2dst_psh_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_rst_packets
+  source_field: src2dst_rst_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: src2dst_fin_packets
+  source_field: src2dst_fin_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_syn_packets
+  source_field: dst2src_syn_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_cwr_packets
+  source_field: dst2src_cwr_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_ece_packets
+  source_field: dst2src_ece_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_urg_packets
+  source_field: dst2src_urg_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_ack_packets
+  source_field: dst2src_ack_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_psh_packets
+  source_field: dst2src_psh_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_rst_packets
+  source_field: dst2src_rst_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+- name: dst2src_fin_packets
+  source_field: dst2src_fin_packets
+  transformation: identity (numeric parse); missing/invalid -> None + flag
+  dtype: float
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: flow
+  available_at_inference: true
+  identity_or_label: false
+packet_features:
+- name: packet_length
+  source_field: captured frame length
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: int
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: ip_total_length
+  source_field: IPv4 total length / IPv6 payload length + header
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: int
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: ttl_or_hop_limit
+  source_field: IPv4 TTL / IPv6 hop limit
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: int
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: ip_fragmented
+  source_field: IPv4 MF flag or non-zero fragment offset
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: tcp_window
+  source_field: TCP window size (TCP only, else missing)
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: int
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: tcp_syn
+  source_field: TCP SYN flag
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: tcp_ack
+  source_field: TCP ACK flag
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: tcp_psh
+  source_field: TCP PSH flag
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: tcp_rst
+  source_field: TCP RST flag
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: tcp_fin
+  source_field: TCP FIN flag
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: tcp_urg
+  source_field: TCP URG flag
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: tcp_ece
+  source_field: TCP ECE flag
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: tcp_cwr
+  source_field: TCP CWR flag
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: payload_length
+  source_field: derived transport payload byte count; payload never retained
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: int
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+- name: possible_retransmission
+  source_field: same flow+direction TCP sequence and payload length seen before in capture
+  transformation: header parse; unsupported/absent -> None + coverage count
+  dtype: bool
+  missing_treatment: explicit None; counted in state missingness, never zero-filled
+  origin: packet
+  available_at_inference: true
+  identity_or_label: false
+excluded_fields:
+  id: row identifier, not behaviour
+  expiration_id: exporter bookkeeping, not behaviour
+  src_ip: raw identity; memorisation shortcut
+  dst_ip: raw identity; memorisation shortcut
+  src_mac: raw identity
+  dst_mac: raw identity
+  src_oui: identity-derived vendor prefix
+  dst_oui: identity-derived vendor prefix
+  vlan_id: capture/topology identity
+  tunnel_id: capture/topology identity
+  bidirectional_first_seen_ms: timestamp; window index, not a feature
+  bidirectional_last_seen_ms: timestamp; alignment metadata
+  src2dst_first_seen_ms: timestamp; alignment metadata
+  src2dst_last_seen_ms: timestamp; alignment metadata
+  dst2src_first_seen_ms: timestamp; alignment metadata
+  dst2src_last_seen_ms: timestamp; alignment metadata
+  application_name: DPI classification; identity-like, availability varies
+  application_category_name: DPI classification; identity-like
+  application_is_guessed: DPI bookkeeping
+  requested_server_name: raw hostname identity
+  client_fingerprint: identity fingerprint
+  server_fingerprint: identity fingerprint
+  user_agent: raw identity string; also the malformed-row source
+  content_type: payload-derived string
+  Activity: label
+  Stage: label
+  DefenderResponse: label; deterministic function of Stage (leakage)
+  Signature: label; attacker-group identity (leakage)
