@@ -1,0 +1,92 @@
+# Phase 6 machine-readable candidate metadata. Verdicts per
+# docs/v2/dataset_qualification_spec.md; evidence in reports/v2/phase6_*.md
+# Licence entries checked 2026-12-30 against primary sources (see
+# reports/v2/phase6_licence_provenance_register.md). Component licences
+# are separate: one component's licence never transfers to another.
+# Sizes distinguish compressed download from unpacked on-disk size.
+candidates:
+  - id: ait-lds-v2.0
+    role: first-sample-qualification-candidate
+    source: https://zenodo.org/records/5789064
+    doi: 10.5281/zenodo.5789064
+    version: v2.0
+    licence: CC BY-NC-SA 4.0
+    licence_checked: "2026-12-30"
+    size_gb_compressed_total: 130.6
+    size_gb_unpacked_sum_listed_testbeds: 206
+    sample_file: russellmitchell.zip
+    sample_size_gb_compressed: 7.1
+    sample_size_gb_unpacked: 14
+    newer_version_exists: true
+    newer_version_status: investigate-separately-do-not-switch
+    verdict: partial-pending-sample-qualification
+  - id: ait-nds-v2
+    role: first-sample-qualification-candidate-netflows
+    source: https://zenodo.org/records/13168643
+    doi: 10.5281/zenodo.13168643
+    version: v2
+    licence: CC BY 4.0
+    licence_checked: "2026-12-30"
+    provenance: netflows-generated-from-ait-lds-v2.0-pcaps
+    alignment_note: source-provenance-only-not-packet-to-flow-alignment-proof
+    sample_file: russellmitchell_netflows.zip
+    sample_size_mb_compressed: 20.8
+    verdict: partial-pending-sample-qualification
+  - id: cam-lds-logs-flows
+    role: progression-attack-supplement-conditional
+    source: https://zenodo.org/records/18861762
+    licence: CC BY 4.0
+    licence_checked: "2026-12-30"
+    benign_traffic: fail
+    verdict: partial
+  - id: cam-lds-pcap
+    role: progression-attack-supplement-conditional
+    source: https://zenodo.org/records/18701095
+    licence: UNKNOWN
+    licence_checked: "2026-12-30"
+    licence_note: main-record-licence-does-not-apply-verify-before-acquisition
+    verdict: partial-licence-gated
+  - id: cse-cic-ids2018
+    role: retrospective-stress-disclosed-prior-exposure
+    source: https://www.unb.ca/cic/datasets/ids-2018.html
+    licence: official-redistribution-permission-attribution-and-aws-link-no-spdx
+    licence_checked: "2026-12-30"
+    verdict: partial
+  - id: ctu-13
+    role: flow-only-generalisation-stress
+    source: https://www.stratosphereips.org/datasets-ctu13/
+    licence: CC-BY-version-unspecified
+    licence_checked: "2026-12-30"
+    verdict: partial
+  - id: uwf-zeekdata22
+    role: auxiliary-detection-only
+    source: https://datasets.uwf.edu/
+    licence: UNKNOWN
+    licence_checked: "2026-12-30"
+    licence_note: do-not-infer-from-research-paper-licence
+    verdict: fail-for-progression
+  - id: uwf-zeekdata24
+    role: attack-labelled-comparator
+    source: https://datasets.uwf.edu/
+    licence: CC-BY-version-unspecified-dataset-paper
+    licence_checked: "2026-12-30"
+    licence_note: separate-from-article-cc-by-4.0
+    verdict: partial-pending-sample
+  - id: ainception
+    role: conditional-timeline-diversity
+    source: https://zenodo.org/records/17659656
+    licence: UNKNOWN
+    licence_checked: "2026-12-30"
+    verdict: conditional
+  - id: cicapt-iiot2024
+    role: conditional-stage-packet
+    source: https://www.unb.ca/cic/datasets/iiot-dataset-2024.html
+    licence: UNKNOWN
+    licence_checked: "2026-12-30"
+    verdict: conditional
+strategy: B-multi-dataset-conditional-accepted
+phase6_overall_verdict: partial
+fully_qualified_candidates: []
+full_acquisition_authorized: false
+sample_qualification_authorized: false
+model_training_authorized: false
