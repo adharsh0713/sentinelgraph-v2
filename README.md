@@ -23,17 +23,21 @@ substitutes for a failed risk result.
 
 ## Status
 
-**Phase 4 baselines implemented — under review, not merged.** Phase 1
-closed with a PARTIAL gate accepted 2026-12-27 with the reduced scope
-above; Phase 2 (canonical telemetry pipeline) and Phase 3 (targets,
-chronological splits with sealed audit-exposed confirmation partition,
-persistence, evaluation protocol) merged 2026-12-30, Phase 3 overall
-PARTIAL. Phase 4 conventional baselines are in
-`reports/v2/phase4_completion_report.md`, overall PARTIAL:
-telemetry ranking signal beyond a traffic heuristic on validation APT,
-but campaign-specific identifiability fails and oracle persistence
-explains most signal. No world model is justified yet; Phase 5
-requires separate authorisation after a formulation review. The phase plan below is the
+**Phase 5 formulation review implemented — under review, not merged.**
+Phase 1 closed with a PARTIAL gate accepted 2026-12-27 with the
+reduced scope above; Phases 2–4 merged 2026-12-30, each overall
+PARTIAL. Phase 4 baselines
+(`reports/v2/phase4_completion_report.md`) found telemetry ranking
+signal beyond a traffic heuristic on validation APT, but
+campaign-specific identifiability fails and oracle persistence
+explains most signal. Phase 5
+(`reports/v2/phase5_completion_report.md`, overall PARTIAL) finds
+global future presence (G1) the only coherent formulation, but
+numerically identical to the APT-labelled experiment on
+development/validation and limited by persistence dominance and
+validation saturation; no legitimate observable campaign-conditioning
+signal exists. Recommendation: retrospective research only; no world
+model or further modelling phase is justified on this dataset. The phase plan below is the
 original plan, retained for reference; scope is reduced as described
 above (no onset/early-warning target, stage prediction exploratory only,
 same-campaign evaluation only, persistence baseline mandatory).

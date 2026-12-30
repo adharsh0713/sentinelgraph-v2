@@ -1,0 +1,687 @@
+{
+  "collision_inventory_sha256": "62b644e1972eb149c51d8dcb38c914d69c9635151dade260405340777d9b5b8d",
+  "config_hashes": {
+    "baselines.yaml": "8e089e307e8f1d02156dddbeb6d24afd6b6442bd3de2356b2cb7683ec501afe5",
+    "global_target.yaml": "c3d9009edcf80fcfb2e54b02c82a98d912f7f442726095e4dbedc365d1126c68",
+    "splits.yaml": "2867271e4167abfcc87b30fad006ead97a35136fe269650b22df757a1c611073",
+    "targets.yaml": "7e35722800b418a05ac6e0ea2a6bd330f7befb464d65a8f90a19b9eb72cca6d8"
+  },
+  "learned_models_trained": "none",
+  "manifest_hash": "cc3372d3edd29d6b94799a176e76bf27f590d5a90fd7b0347198e3890d6f2af4",
+  "package_version": "0.1.0",
+  "preregistration": "docs/v2/phase5_formulation_preregistration.md",
+  "records_excluded_collision_manifest_features": 12,
+  "records_pre_sealed_used": 5405471,
+  "script": "scripts/run_phase5.py",
+  "sealed_confirmation": "untouched_records_discarded_by_timestamp",
+  "variants": {
+    "primary_include_unknown_signature": {
+      "counters": {
+        "collision_boundary_purge_family": 12,
+        "known_malicious_unknown_signature_flows": 6,
+        "malicious_flows_AA": 4466,
+        "malicious_flows_APT": 33479
+      },
+      "eligible_samples_sha256": "8dc2f78e796afa3008cb79ce7a17820f08bf9687e39f2842f1c161ded2067da2",
+      "exclusion_counts": {
+        "global_presence_not_yet_observed_no_onset_origin": 83,
+        "support_crosses_partition_boundary_purged": 120
+      },
+      "first_observed_presence_window": 27034285,
+      "populations": {
+        "development": {
+          "audit_only_positive_future_campaign_contribution": {
+            "APT": 8648
+          },
+          "baselines": {
+            "global_current_persistence_oracle_reference": {
+              "average_precision": 0.3149926458545068,
+              "brier": 0.2251025148395607,
+              "confusion": {
+                "fn": 7813,
+                "fp": 37,
+                "tn": 26188,
+                "tp": 835
+              },
+              "f1": 0.1754201680672269,
+              "false_alarms_per_benign_hour": 0.08465204957102002,
+              "false_positive_rate": 0.0014108674928503336,
+              "log_loss": 7.774766274342723,
+              "negatives": 26225,
+              "origins": 34873,
+              "positives": 8648,
+              "precision": 0.9575688073394495,
+              "prevalence": 0.24798554755828292,
+              "recall": 0.09655411655874191,
+              "roc_auc": 0.5475716245329458,
+              "threshold": 0.5
+            },
+            "global_recent15_persistence_oracle_reference": {
+              "average_precision": 0.683106542813335,
+              "brier": 0.11610701688985749,
+              "confusion": {
+                "fn": 3552,
+                "fp": 497,
+                "tn": 25728,
+                "tp": 5096
+              },
+              "f1": 0.7156800786461625,
+              "false_alarms_per_benign_hour": 1.1370829361296473,
+              "false_positive_rate": 0.018951382268827456,
+              "log_loss": 4.0102056898722855,
+              "negatives": 26225,
+              "origins": 34873,
+              "positives": 8648,
+              "precision": 0.9111389236545682,
+              "prevalence": 0.24798554755828292,
+              "recall": 0.5892691951896393,
+              "roc_auc": 0.7851589064604059,
+              "threshold": 0.5
+            },
+            "traffic_heuristic_label_blind": {
+              "average_precision": 0.48394840267627875,
+              "brier": 28.349958072046842,
+              "confusion": {
+                "fn": 48,
+                "fp": 24058,
+                "tn": 2167,
+                "tp": 8600
+              },
+              "f1": 0.41640439645572064,
+              "false_alarms_per_benign_hour": 55.04213536701621,
+              "false_positive_rate": 0.9173689227836034,
+              "log_loss": 23.871744493477802,
+              "negatives": 26225,
+              "origins": 34873,
+              "positives": 8648,
+              "precision": 0.26333517055545347,
+              "prevalence": 0.24798554755828292,
+              "recall": 0.9944495837187789,
+              "roc_auc": 0.7240838241609779,
+              "threshold": 0.5
+            }
+          },
+          "current_presence_origins": 872,
+          "current_presence_share": 0.025005018208929544,
+          "empty_current_window_origins": 2315,
+          "future_prevalence_given_current_presence": 0.9575688073394495,
+          "future_prevalence_given_no_current_presence": 0.2297873591953178,
+          "longest_consecutive_positive_origin_run": 1903,
+          "negatives": 26225,
+          "origins": 34873,
+          "positives": 8648,
+          "prevalence": 0.24798554755828292,
+          "random_prevalence_reference_ap": 0.24798554755828292,
+          "temporal_blocks": [
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.6328483909881297,
+                "global_recent15_persistence_oracle_reference": 0.587779651993443,
+                "traffic_heuristic_label_blind": 0.19672798139917763
+              },
+              "block": 1,
+              "first_origin_ms": 1622057160000,
+              "last_origin_ms": 1622580240000,
+              "origins": 8719,
+              "positives": 307,
+              "prevalence": 0.03521045991512788,
+              "saturated_all_positive": false
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.4338792283743076,
+                "global_recent15_persistence_oracle_reference": 0.9351438329776703,
+                "traffic_heuristic_label_blind": 0.4298066952057812
+              },
+              "block": 2,
+              "first_origin_ms": 1622580300000,
+              "last_origin_ms": 1623103380000,
+              "origins": 8719,
+              "positives": 3135,
+              "prevalence": 0.3595595825209313,
+              "saturated_all_positive": false
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.6858773163702279,
+                "global_recent15_persistence_oracle_reference": 0.8688600951028312,
+                "traffic_heuristic_label_blind": 0.7484452231524427
+              },
+              "block": 3,
+              "first_origin_ms": 1623103440000,
+              "last_origin_ms": 1623626520000,
+              "origins": 8719,
+              "positives": 3409,
+              "prevalence": 0.39098520472531256,
+              "saturated_all_positive": false
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.2079480772260316,
+                "global_recent15_persistence_oracle_reference": 0.24237665110345966,
+                "traffic_heuristic_label_blind": 0.501347530133431
+              },
+              "block": 4,
+              "first_origin_ms": 1623626580000,
+              "last_origin_ms": 1624149480000,
+              "origins": 8716,
+              "positives": 1797,
+              "prevalence": 0.20617255621844882,
+              "saturated_all_positive": false
+            }
+          ]
+        },
+        "validation": {
+          "audit_only_positive_future_campaign_contribution": {
+            "AA+APT": 83,
+            "APT": 8265,
+            "APT+unknown_signature": 184
+          },
+          "baselines": {
+            "global_current_persistence_oracle_reference": {
+              "average_precision": 0.9869454088708509,
+              "brier": 0.03220221606648199,
+              "confusion": {
+                "fn": 367,
+                "fp": 5,
+                "tn": 3015,
+                "tp": 8165
+              },
+              "f1": 0.9777272182972099,
+              "false_alarms_per_benign_hour": 0.09933774834437085,
+              "false_positive_rate": 0.0016556291390728477,
+              "log_loss": 1.1122254862269683,
+              "negatives": 3020,
+              "origins": 11552,
+              "positives": 8532,
+              "precision": 0.9993880048959608,
+              "prevalence": 0.7385734072022161,
+              "recall": 0.9569854664791374,
+              "roc_auc": 0.9776649186700322,
+              "threshold": 0.5
+            },
+            "global_recent15_persistence_oracle_reference": {
+              "average_precision": 0.9557547775802452,
+              "brier": 0.03765581717451524,
+              "confusion": {
+                "fn": 360,
+                "fp": 75,
+                "tn": 2945,
+                "tp": 8172
+              },
+              "f1": 0.9740747362774897,
+              "false_alarms_per_benign_hour": 1.4900662251655628,
+              "false_positive_rate": 0.024834437086092714,
+              "log_loss": 1.3005910406504002,
+              "negatives": 3020,
+              "origins": 11552,
+              "positives": 8532,
+              "precision": 0.9909057839214259,
+              "prevalence": 0.7385734072022161,
+              "recall": 0.9578059071729957,
+              "roc_auc": 0.9664857350434516,
+              "threshold": 0.5
+            },
+            "traffic_heuristic_label_blind": {
+              "average_precision": 0.8243636645645697,
+              "brier": 22.51314006166226,
+              "confusion": {
+                "fn": 50,
+                "fp": 2439,
+                "tn": 581,
+                "tp": 8482
+              },
+              "f1": 0.8720505834575644,
+              "false_alarms_per_benign_hour": 48.45695364238411,
+              "false_positive_rate": 0.8076158940397351,
+              "log_loss": 7.427862265947554,
+              "negatives": 3020,
+              "origins": 11552,
+              "positives": 8532,
+              "precision": 0.776668803223148,
+              "prevalence": 0.7385734072022161,
+              "recall": 0.9941397093295827,
+              "roc_auc": 0.6797423140929512,
+              "threshold": 0.5
+            }
+          },
+          "current_presence_origins": 8170,
+          "current_presence_share": 0.7072368421052632,
+          "empty_current_window_origins": 681,
+          "future_prevalence_given_current_presence": 0.9993880048959608,
+          "future_prevalence_given_no_current_presence": 0.10851567120047309,
+          "longest_consecutive_positive_origin_run": 7135,
+          "negatives": 3020,
+          "origins": 11552,
+          "positives": 8532,
+          "prevalence": 0.7385734072022161,
+          "random_prevalence_reference_ap": 0.7385734072022161,
+          "temporal_blocks": [
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.4364262521891291,
+                "global_recent15_persistence_oracle_reference": 0.292416315188017,
+                "traffic_heuristic_label_blind": 0.4299394957696327
+              },
+              "block": 1,
+              "first_origin_ms": 1624156740000,
+              "last_origin_ms": 1624329960000,
+              "origins": 2888,
+              "positives": 490,
+              "prevalence": 0.16966759002770082,
+              "saturated_all_positive": false
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 1.0,
+                "global_recent15_persistence_oracle_reference": 1.0,
+                "traffic_heuristic_label_blind": 1.0
+              },
+              "block": 2,
+              "first_origin_ms": 1624330020000,
+              "last_origin_ms": 1624503240000,
+              "origins": 2888,
+              "positives": 2888,
+              "prevalence": 1.0,
+              "saturated_all_positive": true
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 1.0,
+                "global_recent15_persistence_oracle_reference": 1.0,
+                "traffic_heuristic_label_blind": 1.0
+              },
+              "block": 3,
+              "first_origin_ms": 1624503300000,
+              "last_origin_ms": 1624676520000,
+              "origins": 2888,
+              "positives": 2888,
+              "prevalence": 1.0,
+              "saturated_all_positive": true
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.9939349832289371,
+                "global_recent15_persistence_oracle_reference": 0.989731271122529,
+                "traffic_heuristic_label_blind": 0.9839324867759486
+              },
+              "block": 4,
+              "first_origin_ms": 1624676580000,
+              "last_origin_ms": 1624849800000,
+              "origins": 2888,
+              "positives": 2266,
+              "prevalence": 0.7846260387811634,
+              "saturated_all_positive": false
+            }
+          ]
+        }
+      },
+      "presence_window_stats": {
+        "development": {
+          "audit_only_presence_windows_by_campaign": {
+            "APT": 872
+          },
+          "episode_length_windows_max": 2,
+          "episode_length_windows_median": 1,
+          "gap_windows_max": 10392,
+          "gap_windows_median": 4.0,
+          "partition_windows_approx": 35015,
+          "presence_episodes": 739,
+          "presence_window_share": 0.02490361273739826,
+          "presence_windows": 872
+        },
+        "validation": {
+          "audit_only_presence_windows_by_campaign": {
+            "AA": 23,
+            "APT": 8230,
+            "unknown_signature": 6
+          },
+          "episode_length_windows_max": 2289,
+          "episode_length_windows_median": 815.5,
+          "gap_windows_max": 681,
+          "gap_windows_median": 82,
+          "partition_windows_approx": 11671,
+          "presence_episodes": 10,
+          "presence_window_share": 0.7051666523862565,
+          "presence_windows": 8230
+        }
+      },
+      "presence_windows_pre_sealed": 9104,
+      "unknown_campaign_presence_windows": 6
+    },
+    "sensitivity_exclude_unknown_signature": {
+      "counters": {
+        "collision_boundary_purge_family": 12,
+        "known_malicious_unknown_signature_excluded_sensitivity": 6,
+        "known_malicious_unknown_signature_flows": 6,
+        "malicious_flows_AA": 4466,
+        "malicious_flows_APT": 33479
+      },
+      "eligible_samples_sha256": "8dc2f78e796afa3008cb79ce7a17820f08bf9687e39f2842f1c161ded2067da2",
+      "exclusion_counts": {
+        "global_presence_not_yet_observed_no_onset_origin": 83,
+        "support_crosses_partition_boundary_purged": 120
+      },
+      "first_observed_presence_window": 27034285,
+      "populations": {
+        "development": {
+          "audit_only_positive_future_campaign_contribution": {
+            "APT": 8648
+          },
+          "baselines": {
+            "global_current_persistence_oracle_reference": {
+              "average_precision": 0.3149926458545068,
+              "brier": 0.2251025148395607,
+              "confusion": {
+                "fn": 7813,
+                "fp": 37,
+                "tn": 26188,
+                "tp": 835
+              },
+              "f1": 0.1754201680672269,
+              "false_alarms_per_benign_hour": 0.08465204957102002,
+              "false_positive_rate": 0.0014108674928503336,
+              "log_loss": 7.774766274342723,
+              "negatives": 26225,
+              "origins": 34873,
+              "positives": 8648,
+              "precision": 0.9575688073394495,
+              "prevalence": 0.24798554755828292,
+              "recall": 0.09655411655874191,
+              "roc_auc": 0.5475716245329458,
+              "threshold": 0.5
+            },
+            "global_recent15_persistence_oracle_reference": {
+              "average_precision": 0.683106542813335,
+              "brier": 0.11610701688985749,
+              "confusion": {
+                "fn": 3552,
+                "fp": 497,
+                "tn": 25728,
+                "tp": 5096
+              },
+              "f1": 0.7156800786461625,
+              "false_alarms_per_benign_hour": 1.1370829361296473,
+              "false_positive_rate": 0.018951382268827456,
+              "log_loss": 4.0102056898722855,
+              "negatives": 26225,
+              "origins": 34873,
+              "positives": 8648,
+              "precision": 0.9111389236545682,
+              "prevalence": 0.24798554755828292,
+              "recall": 0.5892691951896393,
+              "roc_auc": 0.7851589064604059,
+              "threshold": 0.5
+            },
+            "traffic_heuristic_label_blind": {
+              "average_precision": 0.48394840267627875,
+              "brier": 28.349958072046842,
+              "confusion": {
+                "fn": 48,
+                "fp": 24058,
+                "tn": 2167,
+                "tp": 8600
+              },
+              "f1": 0.41640439645572064,
+              "false_alarms_per_benign_hour": 55.04213536701621,
+              "false_positive_rate": 0.9173689227836034,
+              "log_loss": 23.871744493477802,
+              "negatives": 26225,
+              "origins": 34873,
+              "positives": 8648,
+              "precision": 0.26333517055545347,
+              "prevalence": 0.24798554755828292,
+              "recall": 0.9944495837187789,
+              "roc_auc": 0.7240838241609779,
+              "threshold": 0.5
+            }
+          },
+          "current_presence_origins": 872,
+          "current_presence_share": 0.025005018208929544,
+          "empty_current_window_origins": 2315,
+          "future_prevalence_given_current_presence": 0.9575688073394495,
+          "future_prevalence_given_no_current_presence": 0.2297873591953178,
+          "longest_consecutive_positive_origin_run": 1903,
+          "negatives": 26225,
+          "origins": 34873,
+          "positives": 8648,
+          "prevalence": 0.24798554755828292,
+          "random_prevalence_reference_ap": 0.24798554755828292,
+          "temporal_blocks": [
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.6328483909881297,
+                "global_recent15_persistence_oracle_reference": 0.587779651993443,
+                "traffic_heuristic_label_blind": 0.19672798139917763
+              },
+              "block": 1,
+              "first_origin_ms": 1622057160000,
+              "last_origin_ms": 1622580240000,
+              "origins": 8719,
+              "positives": 307,
+              "prevalence": 0.03521045991512788,
+              "saturated_all_positive": false
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.4338792283743076,
+                "global_recent15_persistence_oracle_reference": 0.9351438329776703,
+                "traffic_heuristic_label_blind": 0.4298066952057812
+              },
+              "block": 2,
+              "first_origin_ms": 1622580300000,
+              "last_origin_ms": 1623103380000,
+              "origins": 8719,
+              "positives": 3135,
+              "prevalence": 0.3595595825209313,
+              "saturated_all_positive": false
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.6858773163702279,
+                "global_recent15_persistence_oracle_reference": 0.8688600951028312,
+                "traffic_heuristic_label_blind": 0.7484452231524427
+              },
+              "block": 3,
+              "first_origin_ms": 1623103440000,
+              "last_origin_ms": 1623626520000,
+              "origins": 8719,
+              "positives": 3409,
+              "prevalence": 0.39098520472531256,
+              "saturated_all_positive": false
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.2079480772260316,
+                "global_recent15_persistence_oracle_reference": 0.24237665110345966,
+                "traffic_heuristic_label_blind": 0.501347530133431
+              },
+              "block": 4,
+              "first_origin_ms": 1623626580000,
+              "last_origin_ms": 1624149480000,
+              "origins": 8716,
+              "positives": 1797,
+              "prevalence": 0.20617255621844882,
+              "saturated_all_positive": false
+            }
+          ]
+        },
+        "validation": {
+          "audit_only_positive_future_campaign_contribution": {
+            "AA+APT": 83,
+            "APT": 8449
+          },
+          "baselines": {
+            "global_current_persistence_oracle_reference": {
+              "average_precision": 0.9869454088708509,
+              "brier": 0.03220221606648199,
+              "confusion": {
+                "fn": 367,
+                "fp": 5,
+                "tn": 3015,
+                "tp": 8165
+              },
+              "f1": 0.9777272182972099,
+              "false_alarms_per_benign_hour": 0.09933774834437085,
+              "false_positive_rate": 0.0016556291390728477,
+              "log_loss": 1.1122254862269683,
+              "negatives": 3020,
+              "origins": 11552,
+              "positives": 8532,
+              "precision": 0.9993880048959608,
+              "prevalence": 0.7385734072022161,
+              "recall": 0.9569854664791374,
+              "roc_auc": 0.9776649186700322,
+              "threshold": 0.5
+            },
+            "global_recent15_persistence_oracle_reference": {
+              "average_precision": 0.9557547775802452,
+              "brier": 0.03765581717451524,
+              "confusion": {
+                "fn": 360,
+                "fp": 75,
+                "tn": 2945,
+                "tp": 8172
+              },
+              "f1": 0.9740747362774897,
+              "false_alarms_per_benign_hour": 1.4900662251655628,
+              "false_positive_rate": 0.024834437086092714,
+              "log_loss": 1.3005910406504002,
+              "negatives": 3020,
+              "origins": 11552,
+              "positives": 8532,
+              "precision": 0.9909057839214259,
+              "prevalence": 0.7385734072022161,
+              "recall": 0.9578059071729957,
+              "roc_auc": 0.9664857350434516,
+              "threshold": 0.5
+            },
+            "traffic_heuristic_label_blind": {
+              "average_precision": 0.8243636645645697,
+              "brier": 22.51314006166226,
+              "confusion": {
+                "fn": 50,
+                "fp": 2439,
+                "tn": 581,
+                "tp": 8482
+              },
+              "f1": 0.8720505834575644,
+              "false_alarms_per_benign_hour": 48.45695364238411,
+              "false_positive_rate": 0.8076158940397351,
+              "log_loss": 7.427862265947554,
+              "negatives": 3020,
+              "origins": 11552,
+              "positives": 8532,
+              "precision": 0.776668803223148,
+              "prevalence": 0.7385734072022161,
+              "recall": 0.9941397093295827,
+              "roc_auc": 0.6797423140929512,
+              "threshold": 0.5
+            }
+          },
+          "current_presence_origins": 8170,
+          "current_presence_share": 0.7072368421052632,
+          "empty_current_window_origins": 681,
+          "future_prevalence_given_current_presence": 0.9993880048959608,
+          "future_prevalence_given_no_current_presence": 0.10851567120047309,
+          "longest_consecutive_positive_origin_run": 7135,
+          "negatives": 3020,
+          "origins": 11552,
+          "positives": 8532,
+          "prevalence": 0.7385734072022161,
+          "random_prevalence_reference_ap": 0.7385734072022161,
+          "temporal_blocks": [
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.4364262521891291,
+                "global_recent15_persistence_oracle_reference": 0.292416315188017,
+                "traffic_heuristic_label_blind": 0.4299394957696327
+              },
+              "block": 1,
+              "first_origin_ms": 1624156740000,
+              "last_origin_ms": 1624329960000,
+              "origins": 2888,
+              "positives": 490,
+              "prevalence": 0.16966759002770082,
+              "saturated_all_positive": false
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 1.0,
+                "global_recent15_persistence_oracle_reference": 1.0,
+                "traffic_heuristic_label_blind": 1.0
+              },
+              "block": 2,
+              "first_origin_ms": 1624330020000,
+              "last_origin_ms": 1624503240000,
+              "origins": 2888,
+              "positives": 2888,
+              "prevalence": 1.0,
+              "saturated_all_positive": true
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 1.0,
+                "global_recent15_persistence_oracle_reference": 1.0,
+                "traffic_heuristic_label_blind": 1.0
+              },
+              "block": 3,
+              "first_origin_ms": 1624503300000,
+              "last_origin_ms": 1624676520000,
+              "origins": 2888,
+              "positives": 2888,
+              "prevalence": 1.0,
+              "saturated_all_positive": true
+            },
+            {
+              "average_precision": {
+                "global_current_persistence_oracle_reference": 0.9939349832289371,
+                "global_recent15_persistence_oracle_reference": 0.989731271122529,
+                "traffic_heuristic_label_blind": 0.9839324867759486
+              },
+              "block": 4,
+              "first_origin_ms": 1624676580000,
+              "last_origin_ms": 1624849800000,
+              "origins": 2888,
+              "positives": 2266,
+              "prevalence": 0.7846260387811634,
+              "saturated_all_positive": false
+            }
+          ]
+        }
+      },
+      "presence_window_stats": {
+        "development": {
+          "audit_only_presence_windows_by_campaign": {
+            "APT": 872
+          },
+          "episode_length_windows_max": 2,
+          "episode_length_windows_median": 1,
+          "gap_windows_max": 10392,
+          "gap_windows_median": 4.0,
+          "partition_windows_approx": 35015,
+          "presence_episodes": 739,
+          "presence_window_share": 0.02490361273739826,
+          "presence_windows": 872
+        },
+        "validation": {
+          "audit_only_presence_windows_by_campaign": {
+            "AA": 23,
+            "APT": 8230
+          },
+          "episode_length_windows_max": 2289,
+          "episode_length_windows_median": 815.5,
+          "gap_windows_max": 681,
+          "gap_windows_median": 82,
+          "partition_windows_approx": 11671,
+          "presence_episodes": 10,
+          "presence_window_share": 0.7051666523862565,
+          "presence_windows": 8230
+        }
+      },
+      "presence_windows_pre_sealed": 9104,
+      "unknown_campaign_presence_windows": 0
+    }
+  },
+  "version": "phase5-g1-candidate-v1"
+}
