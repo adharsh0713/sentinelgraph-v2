@@ -1,0 +1,981 @@
+{
+  "a3_sensitivity": {
+    "development_APT": {
+      "histgb_history_summary": {
+        "average_precision": 0.9670179993619729,
+        "brier": 0.006836028943929045,
+        "confusion": {
+          "fn": 96,
+          "fp": 12,
+          "tn": 24774,
+          "tp": 1283
+        },
+        "f1": 0.9596110695587134,
+        "false_alarms_per_benign_hour": 0.02904865649963689,
+        "false_positive_rate": 0.0004841442749939482,
+        "log_loss": 0.04305740962027135,
+        "negatives": 24786,
+        "origins": 26165,
+        "positives": 1379,
+        "precision": 0.9907335907335907,
+        "prevalence": 0.052703993884960824,
+        "recall": 0.9303843364757071,
+        "roc_auc": 0.9896077793570688,
+        "threshold": 0.5
+      },
+      "logreg_current_window": {
+        "average_precision": 0.2194571265632602,
+        "brier": 0.07489164194098492,
+        "confusion": {
+          "fn": 1084,
+          "fp": 573,
+          "tn": 24213,
+          "tp": 295
+        },
+        "f1": 0.262572318647085,
+        "false_alarms_per_benign_hour": 1.3870733478576616,
+        "false_positive_rate": 0.023117889130961026,
+        "log_loss": 0.29677872302093844,
+        "negatives": 24786,
+        "origins": 26165,
+        "positives": 1379,
+        "precision": 0.33986175115207373,
+        "prevalence": 0.052703993884960824,
+        "recall": 0.2139231327048586,
+        "roc_auc": 0.7662699890175201,
+        "threshold": 0.5
+      },
+      "logreg_history_summary": {
+        "average_precision": 0.2827063593011806,
+        "brier": 0.06459771252252751,
+        "confusion": {
+          "fn": 799,
+          "fp": 1207,
+          "tn": 23579,
+          "tp": 580
+        },
+        "f1": 0.3663929248262792,
+        "false_alarms_per_benign_hour": 2.921810699588477,
+        "false_positive_rate": 0.04869684499314129,
+        "log_loss": 0.2319417285601304,
+        "negatives": 24786,
+        "origins": 26165,
+        "positives": 1379,
+        "precision": 0.3245663122551763,
+        "prevalence": 0.052703993884960824,
+        "recall": 0.4205946337926033,
+        "roc_auc": 0.816317949962045,
+        "threshold": 0.5
+      },
+      "oracle_persistence_current": {
+        "average_precision": 0.08453657458902539,
+        "brier": 0.052703993884960824,
+        "confusion": {
+          "fn": 1379,
+          "fp": 0,
+          "tn": 24786,
+          "tp": 0
+        },
+        "f1": null,
+        "false_alarms_per_benign_hour": 0.0,
+        "false_positive_rate": 0.0,
+        "log_loss": 1.820331459911403,
+        "negatives": 24786,
+        "origins": 26165,
+        "positives": 1379,
+        "precision": null,
+        "prevalence": 0.052703993884960824,
+        "recall": 0.0,
+        "roc_auc": 0.5,
+        "threshold": 0.5
+      },
+      "oracle_persistence_recent15": {
+        "average_precision": 0.08453657458902539,
+        "brier": 0.052703993884960824,
+        "confusion": {
+          "fn": 1379,
+          "fp": 0,
+          "tn": 24786,
+          "tp": 0
+        },
+        "f1": null,
+        "false_alarms_per_benign_hour": 0.0,
+        "false_positive_rate": 0.0,
+        "log_loss": 1.820331459911403,
+        "negatives": 24786,
+        "origins": 26165,
+        "positives": 1379,
+        "precision": null,
+        "prevalence": 0.052703993884960824,
+        "recall": 0.0,
+        "roc_auc": 0.5,
+        "threshold": 0.5
+      },
+      "traffic_heuristic": {
+        "average_precision": 0.22066559259030924,
+        "brier": 26.229508622649636,
+        "confusion": {
+          "fn": 48,
+          "fp": 22705,
+          "tn": 2081,
+          "tp": 1331
+        },
+        "f1": 0.1047412945111155,
+        "false_alarms_per_benign_hour": 54.96247881868796,
+        "false_positive_rate": 0.9160413136447995,
+        "log_loss": 30.030471478085587,
+        "negatives": 24786,
+        "origins": 26165,
+        "positives": 1379,
+        "precision": 0.055375270427691796,
+        "prevalence": 0.052703993884960824,
+        "recall": 0.9651921682378535,
+        "roc_auc": 0.7919056156230326,
+        "threshold": 0.5
+      }
+    },
+    "validation_AA": {
+      "note": "no positives or empty",
+      "origins": 170
+    },
+    "validation_APT": {
+      "histgb_history_summary": {
+        "average_precision": 0.6973969876642395,
+        "brier": 0.05353867095945741,
+        "confusion": {
+          "fn": 193,
+          "fp": 15,
+          "tn": 2767,
+          "tp": 105
+        },
+        "f1": 0.5023923444976076,
+        "false_alarms_per_benign_hour": 0.3235082674335011,
+        "false_positive_rate": 0.005391804457225018,
+        "log_loss": 0.18943257840393204,
+        "negatives": 2782,
+        "origins": 3080,
+        "positives": 298,
+        "precision": 0.875,
+        "prevalence": 0.09675324675324676,
+        "recall": 0.3523489932885906,
+        "roc_auc": 0.9255207252761039,
+        "threshold": 0.5
+      },
+      "logreg_current_window": {
+        "average_precision": 0.5057300761955614,
+        "brier": 0.07817057903206205,
+        "confusion": {
+          "fn": 193,
+          "fp": 44,
+          "tn": 2738,
+          "tp": 105
+        },
+        "f1": 0.4697986577181208,
+        "false_alarms_per_benign_hour": 0.9489575844716032,
+        "false_positive_rate": 0.015815959741193385,
+        "log_loss": 0.31470378475483074,
+        "negatives": 2782,
+        "origins": 3080,
+        "positives": 298,
+        "precision": 0.7046979865771812,
+        "prevalence": 0.09675324675324676,
+        "recall": 0.3523489932885906,
+        "roc_auc": 0.7364239912380162,
+        "threshold": 0.5
+      },
+      "logreg_history_summary": {
+        "average_precision": 0.5586637953972674,
+        "brier": 0.06751848725130094,
+        "confusion": {
+          "fn": 157,
+          "fp": 117,
+          "tn": 2665,
+          "tp": 141
+        },
+        "f1": 0.5071942446043166,
+        "false_alarms_per_benign_hour": 2.5233644859813085,
+        "false_positive_rate": 0.04205607476635514,
+        "log_loss": 0.2662079173337411,
+        "negatives": 2782,
+        "origins": 3080,
+        "positives": 298,
+        "precision": 0.5465116279069767,
+        "prevalence": 0.09675324675324676,
+        "recall": 0.47315436241610737,
+        "roc_auc": 0.8163505565500171,
+        "threshold": 0.5
+      },
+      "oracle_persistence_current": {
+        "average_precision": 0.0583482427171217,
+        "brier": 0.09675324675324676,
+        "confusion": {
+          "fn": 298,
+          "fp": 0,
+          "tn": 2782,
+          "tp": 0
+        },
+        "f1": null,
+        "false_alarms_per_benign_hour": 0.0,
+        "false_positive_rate": 0.0,
+        "log_loss": 3.341738755092009,
+        "negatives": 2782,
+        "origins": 3080,
+        "positives": 298,
+        "precision": null,
+        "prevalence": 0.09675324675324676,
+        "recall": 0.0,
+        "roc_auc": 0.5,
+        "threshold": 0.5
+      },
+      "oracle_persistence_recent15": {
+        "average_precision": 0.0583482427171217,
+        "brier": 0.09675324675324676,
+        "confusion": {
+          "fn": 298,
+          "fp": 0,
+          "tn": 2782,
+          "tp": 0
+        },
+        "f1": null,
+        "false_alarms_per_benign_hour": 0.0,
+        "false_positive_rate": 0.0,
+        "log_loss": 3.341738755092009,
+        "negatives": 2782,
+        "origins": 3080,
+        "positives": 298,
+        "precision": null,
+        "prevalence": 0.09675324675324676,
+        "recall": 0.0,
+        "roc_auc": 0.5,
+        "threshold": 0.5
+      },
+      "traffic_heuristic": {
+        "average_precision": 0.4921604632383394,
+        "brier": 19.73706823529153,
+        "confusion": {
+          "fn": 50,
+          "fp": 2245,
+          "tn": 537,
+          "tp": 248
+        },
+        "f1": 0.1777140809745611,
+        "false_alarms_per_benign_hour": 48.41840402588066,
+        "false_positive_rate": 0.8069734004313444,
+        "log_loss": 25.68353788474219,
+        "negatives": 2782,
+        "origins": 3080,
+        "positives": 298,
+        "precision": 0.09947853991175291,
+        "prevalence": 0.09675324675324676,
+        "recall": 0.8322147651006712,
+        "roc_auc": 0.7162686541959578,
+        "threshold": 0.5
+      }
+    }
+  },
+  "causality": {
+    "duration_ms_max": 1799999,
+    "duration_ms_median": 192,
+    "duration_ms_p99": 878835,
+    "flows_crossing_window_boundary": 1301097,
+    "flows_crossing_window_boundary_share": 0.2407000241052075,
+    "flows_duration_over_60s": 997168,
+    "flows_duration_over_60s_share": 0.1844738414099345,
+    "phase4_assignment": "completion_window_last_seen",
+    "records_excluded_collision_manifest": 12,
+    "records_pre_sealed_used": 5405471
+  },
+  "collision_inventory_sha256": "62b644e1972eb149c51d8dcb38c914d69c9635151dade260405340777d9b5b8d",
+  "config_hashes": {
+    "baselines.yaml": "8e089e307e8f1d02156dddbeb6d24afd6b6442bd3de2356b2cb7683ec501afe5",
+    "splits.yaml": "2867271e4167abfcc87b30fad006ead97a35136fe269650b22df757a1c611073",
+    "targets.yaml": "7e35722800b418a05ac6e0ea2a6bd330f7befb464d65a8f90a19b9eb72cca6d8"
+  },
+  "coverage": {
+    "development_APT": {
+      "empty_current_window_origins": 2315,
+      "empty_current_window_share": 0.06638373526797235,
+      "origins": 34873
+    },
+    "validation_AA": {
+      "empty_current_window_origins": 0,
+      "empty_current_window_share": 0.0,
+      "origins": 253
+    },
+    "validation_APT": {
+      "empty_current_window_origins": 681,
+      "empty_current_window_share": 0.05895083102493075,
+      "origins": 11552
+    }
+  },
+  "decision": {
+    "ap_margin_over_heuristic": 0.04832319414935582,
+    "best_learned_ap_validation_apt": 0.8726868587139255,
+    "best_learned_model": "histgb_history_summary",
+    "heuristic_ap_validation_apt": 0.8243636645645697,
+    "margin_met": true,
+    "preregistered_margin": 0.02,
+    "strongest_non_oracle_baseline": "traffic_heuristic"
+  },
+  "feature_names": {
+    "current": [
+      "completed_flow_count",
+      "bidirectional_bytes_sum",
+      "bidirectional_packets_sum",
+      "src2dst_bytes_sum",
+      "dst2src_bytes_sum",
+      "bidirectional_duration_ms_mean",
+      "bidirectional_duration_ms_mean_missing",
+      "bidirectional_mean_ps_mean",
+      "bidirectional_mean_ps_mean_missing",
+      "bidirectional_mean_piat_ms_mean",
+      "bidirectional_mean_piat_ms_mean_missing",
+      "distinct_dst_ports",
+      "distinct_src_ports",
+      "tcp_flow_share",
+      "tcp_flow_share_missing",
+      "bidirectional_syn_packets_sum",
+      "bidirectional_rst_packets_sum",
+      "bidirectional_fin_packets_sum",
+      "bidirectional_psh_packets_sum"
+    ],
+    "history": [
+      "completed_flow_count__mean",
+      "completed_flow_count__std",
+      "completed_flow_count__min",
+      "completed_flow_count__max",
+      "completed_flow_count__last",
+      "completed_flow_count__recent_minus_earlier",
+      "completed_flow_count__nonempty_windows",
+      "completed_flow_count__missing_share",
+      "bidirectional_bytes_sum__mean",
+      "bidirectional_bytes_sum__std",
+      "bidirectional_bytes_sum__min",
+      "bidirectional_bytes_sum__max",
+      "bidirectional_bytes_sum__last",
+      "bidirectional_bytes_sum__recent_minus_earlier",
+      "bidirectional_bytes_sum__nonempty_windows",
+      "bidirectional_bytes_sum__missing_share",
+      "bidirectional_packets_sum__mean",
+      "bidirectional_packets_sum__std",
+      "bidirectional_packets_sum__min",
+      "bidirectional_packets_sum__max",
+      "bidirectional_packets_sum__last",
+      "bidirectional_packets_sum__recent_minus_earlier",
+      "bidirectional_packets_sum__nonempty_windows",
+      "bidirectional_packets_sum__missing_share",
+      "src2dst_bytes_sum__mean",
+      "src2dst_bytes_sum__std",
+      "src2dst_bytes_sum__min",
+      "src2dst_bytes_sum__max",
+      "src2dst_bytes_sum__last",
+      "src2dst_bytes_sum__recent_minus_earlier",
+      "src2dst_bytes_sum__nonempty_windows",
+      "src2dst_bytes_sum__missing_share",
+      "dst2src_bytes_sum__mean",
+      "dst2src_bytes_sum__std",
+      "dst2src_bytes_sum__min",
+      "dst2src_bytes_sum__max",
+      "dst2src_bytes_sum__last",
+      "dst2src_bytes_sum__recent_minus_earlier",
+      "dst2src_bytes_sum__nonempty_windows",
+      "dst2src_bytes_sum__missing_share",
+      "bidirectional_duration_ms_mean__mean",
+      "bidirectional_duration_ms_mean__std",
+      "bidirectional_duration_ms_mean__min",
+      "bidirectional_duration_ms_mean__max",
+      "bidirectional_duration_ms_mean__last",
+      "bidirectional_duration_ms_mean__recent_minus_earlier",
+      "bidirectional_duration_ms_mean__nonempty_windows",
+      "bidirectional_duration_ms_mean__missing_share",
+      "bidirectional_mean_ps_mean__mean",
+      "bidirectional_mean_ps_mean__std",
+      "bidirectional_mean_ps_mean__min",
+      "bidirectional_mean_ps_mean__max",
+      "bidirectional_mean_ps_mean__last",
+      "bidirectional_mean_ps_mean__recent_minus_earlier",
+      "bidirectional_mean_ps_mean__nonempty_windows",
+      "bidirectional_mean_ps_mean__missing_share",
+      "bidirectional_mean_piat_ms_mean__mean",
+      "bidirectional_mean_piat_ms_mean__std",
+      "bidirectional_mean_piat_ms_mean__min",
+      "bidirectional_mean_piat_ms_mean__max",
+      "bidirectional_mean_piat_ms_mean__last",
+      "bidirectional_mean_piat_ms_mean__recent_minus_earlier",
+      "bidirectional_mean_piat_ms_mean__nonempty_windows",
+      "bidirectional_mean_piat_ms_mean__missing_share",
+      "distinct_dst_ports__mean",
+      "distinct_dst_ports__std",
+      "distinct_dst_ports__min",
+      "distinct_dst_ports__max",
+      "distinct_dst_ports__last",
+      "distinct_dst_ports__recent_minus_earlier",
+      "distinct_dst_ports__nonempty_windows",
+      "distinct_dst_ports__missing_share",
+      "distinct_src_ports__mean",
+      "distinct_src_ports__std",
+      "distinct_src_ports__min",
+      "distinct_src_ports__max",
+      "distinct_src_ports__last",
+      "distinct_src_ports__recent_minus_earlier",
+      "distinct_src_ports__nonempty_windows",
+      "distinct_src_ports__missing_share",
+      "tcp_flow_share__mean",
+      "tcp_flow_share__std",
+      "tcp_flow_share__min",
+      "tcp_flow_share__max",
+      "tcp_flow_share__last",
+      "tcp_flow_share__recent_minus_earlier",
+      "tcp_flow_share__nonempty_windows",
+      "tcp_flow_share__missing_share",
+      "bidirectional_syn_packets_sum__mean",
+      "bidirectional_syn_packets_sum__std",
+      "bidirectional_syn_packets_sum__min",
+      "bidirectional_syn_packets_sum__max",
+      "bidirectional_syn_packets_sum__last",
+      "bidirectional_syn_packets_sum__recent_minus_earlier",
+      "bidirectional_syn_packets_sum__nonempty_windows",
+      "bidirectional_syn_packets_sum__missing_share",
+      "bidirectional_rst_packets_sum__mean",
+      "bidirectional_rst_packets_sum__std",
+      "bidirectional_rst_packets_sum__min",
+      "bidirectional_rst_packets_sum__max",
+      "bidirectional_rst_packets_sum__last",
+      "bidirectional_rst_packets_sum__recent_minus_earlier",
+      "bidirectional_rst_packets_sum__nonempty_windows",
+      "bidirectional_rst_packets_sum__missing_share",
+      "bidirectional_fin_packets_sum__mean",
+      "bidirectional_fin_packets_sum__std",
+      "bidirectional_fin_packets_sum__min",
+      "bidirectional_fin_packets_sum__max",
+      "bidirectional_fin_packets_sum__last",
+      "bidirectional_fin_packets_sum__recent_minus_earlier",
+      "bidirectional_fin_packets_sum__nonempty_windows",
+      "bidirectional_fin_packets_sum__missing_share",
+      "bidirectional_psh_packets_sum__mean",
+      "bidirectional_psh_packets_sum__std",
+      "bidirectional_psh_packets_sum__min",
+      "bidirectional_psh_packets_sum__max",
+      "bidirectional_psh_packets_sum__last",
+      "bidirectional_psh_packets_sum__recent_minus_earlier",
+      "bidirectional_psh_packets_sum__nonempty_windows",
+      "bidirectional_psh_packets_sum__missing_share"
+    ]
+  },
+  "identifiability": {
+    "agreeing_shared_origins": 23,
+    "conflict_share_of_shared": 0.9090909090909091,
+    "conflicting_label_shared_origins": 230,
+    "conflicts_by_partition": {
+      "validation": 230
+    },
+    "input_flows_selected_by_signature": false,
+    "representation": "global_label_blind_network_state",
+    "shared_by_partition": {
+      "validation": 253
+    },
+    "shared_eligible_origins_both_campaigns": 253
+  },
+  "label_exclusions_pre_sealed": {
+    "collision_boundary_purge_family": 12,
+    "malicious_campaign_unknown_signature_nan": 6
+  },
+  "manifest_hash": "92942200939223be3c8d5d0c07d5650eb9d6c0de1ba57a01562c6909c0e9b836",
+  "package_version": "0.1.0",
+  "packet_modality": {
+    "capture": "net1013x.pcap",
+    "capture_first_ms": 1624518302905,
+    "capture_last_ms": 1624605690454,
+    "common_support_validation_apt_origins": 1398,
+    "development_packet_coverage": 0,
+    "packet_windows_covered": 1457,
+    "parsed_packets": 234334,
+    "verdict": "PARTIAL_untestable_for_learned_packet_value_no_dev_coverage"
+  },
+  "populations": {
+    "development_APT": {
+      "origins": 34873,
+      "positives": 8648,
+      "prevalence": 0.24798554755828292
+    },
+    "validation_AA": {
+      "origins": 253,
+      "positives": 23,
+      "prevalence": 0.09090909090909091
+    },
+    "validation_APT": {
+      "origins": 11552,
+      "positives": 8532,
+      "prevalence": 0.7385734072022161
+    }
+  },
+  "results": {
+    "development_APT": {
+      "histgb_history_summary": {
+        "average_precision": 0.995978217023371,
+        "brier": 0.011036176249565866,
+        "confusion": {
+          "fn": 135,
+          "fp": 129,
+          "tn": 26096,
+          "tp": 8513
+        },
+        "f1": 0.984731058415269,
+        "false_alarms_per_benign_hour": 0.2951382268827455,
+        "false_positive_rate": 0.0049189704480457576,
+        "log_loss": 0.062017742622847684,
+        "negatives": 26225,
+        "origins": 34873,
+        "positives": 8648,
+        "precision": 0.9850728997917149,
+        "prevalence": 0.24798554755828292,
+        "recall": 0.9843894542090657,
+        "roc_auc": 0.9978315522734749,
+        "threshold": 0.5
+      },
+      "logreg_current_window": {
+        "average_precision": 0.4875020523924672,
+        "brier": 0.1624939312006394,
+        "confusion": {
+          "fn": 6915,
+          "fp": 998,
+          "tn": 25227,
+          "tp": 1733
+        },
+        "f1": 0.3045961859565867,
+        "false_alarms_per_benign_hour": 2.2833174451858915,
+        "false_positive_rate": 0.03805529075309819,
+        "log_loss": 0.49858444030239035,
+        "negatives": 26225,
+        "origins": 34873,
+        "positives": 8648,
+        "precision": 0.6345660930062248,
+        "prevalence": 0.24798554755828292,
+        "recall": 0.20039315448658648,
+        "roc_auc": 0.7275677024680569,
+        "threshold": 0.5
+      },
+      "logreg_history_summary": {
+        "average_precision": 0.7383867879975318,
+        "brier": 0.10902859143186727,
+        "confusion": {
+          "fn": 3705,
+          "fp": 1717,
+          "tn": 24508,
+          "tp": 4943
+        },
+        "f1": 0.6458061144499608,
+        "false_alarms_per_benign_hour": 3.928312678741659,
+        "false_positive_rate": 0.06547187797902765,
+        "log_loss": 0.3462484604456576,
+        "negatives": 26225,
+        "origins": 34873,
+        "positives": 8648,
+        "precision": 0.7421921921921922,
+        "prevalence": 0.24798554755828292,
+        "recall": 0.571577243293247,
+        "roc_auc": 0.8943419308640712,
+        "threshold": 0.5
+      },
+      "oracle_persistence_current": {
+        "average_precision": 0.3149926458545068,
+        "brier": 0.2251025148395607,
+        "confusion": {
+          "fn": 7813,
+          "fp": 37,
+          "tn": 26188,
+          "tp": 835
+        },
+        "f1": 0.1754201680672269,
+        "false_alarms_per_benign_hour": 0.08465204957102002,
+        "false_positive_rate": 0.0014108674928503336,
+        "log_loss": 7.774766274342723,
+        "negatives": 26225,
+        "origins": 34873,
+        "positives": 8648,
+        "precision": 0.9575688073394495,
+        "prevalence": 0.24798554755828292,
+        "recall": 0.09655411655874191,
+        "roc_auc": 0.5475716245329458,
+        "threshold": 0.5
+      },
+      "oracle_persistence_recent15": {
+        "average_precision": 0.683106542813335,
+        "brier": 0.11610701688985749,
+        "confusion": {
+          "fn": 3552,
+          "fp": 497,
+          "tn": 25728,
+          "tp": 5096
+        },
+        "f1": 0.7156800786461625,
+        "false_alarms_per_benign_hour": 1.1370829361296473,
+        "false_positive_rate": 0.018951382268827456,
+        "log_loss": 4.0102056898722855,
+        "negatives": 26225,
+        "origins": 34873,
+        "positives": 8648,
+        "precision": 0.9111389236545682,
+        "prevalence": 0.24798554755828292,
+        "recall": 0.5892691951896393,
+        "roc_auc": 0.7851589064604059,
+        "threshold": 0.5
+      },
+      "traffic_heuristic": {
+        "average_precision": 0.48394840267627875,
+        "brier": 28.349958072046842,
+        "confusion": {
+          "fn": 48,
+          "fp": 24058,
+          "tn": 2167,
+          "tp": 8600
+        },
+        "f1": 0.41640439645572064,
+        "false_alarms_per_benign_hour": 55.04213536701621,
+        "false_positive_rate": 0.9173689227836034,
+        "log_loss": 23.871744493477802,
+        "negatives": 26225,
+        "origins": 34873,
+        "positives": 8648,
+        "precision": 0.26333517055545347,
+        "prevalence": 0.24798554755828292,
+        "recall": 0.9944495837187789,
+        "roc_auc": 0.7240838241609779,
+        "threshold": 0.5
+      }
+    },
+    "validation_AA": {
+      "histgb_history_summary": {
+        "average_precision": 0.2918096910442782,
+        "brier": 0.0727367953164809,
+        "confusion": {
+          "fn": 23,
+          "fp": 0,
+          "tn": 230,
+          "tp": 0
+        },
+        "f1": null,
+        "false_alarms_per_benign_hour": 0.0,
+        "false_positive_rate": 0.0,
+        "log_loss": 0.2486126109845646,
+        "negatives": 230,
+        "origins": 253,
+        "positives": 23,
+        "precision": null,
+        "prevalence": 0.09090909090909091,
+        "recall": 0.0,
+        "roc_auc": 0.8391304347826087,
+        "threshold": 0.5
+      },
+      "logreg_current_window": {
+        "average_precision": 0.7644516424480101,
+        "brier": 0.06147629804996435,
+        "confusion": {
+          "fn": 4,
+          "fp": 1,
+          "tn": 229,
+          "tp": 19
+        },
+        "f1": 0.8837209302325583,
+        "false_alarms_per_benign_hour": 0.2608695652173913,
+        "false_positive_rate": 0.004347826086956522,
+        "log_loss": 0.37650059748857534,
+        "negatives": 230,
+        "origins": 253,
+        "positives": 23,
+        "precision": 0.95,
+        "prevalence": 0.09090909090909091,
+        "recall": 0.8260869565217391,
+        "roc_auc": 0.8844990548204159,
+        "threshold": 0.5
+      },
+      "logreg_history_summary": {
+        "average_precision": 0.18820992131767605,
+        "brier": 0.09009414268123385,
+        "confusion": {
+          "fn": 23,
+          "fp": 0,
+          "tn": 230,
+          "tp": 0
+        },
+        "f1": null,
+        "false_alarms_per_benign_hour": 0.0,
+        "false_positive_rate": 0.0,
+        "log_loss": 2.777500746213889,
+        "negatives": 230,
+        "origins": 253,
+        "positives": 23,
+        "precision": null,
+        "prevalence": 0.09090909090909091,
+        "recall": 0.0,
+        "roc_auc": 0.2952741020793951,
+        "threshold": 0.5
+      },
+      "oracle_persistence_current": {
+        "average_precision": 0.9981884057971014,
+        "brier": 0.007905138339920948,
+        "confusion": {
+          "fn": 1,
+          "fp": 1,
+          "tn": 229,
+          "tp": 22
+        },
+        "f1": 0.9565217391304348,
+        "false_alarms_per_benign_hour": 0.2608695652173913,
+        "false_positive_rate": 0.004347826086956522,
+        "log_loss": 0.27303696595751703,
+        "negatives": 230,
+        "origins": 253,
+        "positives": 23,
+        "precision": 0.9565217391304348,
+        "prevalence": 0.09090909090909091,
+        "recall": 0.9565217391304348,
+        "roc_auc": 0.9760869565217392,
+        "threshold": 0.5
+      },
+      "oracle_persistence_recent15": {
+        "average_precision": 1.0,
+        "brier": 0.05928853754940711,
+        "confusion": {
+          "fn": 0,
+          "fp": 15,
+          "tn": 215,
+          "tp": 23
+        },
+        "f1": 0.7540983606557378,
+        "false_alarms_per_benign_hour": 3.9130434782608696,
+        "false_positive_rate": 0.06521739130434782,
+        "log_loss": 2.0478009481625037,
+        "negatives": 230,
+        "origins": 253,
+        "positives": 23,
+        "precision": 0.6052631578947368,
+        "prevalence": 0.09090909090909091,
+        "recall": 1.0,
+        "roc_auc": 0.967391304347826,
+        "threshold": 0.5
+      },
+      "traffic_heuristic": {
+        "average_precision": 0.16807035318024446,
+        "brier": 22.309733323796355,
+        "confusion": {
+          "fn": 0,
+          "fp": 230,
+          "tn": 0,
+          "tp": 23
+        },
+        "f1": 0.16666666666666669,
+        "false_alarms_per_benign_hour": 60.0,
+        "false_positive_rate": 1.0,
+        "log_loss": 31.399614538491708,
+        "negatives": 230,
+        "origins": 253,
+        "positives": 23,
+        "precision": 0.09090909090909091,
+        "prevalence": 0.09090909090909091,
+        "recall": 1.0,
+        "roc_auc": 0.7493383742911153,
+        "threshold": 0.5
+      }
+    },
+    "validation_APT": {
+      "histgb_history_summary": {
+        "average_precision": 0.8726868587139255,
+        "brier": 0.5796058605637748,
+        "confusion": {
+          "fn": 7552,
+          "fp": 122,
+          "tn": 2898,
+          "tp": 980
+        },
+        "f1": 0.2034461282956197,
+        "false_alarms_per_benign_hour": 2.423841059602649,
+        "false_positive_rate": 0.04039735099337748,
+        "log_loss": 2.229880258086719,
+        "negatives": 3020,
+        "origins": 11552,
+        "positives": 8532,
+        "precision": 0.8892921960072595,
+        "prevalence": 0.7385734072022161,
+        "recall": 0.11486169714017816,
+        "roc_auc": 0.7345028106109295,
+        "threshold": 0.5
+      },
+      "logreg_current_window": {
+        "average_precision": 0.8039338119996541,
+        "brier": 0.4480534808478407,
+        "confusion": {
+          "fn": 7931,
+          "fp": 189,
+          "tn": 2831,
+          "tp": 601
+        },
+        "f1": 0.12894228706286204,
+        "false_alarms_per_benign_hour": 3.7549668874172184,
+        "false_positive_rate": 0.06258278145695365,
+        "log_loss": 1.1763526912616455,
+        "negatives": 3020,
+        "origins": 11552,
+        "positives": 8532,
+        "precision": 0.760759493670886,
+        "prevalence": 0.7385734072022161,
+        "recall": 0.07044069385841538,
+        "roc_auc": 0.6491755230794547,
+        "threshold": 0.5
+      },
+      "logreg_history_summary": {
+        "average_precision": 0.6598462391106417,
+        "brier": 0.6483423160317964,
+        "confusion": {
+          "fn": 7660,
+          "fp": 249,
+          "tn": 2771,
+          "tp": 872
+        },
+        "f1": 0.1806692220035222,
+        "false_alarms_per_benign_hour": 4.947019867549669,
+        "false_positive_rate": 0.08245033112582781,
+        "log_loss": 5.5465948892897705,
+        "negatives": 3020,
+        "origins": 11552,
+        "positives": 8532,
+        "precision": 0.7778768956289027,
+        "prevalence": 0.7385734072022161,
+        "recall": 0.10220346929207688,
+        "roc_auc": 0.24971727008255637,
+        "threshold": 0.5
+      },
+      "oracle_persistence_current": {
+        "average_precision": 0.9869454088708509,
+        "brier": 0.03220221606648199,
+        "confusion": {
+          "fn": 367,
+          "fp": 5,
+          "tn": 3015,
+          "tp": 8165
+        },
+        "f1": 0.9777272182972099,
+        "false_alarms_per_benign_hour": 0.09933774834437085,
+        "false_positive_rate": 0.0016556291390728477,
+        "log_loss": 1.1122254862269683,
+        "negatives": 3020,
+        "origins": 11552,
+        "positives": 8532,
+        "precision": 0.9993880048959608,
+        "prevalence": 0.7385734072022161,
+        "recall": 0.9569854664791374,
+        "roc_auc": 0.9776649186700322,
+        "threshold": 0.5
+      },
+      "oracle_persistence_recent15": {
+        "average_precision": 0.9557547775802452,
+        "brier": 0.03765581717451524,
+        "confusion": {
+          "fn": 360,
+          "fp": 75,
+          "tn": 2945,
+          "tp": 8172
+        },
+        "f1": 0.9740747362774897,
+        "false_alarms_per_benign_hour": 1.4900662251655628,
+        "false_positive_rate": 0.024834437086092714,
+        "log_loss": 1.3005910406504002,
+        "negatives": 3020,
+        "origins": 11552,
+        "positives": 8532,
+        "precision": 0.9909057839214259,
+        "prevalence": 0.7385734072022161,
+        "recall": 0.9578059071729957,
+        "roc_auc": 0.9664857350434516,
+        "threshold": 0.5
+      },
+      "traffic_heuristic": {
+        "average_precision": 0.8243636645645697,
+        "brier": 22.51314006166226,
+        "confusion": {
+          "fn": 50,
+          "fp": 2439,
+          "tn": 581,
+          "tp": 8482
+        },
+        "f1": 0.8720505834575644,
+        "false_alarms_per_benign_hour": 48.45695364238411,
+        "false_positive_rate": 0.8076158940397351,
+        "log_loss": 7.427862265947554,
+        "negatives": 3020,
+        "origins": 11552,
+        "positives": 8532,
+        "precision": 0.776668803223148,
+        "prevalence": 0.7385734072022161,
+        "recall": 0.9941397093295827,
+        "roc_auc": 0.6797423140929512,
+        "threshold": 0.5
+      }
+    }
+  },
+  "script": "scripts/run_phase4.py",
+  "sealed_confirmation": "untouched_records_discarded_by_timestamp",
+  "validation_apt_temporal_blocks": [
+    {
+      "average_precision": {
+        "histgb_history_summary": 0.5730582066066241,
+        "logreg_current_window": 0.4065224904478295,
+        "logreg_history_summary": 0.4618445696929121,
+        "oracle_persistence_current": 0.4364262521891291,
+        "oracle_persistence_recent15": 0.292416315188017,
+        "traffic_heuristic": 0.4299394957696327
+      },
+      "block": 1,
+      "first_origin_ms": 1624156740000,
+      "last_origin_ms": 1624329960000,
+      "origins": 2888,
+      "prevalence": 0.16966759002770082
+    },
+    {
+      "average_precision": {
+        "histgb_history_summary": 1.0,
+        "logreg_current_window": 1.0,
+        "logreg_history_summary": 1.0,
+        "oracle_persistence_current": 1.0,
+        "oracle_persistence_recent15": 1.0,
+        "traffic_heuristic": 1.0
+      },
+      "block": 2,
+      "first_origin_ms": 1624330020000,
+      "last_origin_ms": 1624503240000,
+      "origins": 2888,
+      "prevalence": 1.0
+    },
+    {
+      "average_precision": {
+        "histgb_history_summary": 1.0,
+        "logreg_current_window": 1.0,
+        "logreg_history_summary": 1.0,
+        "oracle_persistence_current": 1.0,
+        "oracle_persistence_recent15": 1.0,
+        "traffic_heuristic": 1.0
+      },
+      "block": 3,
+      "first_origin_ms": 1624503300000,
+      "last_origin_ms": 1624676520000,
+      "origins": 2888,
+      "prevalence": 1.0
+    },
+    {
+      "average_precision": {
+        "histgb_history_summary": 0.918708436271716,
+        "logreg_current_window": 0.9895046309777107,
+        "logreg_history_summary": 0.6438412142158092,
+        "oracle_persistence_current": 0.9939349832289371,
+        "oracle_persistence_recent15": 0.989731271122529,
+        "traffic_heuristic": 0.9839324867759486
+      },
+      "block": 4,
+      "first_origin_ms": 1624676580000,
+      "last_origin_ms": 1624849800000,
+      "origins": 2888,
+      "prevalence": 0.7846260387811634
+    }
+  ],
+  "version": "phase4-v1"
+}

@@ -23,14 +23,17 @@ substitutes for a failed risk result.
 
 ## Status
 
-**Phase 3 implemented — under review, not merged.** Phase 1 closed with a
-PARTIAL gate accepted 2026-12-27 with the reduced scope above; Phase 2
-(canonical deterministic flow+packet telemetry pipeline) merged
-2026-12-30. Phase 3 (target definition, label construction, chronological
-splits with sealed audit-exposed confirmation partition, persistence
-baseline, evaluation protocol; no model training) is in
-`reports/v2/phase3_completion_report.md` with an overall PARTIAL gate.
-No model results exist yet. Phase 4 requires separate authorisation. The phase plan below is the
+**Phase 4 baselines implemented — under review, not merged.** Phase 1
+closed with a PARTIAL gate accepted 2026-12-27 with the reduced scope
+above; Phase 2 (canonical telemetry pipeline) and Phase 3 (targets,
+chronological splits with sealed audit-exposed confirmation partition,
+persistence, evaluation protocol) merged 2026-12-30, Phase 3 overall
+PARTIAL. Phase 4 conventional baselines are in
+`reports/v2/phase4_completion_report.md`, overall PARTIAL:
+telemetry ranking signal beyond a traffic heuristic on validation APT,
+but campaign-specific identifiability fails and oracle persistence
+explains most signal. No world model is justified yet; Phase 5
+requires separate authorisation after a formulation review. The phase plan below is the
 original plan, retained for reference; scope is reduced as described
 above (no onset/early-warning target, stage prediction exploratory only,
 same-campaign evaluation only, persistence baseline mandatory).

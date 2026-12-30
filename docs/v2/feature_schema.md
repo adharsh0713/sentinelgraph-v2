@@ -44,3 +44,15 @@ over present values, per-feature coverage, missing counts) and a separate
 label block (malicious flow count, stage counts). Empty windows have zero
 counts/coverage and `None` means. Window duration is configurable;
 history/horizon are frozen in Phase 3, not here.
+
+## Phase 4 causal window features
+
+Prediction features assign each flow to its completion window
+(`last_seen`), never its first-seen window: completed-flow totals are
+unavailable before completion (see
+`reports/v2/feature_causality_audit.md`). Fifteen label-blind global
+base series (completed counts, byte/packet sums, duration/packet-size/
+inter-arrival means, distinct ports, TCP share, flag sums) are
+summarised over the frozen 60-window history; schema in
+`src/sentinelgraph_v2/features/window_features.py`, checked
+programmatically against label/identity/campaign fields.
