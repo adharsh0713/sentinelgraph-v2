@@ -1,0 +1,138 @@
+{
+  "attack_window_documented": [
+    "2022-01-24T03:01:00",
+    "2022-01-24T04:39:00"
+  ],
+  "files": [
+    {
+      "file": "tcp_complete.csv",
+      "protocol": "tcp",
+      "rows": 123332,
+      "first_timestamp": "2022-01-21T00:00:02.274305",
+      "last_timestamp": "2022-01-24T23:55:15.094476",
+      "label_counts": {
+        "proxy": 48468,
+        "HTTPS": 26261,
+        "browsing/update": 25822,
+        "HTTP(S) DMZ": 12622,
+        "benign_share": 6208,
+        "mail": 1112,
+        "HTTP(S) intra": 910,
+        "HTTP": 785,
+        "monitoring": 484,
+        "service_scan": 375,
+        "dirb_scan": 90,
+        "wpscan": 76,
+        "SSH": 24,
+        "host_discover_dmz": 14,
+        "online_cracking": 11,
+        "DNS": 5,
+        "host_discover_local": 4,
+        "update/command on unassigned port": 2,
+        "upload_rce_shell": 2,
+        "check_whoami": 2,
+        "check_uname_r": 2,
+        "read_profile": 2,
+        "check_who": 2,
+        "check_meminfo": 2,
+        "check_uname_a": 2,
+        "check_user_id": 2,
+        "check_df": 2,
+        "check_netstat_nat": 2,
+        "check_id": 2,
+        "read_resolv": 2,
+        "check_netstat_t": 2,
+        "list_home": 2,
+        "check_last": 2,
+        "list_web_dir": 2,
+        "check_date": 2,
+        "list_www": 2,
+        "check_netstat_l": 2,
+        "clear": 2,
+        "check_wp_config": 2,
+        "check_ps_a": 2,
+        "read_passwd": 2,
+        "check_release": 2,
+        "check_cpuinfo": 2,
+        "dump_wp_users": 2,
+        "read_group": 2,
+        "check_uptime": 2,
+        "check_network_config": 2,
+        "dns_brute_force_start": 1
+      },
+      "class_counts": {
+        "benign_labelled": 122703,
+        "malicious_labelled": 629
+      },
+      "class_by_attack_window": {
+        "benign_labelled:attack": 255,
+        "benign_labelled:post": 22813,
+        "benign_labelled:pre": 99635,
+        "malicious_labelled:attack": 629
+      },
+      "timestamp_order_decreases": 45773,
+      "duplicate_five_tuple_timestamp_keys": 16
+    },
+    {
+      "file": "tcp_nocomplete.csv",
+      "protocol": "tcp",
+      "rows": 154877,
+      "first_timestamp": "2022-01-21T05:24:26.341710",
+      "last_timestamp": "2022-01-24T23:34:09.618604",
+      "label_counts": {
+        "host_discover_local": 131064,
+        "service_scan": 22737,
+        "dns_brute_force_start": 813,
+        "broken flow - benign": 256,
+        "host_discover_dmz": 7
+      },
+      "class_counts": {
+        "benign_labelled": 256,
+        "malicious_labelled": 154621
+      },
+      "class_by_attack_window": {
+        "benign_labelled:attack": 4,
+        "benign_labelled:post": 43,
+        "benign_labelled:pre": 209,
+        "malicious_labelled:attack": 154621
+      },
+      "timestamp_order_decreases": 3331,
+      "duplicate_five_tuple_timestamp_keys": 246
+    },
+    {
+      "file": "udp_complete.csv",
+      "protocol": "udp",
+      "rows": 99495,
+      "first_timestamp": "2022-01-21T00:00:09.628324",
+      "last_timestamp": "2022-01-24T23:59:57.389599",
+      "label_counts": {
+        "benign DNS": 69211,
+        "data exfiltration": 15778,
+        "NTP": 6213,
+        "NetBIOS": 3508,
+        "mDNS": 1577,
+        "mDNSv6": 1111,
+        "QUIC": 850,
+        "bootp": 717,
+        "systemd-resolver (local)": 344,
+        "OpenVPN": 137,
+        "benign DNS - attacker requesting updates": 44,
+        "GoogleDNS": 5
+      },
+      "class_counts": {
+        "malicious_labelled_untrusted": 15778,
+        "benign_labelled": 83717
+      },
+      "class_by_attack_window": {
+        "benign_labelled:attack": 1785,
+        "benign_labelled:post": 15711,
+        "benign_labelled:pre": 66221,
+        "malicious_labelled_untrusted:attack": 331,
+        "malicious_labelled_untrusted:pre": 15447
+      },
+      "timestamp_order_decreases": 4269,
+      "duplicate_five_tuple_timestamp_keys": 7
+    }
+  ],
+  "note": "UDP data-exfiltration labels are untrusted pending PCAP/host-log evidence."
+}
